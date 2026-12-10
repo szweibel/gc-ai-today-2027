@@ -33,15 +33,15 @@ All sources were read on December 6, 2026.
 | 10 | Expert-graded professional work: 12.5% (GPT-4o) and 47.6% (Claude Opus 4.1) as good as or better than an expert | GDPval, Patwardhan et al., arXiv:2510.04374 |
 | 10 | AI users publish 3.02 times as many papers; topics studied shrink 4.63% | Hao, Xu, Li, and Evans, Nature, January 14, 2026, doi:10.1038/s41586-025-09922-y |
 | 10, 17 | Time horizons, trend, 200-hour task limit, judgment finding, delay on tasks costlier to build into training | METR, Q4 2026 capability update, November 20, 2026, Figure 10 data file |
-| 12 | Noga Alon quotation | Quanta, August 3, 2026 |
-| 14 | Clay statement and prize rules | claymath.org, December 4, 2026 |
-| 14 | Polymath proposal; SAIR Understanding challenge | Terence Tao's blog, November 24 and December 4, 2026 |
-| 15 | AAUP resolution 5 | AAUP 2026 Biennial Meeting proposals |
-| 16 | arXiv monthly submissions; two-paper limit | arxiv.org/stats/monthly_submissions; arXiv blog, October 1, 2026 |
-| 16 | 57% of 2025 articles show LLM influence | Siler, PNAS, May 2026 |
-| 16 | Five journals closed to submissions | Société Mathématique de France, October 19, 2026 |
-| 16 | Over 30% of reviews involve AI | Organization Science, April 2026 |
-| 17 | Cryptography statement | Anthropic and OpenAI joint statement, December 5, 2026 |
+| 11 | arXiv monthly submissions; two-paper limit | arxiv.org/stats/monthly_submissions; arXiv blog, October 1, 2026 |
+| 11 | 57% of 2025 articles show LLM influence | Siler, PNAS, May 2026 |
+| 11 | Five journals closed to submissions | Société Mathématique de France, October 19, 2026 |
+| 11 | Over 30% of reviews involve AI | Organization Science, April 2026 |
+| 13 | Noga Alon quotation | Quanta, August 3, 2026 |
+| 15 | Clay statement and prize rules | claymath.org, December 4, 2026 |
+| 15 | Polymath proposal; SAIR Understanding challenge | Terence Tao's blog, November 24 and December 4, 2026 |
+| 16 | AAUP resolution 5 | AAUP 2026 Biennial Meeting proposals |
+| 17 (notes) | Cryptography statement | Anthropic and OpenAI joint statement, December 5, 2026 |
 | 17 | Anthropic's rate of improvement | METR assessment of Anthropic, November 5, 2026 |
 
 ## What is not independently checked
@@ -50,7 +50,7 @@ All sources were read on December 6, 2026.
 - Nobody outside has checked the November 20 Navier–Stokes proof.
 - The Next Web is the source for which AI systems Alpöge and Buckmaster used.
 - The training described on slide 5 is the general method. OpenAI and Anthropic have not published how they train their models, so the detailed public account is DeepSeek's.
-- The bullets on slides 12 to 15 that begin "Faculty in other fields may," "Departments and committees may," or "Faculty may" are possibilities Stephen is suggesting. So is the last bullet in the right column of slide 10.
+- The bullets on slides 13 to 16 that begin "Faculty in other fields may," "Departments and committees may," or "Faculty may" are possibilities Stephen is suggesting.
 - The bullets on slide 17 are expectations for 2027, not reports. The one about five weeks of expert work depends on METR's trend continuing.
 
 Before the talk, search the last two months of news again. Several of these results are less than three weeks old.

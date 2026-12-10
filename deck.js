@@ -22,7 +22,7 @@
   }
   const commas = n => n.toLocaleString('en-US');
 
-  // ---------- slide 15: arXiv submissions by month
+  // ---------- slide 11: arXiv submissions by month
   (function buildArxiv() {
     const svg = $('#arxiv-chart');
     if (!svg) return;
@@ -49,7 +49,7 @@
     });
   })();
 
-  // ---------- slide 16: METR's points by release date, its trend, and the trend extended
+  // ---------- slide 17: METR's points by release date, its trend, and the trend extended
   (function buildHorizon() {
     const svg = $('#horizon-chart');
     if (!svg || !D.metr) return;

@@ -32,6 +32,7 @@
             <li><p style="font-size: 24pt;">Verifiability</p></li>
             <li><p style="font-size: 24pt;">Other fields</p></li>
             <li><p style="font-size: 24pt;">2027</p></li>
+            <li><p style="font-size: 24pt;">Public AI</p></li>
           </ol>
         </div>
         <aside class="notes">
@@ -265,6 +266,26 @@
 
       <!-- 11 · FOUR RESPONSES FROM SCHOLARS -->
       <section>
+        <h2>Scholarly communication</h2>
+        <div class="body" style="grid-template-columns: minmax(0, 1fr) 430px;">
+          <div class="vis left">
+            <svg class="diagram" id="arxiv-chart" viewBox="0 0 732 400" width="732" height="400" role="img" aria-label="New submissions to arXiv each month from January 2019 to November 2026. The count was 20,569 in September 2024 and 40,363 in September 2026."></svg>
+            <p class="cap">New submissions to arXiv each month, January 2019 to November 2026</p>
+          </div>
+          <ul class="cues small" id="scholcomm-cues" style="gap: 13px;">
+            <li>Researchers found signs of AI writing in 57% of articles published in 2025, up from 12% in 2023 <span class="cite">(Siler, PNAS, 2026)</span></li>
+            <li>arXiv now limits each person to submitting two papers a month, with no end date set <span class="cite">(arXiv blog, October 2026)</span></li>
+            <li>Five math journals stopped taking new papers for several weeks this fall <span class="cite">(Société Mathématique de France, October 2026)</span></li>
+            <li>More than 30% of peer reviews at a leading management journal involve AI <span class="cite">(Organization Science, April 2026)</span></li>
+          </ul>
+        </div>
+        <p class="src" id="scholcomm-src">Graph: arXiv monthly submission statistics, downloaded December 6, 2026.</p>
+        <aside class="notes" id="scholcomm-notes">
+          arXiv's staff report 20,569 new submissions for September 2024 and 40,363 for September 2026. The two-paper limit began October 1. arXiv calls it a stopgap and has not given an end date; it counts papers a person submits, so co-authors are not affected. The 57% estimate comes from word patterns in 7.3 million articles from Elsevier, Frontiers, MDPI, and PLoS, and it covers anything from light editing to fully generated text. The math journals closed on October 19, and a sixth deferred handling new papers. Their editors cited a sharp increase in submissions and the need to rethink their policies because of AI. The increase differs by field: the editor of Business Ethics Quarterly expects well over 600 submissions this year, up from about 400 a year in 2020 to 2024, while the editor of Ethics expects growth of about 9%.
+        </aside>
+      </section>
+
+      <section>
         <h2>Four responses from scholars</h2>
         <div class="content">
           <div class="four">
@@ -355,25 +376,6 @@
       </section>
 
       <!-- 16 · SCHOLARLY COMMUNICATION -->
-      <section>
-        <h2>Scholarly communication</h2>
-        <div class="body" style="grid-template-columns: minmax(0, 1fr) 430px;">
-          <div class="vis left">
-            <svg class="diagram" id="arxiv-chart" viewBox="0 0 732 400" width="732" height="400" role="img" aria-label="New submissions to arXiv each month from January 2019 to November 2026. The count was 20,569 in September 2024 and 40,363 in September 2026."></svg>
-            <p class="cap">New submissions to arXiv each month, January 2019 to November 2026</p>
-          </div>
-          <ul class="cues small" id="scholcomm-cues" style="gap: 13px;">
-            <li>Researchers found signs of AI writing in 57% of articles published in 2025, up from 12% in 2023 <span class="cite">(Siler, PNAS, 2026)</span></li>
-            <li>arXiv now limits each person to submitting two papers a month, with no end date set <span class="cite">(arXiv blog, October 2026)</span></li>
-            <li>Five math journals stopped taking new papers for several weeks this fall <span class="cite">(Société Mathématique de France, October 2026)</span></li>
-            <li>More than 30% of peer reviews at a leading management journal involve AI <span class="cite">(Organization Science, April 2026)</span></li>
-          </ul>
-        </div>
-        <p class="src" id="scholcomm-src">Graph: arXiv monthly submission statistics, downloaded December 6, 2026.</p>
-        <aside class="notes" id="scholcomm-notes">
-          arXiv's staff report 20,569 new submissions for September 2024 and 40,363 for September 2026. The two-paper limit began October 1. arXiv calls it a stopgap and has not given an end date; it counts papers a person submits, so co-authors are not affected. The 57% estimate comes from word patterns in 7.3 million articles from Elsevier, Frontiers, MDPI, and PLoS, and it covers anything from light editing to fully generated text. The math journals closed on October 19, and a sixth deferred handling new papers. Their editors cited a sharp increase in submissions and the need to rethink their policies because of AI. The increase differs by field: the editor of Business Ethics Quarterly expects well over 600 submissions this year, up from about 400 a year in 2020 to 2024, while the editor of Ethics expects growth of about 9%.
-        </aside>
-      </section>
 
       <!-- 17 · 2027 -->
       <section>
@@ -387,11 +389,9 @@
             <li>Faster progress as developers use AI systems to build their next models <span class="cite">(METR, November 2026)</span></li>
             <li>Systems that can do five weeks of an expert's work by July 2027, if METR's trend continues</li>
             <li>More results in other fields where an answer can be tested</li>
-            <li>More findings from models the public cannot use, like the cryptography weaknesses OpenAI and Anthropic reported on December 5</li>
-            <li>A few private companies that control the computing power still deciding what to publish and when</li>
           </ul>
         </div>
-        <p class="src" id="expect-src">METR, capability update, November 20, 2026 (Figure 10), and assessment of Anthropic, November 5, 2026. Anthropic and OpenAI joint statement, December 5, 2026.</p>
+        <p class="src" id="expect-src">METR, capability update, November 20, 2026 (Figure 10), and assessment of Anthropic, November 5, 2026.</p>
         <aside class="notes" id="expect-notes">
           METR is an independent evaluator. Each dot is one model at its release date, and its height is the length of task, in hours of expert work, that the model finishes half the time. METR puts the latest public models near 40 hours on its full task set and gives a range for the 40-hour estimate of 13 to about 2,600 hours. On the tasks a program can score, METR reports up to 27 hours. METR fits a trend that doubles about every 3.6 months, and by extending it METR gets 200 hours in July 2027. 200 hours is the longest task METR has, so METR cannot measure past 200 hours, and it calls the July 2027 projection a naive extrapolation. METR also wrote that it cannot rule out a drastic acceleration in the next couple of years on the public evidence. Developers now use AI to build models, so they may keep up the 3.6-month pace. On November 5, METR assessed Anthropic, the company that makes the Claude models I use, and found it improving its models at about 1.9 times its earlier rate. METR attributed about 80% of the speedup to AI and noted that Anthropic redacted a majority of the evidence. Researchers are publishing in the testable fields from the earlier slide. On December 5, Anthropic and OpenAI said they had found weaknesses in "some of the cryptography that protects the internet" while testing unreleased models, and that they are moving their own systems to post-quantum cryptography by the first half of 2027. They also said they are not publishing their methods or exact discovery timelines, so readers outside the companies and the government cannot check the claim. A few companies own the computing power for work at this scale, and they decide what to publish and when.
         </aside>
