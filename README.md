@@ -33,13 +33,14 @@ All sources were read on December 6, 2026.
 | 10 | Expert-graded professional work: 12.5% (GPT-4o) and 47.6% (Claude Opus 4.1) as good as or better than an expert | GDPval, Patwardhan et al., arXiv:2510.04374 |
 | 10 | AI users publish 3.02 times as many papers; topics studied shrink 4.63% | Hao, Xu, Li, and Evans, Nature, January 14, 2026, doi:10.1038/s41586-025-09922-y |
 | 10, 17 | Time horizons, trend, 200-hour task limit, judgment finding, delay on tasks costlier to build into training | METR, Q4 2026 capability update, November 20, 2026, Figure 10 data file |
-| 12, 16 | Noga Alon and Thomas Bloom quotations | Quanta, August 3, 2026 |
+| 12 | Noga Alon quotation | Quanta, August 3, 2026 |
 | 14 | Clay statement and prize rules | claymath.org, December 4, 2026 |
 | 14 | Polymath proposal; SAIR Understanding challenge | Terence Tao's blog, November 24 and December 4, 2026 |
 | 15 | AAUP resolution 5 | AAUP 2026 Biennial Meeting proposals |
 | 16 | arXiv monthly submissions; two-paper limit | arxiv.org/stats/monthly_submissions; arXiv blog, October 1, 2026 |
-| 16 | NeurIPS position papers, 273 of 969 flagged | NeurIPS blog, June 2, 2026 |
-| 16 | ICLR reviews, 21% fully AI-generated | Pangram Labs, November 2025 |
+| 16 | 57% of 2025 articles show LLM influence | Siler, PNAS, May 2026 |
+| 16 | Five journals closed to submissions | Société Mathématique de France, October 19, 2026 |
+| 16 | Over 30% of reviews involve AI | Organization Science, April 2026 |
 | 17 | Cryptography statement | Anthropic and OpenAI joint statement, December 5, 2026 |
 | 17 | Anthropic's rate of improvement | METR assessment of Anthropic, November 5, 2026 |
 
