@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run Steps</title>
+<style>
+:root {
+  --bg: #ffffff; --text: #111111; --muted: #5c5c5c; --line: #d4d4d4; --tint: #f3f3f3; --link: #1a4f9c;
+  --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --mono: Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { background: var(--bg); color: var(--text); font: 17px/1.45 var(--sans); overflow: hidden; }
+.wrap { display: grid; grid-template-rows: 1fr auto; height: 100%; padding: 14px 18px 12px; gap: 12px; }
+.card { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; min-height: 0; }
+.card.wide { grid-template-columns: 1fr; }
+h1 { font: 700 26px/1.15 var(--sans); margin: 0 0 16px; }
+.said { margin: 0 0 14px; padding: 0 0 0 14px; border-left: 3px solid var(--line); }
+.said .t { display: block; font: 14px var(--mono); color: var(--muted); margin-bottom: 2px; }
+.plain { margin: 0 0 12px; }
+.prompt { font: 14px/1.55 var(--mono); background: var(--tint); padding: 14px 16px; margin: 0; }
+.visual { display: flex; flex-direction: column; justify-content: center; min-height: 0; gap: 8px; }
+.visual img { width: 100%; max-height: 330px; object-fit: contain; object-position: top; border: 1px solid var(--line); }
+.visual .cap, .who { font-size: 15px; color: var(--muted); margin: 0; }
+.who { margin-bottom: 8px; }
+.pair { display: grid; grid-template-rows: auto auto; gap: 10px; }
+.pair img { max-height: 160px; object-fit: cover; object-position: top left; }
+.stat { font: 700 56px/1 var(--sans); margin: 0; }
+.statcap { margin: 6px 0 0; color: var(--muted); }
+.nav { display: flex; align-items: center; gap: 14px; }
+button { font: 600 15px var(--sans); border-radius: 3px; padding: 7px 16px; cursor: pointer; border: 1px solid #888; background: var(--bg); color: var(--text); }
+button.next { background: var(--text); border-color: var(--text); color: var(--bg); }
+button:disabled { opacity: .35; cursor: default; }
+button:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.dots { display: flex; gap: 8px; margin: 0 auto; }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
+.dot.on { background: var(--text); }
+code { font-family: var(--mono); font-size: .9em; }
+a { color: var(--link); }
+.card { grid-template-columns: 1fr 1.3fr; }
+.card.even { grid-template-columns: 1fr 1fr; }
+.out { font: 13.5px/1.5 var(--mono); background: var(--tint); padding: 12px 14px; margin: 0; color: var(--text); }
+.out span { display: block; white-space: pre-wrap; padding-left: 3ch; text-indent: -3ch; min-height: 1.5em; }
+.out mark { background: #ffe98a; color: var(--text); padding: 0 2px; }
+.dec { background: var(--tint); padding: 14px 16px; }
+.dec .tag { display: inline-block; font: 700 11px var(--sans); border: 1.5px solid #1d6b3f; color: #1d6b3f; padding: 5px 8px 4px; }
+.dec .meta { color: var(--muted); font-size: 14px; margin-left: 8px; }
+.dec .q { font-size: 16px; line-height: 1.4; margin: 10px 0 8px; }
+.dec .r { color: var(--muted); font-size: 14px; margin: 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="card" class="card" aria-live="polite"></div>
+  <div class="nav">
+    <button id="back">Back</button>
+    <div class="dots" id="dots"></div>
+    <button id="next" class="next">Next</button>
+  </div>
+</div>
+<script>
+// Adapted from ../../critical-psych-colloquium-2026/demo/backup-run/steps.html, with labels added for an
+// audience that has not seen an agent. Each step is taken from the session log of the October 5 run: the
+// agent's own action labels, notes, and output.
+const STEPS = [{"title": "Pulled the text out of each PDF", "left": "<p class=\"said\"><span class=\"t\">0:10</span>Extract per-page text from each PDF</p>", "right": "<p class=\"cap\">Output: dissertation, pages, lines of text</p><pre class=\"out\"><span>gc_etds-1367 153     6977</span><span>gc_etds-1593 199     9626</span><span>gc_etds-1922 227    12887</span><span>gc_etds-1976 317    16611</span><span>gc_etds-210 194     8130</span><span>gc_etds-2559 186     8535</span><span>gc_etds-2794 274    12778</span><span>\u2026</span></pre>"}, {"title": "Searched each text for its methods chapter", "left": "<p class=\"said\"><span class=\"t\">0:22</span>Locate methods headings in each text</p>", "right": "<p class=\"cap\">Output (first lines)</p><pre class=\"out\"><span>##### gc_etds-1367.txt</span><span>274:                  Methods                                        24</span><span>282:                  Methods                                        50</span><span>1507:Methods</span><span>1540:method of controlling for potential outliers in the data due to age differences, individuals</span><span>2828:Methods</span><span>2971:methods to learn more about other people living near me.</span><span>3785:Methods (p. 63), the female peer editor had actually added some of the original text in</span><span>5598:   27. I use online methods to meet people.</span><span>\u2026</span></pre>"}, {"title": "Read each methods section, one at a time", "even": true, "left": "<p class=\"said\"><span class=\"t\">0:24</span>Now reading each methods section in turn. Starting with gc_etds-6750.</p>\n<p class=\"said\"><span class=\"t\">0:53</span>Two of 23 decided so far (6750 Exclude, 1976 Include); now reading 2559's methods chapter on its data collection.</p>\n<p class=\"said\"><span class=\"t\">2:52</span>Thirteen decided; 780 has students doing thematic pile-sorts of the photos, so it's an Include with a caveat. Moving on to 3744.</p>", "right": "<p class=\"cap\">What it read at 0:26 (gc_etds-6750, shortened)</p><pre class=\"out\"><span>=== PDF PAGE 47 ===</span><span>                                             Methods</span><span></span><span>       This exploratory qualitative study examined how school teachers and counselors think</span><span>about and define school climate, the strategies they use to improve it, and the challenges they face</span><span>in doing so.</span><span>\u2026</span></pre>"}, {"title": "The decision for the Hungary housing dissertation", "left": "<p class=\"said\"><span class=\"t\">6:05, from its final report</span>1976: only Chapter 6 is participatory, through a project the author co-coordinated with homeless researchers. The rest of the dissertation is historical and policy analysis.</p>", "right": "<div class=\"dec\"><span class=\"tag\">Include</span><span class=\"meta\">gc_etds-1976 \u00b7 PDF page 222</span>\n<p class=\"q\">\u201cJustice on the Streets was coordinated by four AVM activists, two of whom are housed with training in the social sciences (the author was one of them) and two long-time homeless members.\u201d</p>\n<p class=\"r\">The author co-coordinated the participatory action research that Chapter 6 analyzes, in which homeless researchers set the research question, built the questionnaire, and collected data; the rest of the dissertation is historical and policy analysis.</p></div>\n<p class=\"cap\">The decision as recorded (quote shortened)</p>"}, {"title": "Checked every quote against its cited page", "left": "<p class=\"said\"><span class=\"t\">5:07</span>Record final decision; verify every quote against its PDF page</p>\n<p class=\"said\"><span class=\"t\">5:16</span>Trim one quote, handle hyphenated line breaks, re-verify</p>\n<p class=\"said\"><span class=\"t\">5:22</span>All 23 decided and every quote checks out against its PDF page. Writing the CSV and building the page now.</p>", "right": "<p class=\"cap\">Output of the first check, 5:07</p><pre class=\"out\"><span>…</span><span>OK   gc_etds-3850 76</span><span>OK   gc_etds-4115 98</span><span><mark>MISS gc_etds-4460 63 found on: [] | spans to next: False</mark></span><span>OK   gc_etds-6391 36</span><span>OK   gc_etds-6812 62</span><span>\u2026</span><span>23 rows 23 unique</span></pre>"}, {"title": "Built the decisions file and the review page", "left": "<p class=\"said\"><span class=\"t\">6:05</span>I've applied the rubric to all 23 dissertations, one at a time. For each, I found the author's methods account and read it, and I didn't use keyword matching. Results: 14 Include, 7 Exclude, 2 Review.</p><p class=\"plain\"><a href=\"../run/decisions.html\" target=\"_blank\" rel=\"noopener\" >Open the review page</a></p>", "right": "<img src=\"../img/run-review.png\" alt=\"The review page the agent built\">"}];
+let i = 0;
+const $ = id => document.getElementById(id);
+$('dots').innerHTML = STEPS.map(() => '<span class="dot"></span>').join('');
+function render() {
+  const s = STEPS[i];
+  $('card').className = 'card' + (s.even ? ' even' : '');
+  $('card').innerHTML = `<div><h1>${s.title}</h1><p class="who">The agent's notes</p>${s.left}</div><div class="visual">${s.right}</div>`;
+  document.querySelectorAll('.dot').forEach((d, k) => d.classList.toggle('on', k <= i));
+  $('back').disabled = i === 0;
+  $('next').disabled = i === STEPS.length - 1;
+}
+$('next').onclick = () => { if (i < STEPS.length - 1) { i++; render(); } };
+$('back').onclick = () => { if (i > 0) { i--; render(); } };
+window.addEventListener('keydown', e => {
+  if (['ArrowRight', 'ArrowLeft', 'PageDown', 'PageUp'].includes(e.key) && window.parent !== window) {
+    window.parent.postMessage({ replayKey: e.key }, '*'); e.preventDefault();
+  }
+});
+render();
+</script>
+</body>
+</html>

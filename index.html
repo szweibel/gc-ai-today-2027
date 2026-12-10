@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Today and in 2027</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reset.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="deck-footer">AI Today and in 2027 · The Graduate Center, CUNY</div>
+  <div class="reveal">
+    <div class="slides">
+
+      <!-- 1 · TITLE -->
+      <section class="title-slide">
+        <h1>AI Today and in 2027</h1>
+        <div class="people">
+          <p class="person-name">Stephen Zweibel</p>
+          <p class="person-role">Associate Professor and Digital Scholarship Librarian, Mina Rees Library<br>Co-founder, CUNY AI Lab</p>
+        </div>
+      </section>
+
+      <!-- 2 · INTRODUCTION -->
+      <section>
+        <h2>Introduction</h2>
+        <div class="content">
+          <ol class="steps" style="gap: 26px;">
+            <li><p style="font-size: 24pt;">AI systems and agents</p></li>
+            <li><p style="font-size: 24pt;">Verifiability</p></li>
+            <li><p style="font-size: 24pt;">Other fields</p></li>
+            <li><p style="font-size: 24pt;">2027</p></li>
+          </ol>
+        </div>
+        <aside class="notes">
+          Hi, I'm Stephen Zweibel. I'm the digital scholarship librarian, and I'm the co-founder of the CUNY AI Lab. I want to talk to you about how these things work, what they do in verifiable domains, some discussion of other fields, and a bit about where this might be heading. Pujals and Terilla have just covered the mathematics. I am a librarian, and I am reporting what mathematicians and institutions have said about the proofs. On September 8, OpenAI announced a blow-up for Navier–Stokes with an external force. On October 26, OpenAI announced an existence proof for four-dimensional Yang–Mills theory, checked in Lean. A committee chaired by David Gross, which OpenAI named in its own announcement, said on November 9 that OpenAI proved existence and did not prove a mass gap. On November 20, Levent Alpöge of Anthropic and Tristan Buckmaster of NYU posted a Navier–Stokes blow-up with no external force, in 79 pages and about 600,000 lines of Lean. Nobody outside has checked it yet. Also on November 20, Alpöge released a proof of the Riemann Hypothesis that he wrote with Claude. It is 17 million lines of Lean, and the Lean FRO and the Mathlib Initiative certified it on November 21. OpenAI and Anthropic are the sources for several of the fall's results, and both companies sell AI systems. I use coding agents every day.
+        </aside>
+      </section>
+
+      <!-- 3 · CHAT WINDOWS AND AGENTS -->
+      <section>
+        <h2>Chat windows and agents</h2>
+        <div class="content" style="justify-content: flex-start; margin-top: 30px;">
+          <div style="display: grid; grid-template-columns: 470px 592px; column-gap: 90px;">
+            <p class="panel-label">A chat window</p>
+            <p class="panel-label">An agent</p>
+          </div>
+          <svg class="diagram" viewBox="0 0 1152 332" width="1152" height="332" role="img" aria-label="Two drawings. A chat window with a question, an answer, and a box at the bottom where you type. An agent window with your folder on the left, a list of the steps so far, a box where the agent asks you before it does something, and a box at the bottom where you type.">
+            <!-- chat window -->
+            <rect x="1" y="1" width="468" height="330" rx="5" fill="#ffffff" stroke="#888888"/>
+            <line x1="1" y1="36" x2="469" y2="36" stroke="#d4d4d4"/>
+            <text x="20" y="24" font-size="13.5" fill="#5c5c5c">A chat app in your browser</text>
+            <rect x="296" y="62" width="150" height="40" rx="4" fill="#f3f3f3"/>
+            <text x="312" y="87" font-size="14" fill="#111111">Your question</text>
+            <text x="24" y="142" font-size="14" fill="#111111">The answer</text>
+            <rect x="24" y="156" width="330" height="9" fill="#d4d4d4"/>
+            <rect x="24" y="174" width="300" height="9" fill="#d4d4d4"/>
+            <rect x="24" y="192" width="318" height="9" fill="#d4d4d4"/>
+            <rect x="24" y="210" width="210" height="9" fill="#d4d4d4"/>
+            <rect x="24" y="264" width="422" height="46" rx="4" fill="#ffffff" stroke="#111111" stroke-width="2.5"/>
+            <text x="42" y="293" font-size="17" font-weight="700" fill="#111111">You type here</text>
+
+            <!-- agent window -->
+            <rect x="561" y="1" width="590" height="330" rx="5" fill="#ffffff" stroke="#888888"/>
+            <line x1="561" y1="36" x2="1151" y2="36" stroke="#d4d4d4"/>
+            <text x="580" y="24" font-size="13.5" fill="#5c5c5c">An agent app on your computer</text>
+            <line x1="752" y1="36" x2="752" y2="331" stroke="#d4d4d4"/>
+            <text x="580" y="64" font-size="14" font-weight="700" fill="#111111">Your folder</text>
+            <text x="580" y="92" font-size="13.5" fill="#111111" style="font-family: Menlo, Consolas, monospace;">dissertations.csv</text>
+            <text x="580" y="116" font-size="13.5" fill="#111111" style="font-family: Menlo, Consolas, monospace;">fulltext/</text>
+            <text x="580" y="140" font-size="13.5" fill="#111111" style="font-family: Menlo, Consolas, monospace;">rubric-v1.md</text>
+
+            <text x="772" y="64" font-size="14" font-weight="700" fill="#111111">Steps so far</text>
+            <path d="M773 87 l4 4 l8 -9" fill="none" stroke="#111111" stroke-width="1.6"/>
+            <text x="794" y="92" font-size="14" fill="#111111">Opened rubric-v1.md</text>
+            <path d="M773 111 l4 4 l8 -9" fill="none" stroke="#111111" stroke-width="1.6"/>
+            <text x="794" y="116" font-size="14" fill="#111111">Extracted the text of 23 PDFs</text>
+            <path d="M773 135 l4 4 l8 -9" fill="none" stroke="#111111" stroke-width="1.6"/>
+            <text x="794" y="140" font-size="14" fill="#111111">Opened one methods chapter</text>
+
+            <rect x="772" y="158" width="360" height="88" rx="4" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+            <text x="788" y="182" font-size="14" font-weight="700" fill="#111111">The agent asks you first</text>
+            <text x="788" y="204" font-size="14" fill="#111111">Check each quote against its PDF?</text>
+            <rect x="788" y="215" width="64" height="22" rx="3" fill="#111111"/>
+            <text x="820" y="231" font-size="12.5" text-anchor="middle" fill="#ffffff">Allow</text>
+            <rect x="860" y="215" width="64" height="22" rx="3" fill="#ffffff" stroke="#888888"/>
+            <text x="892" y="231" font-size="12.5" text-anchor="middle" fill="#111111">Deny</text>
+
+            <rect x="772" y="264" width="360" height="46" rx="4" fill="#ffffff" stroke="#111111" stroke-width="2.5"/>
+            <text x="790" y="293" font-size="17" font-weight="700" fill="#111111">You type here</text>
+          </svg>
+          <div style="display: grid; grid-template-columns: 470px 592px; column-gap: 90px; margin-top: 22px;">
+            <div></div>
+            <p style="font-size: 19pt;">Each step runs in a folder on your computer</p>
+          </div>
+        </div>
+        <aside class="notes">
+          I drew these two windows to stand for the real apps. Claude Code, Codex, and Pi are agents, and they often run the same models as the chat apps. In both windows you type plain English into the box at the bottom. With an agent you can watch each step as it runs, and you choose in its settings which steps you approve first.
+        </aside>
+      </section>
+
+      <!-- 4 · THE AGENT LOOP -->
+      <section data-vis="loop">
+        <h2>The agent loop</h2>
+        <div class="content">
+          <div style="display: flex; justify-content: center;">
+            <svg class="diagram" style="width: 660px;" viewBox="0 0 600 440" role="img" aria-label="A loop. The model writes a request to the program. The program runs a tool on your computer. The result comes back to the model. The program sometimes stops and asks you.">
+              <defs>
+                <marker id="arr-loop" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#111111"/></marker>
+              </defs>
+              <rect x="2" y="30" width="236" height="104" rx="4" fill="#ffffff" stroke="#888888"/>
+              <text x="120" y="74" text-anchor="middle" font-size="24" font-weight="700" fill="currentColor">The model</text>
+              <text x="120" y="108" text-anchor="middle" font-size="15" fill="#5c5c5c">writes the next step</text>
+
+              <rect x="362" y="30" width="236" height="104" rx="4" fill="#ffffff" stroke="#111111" stroke-width="1.5"/>
+              <text x="480" y="74" text-anchor="middle" font-size="24" font-weight="700" fill="currentColor">The program</text>
+              <text x="480" y="108" text-anchor="middle" font-size="15" fill="#5c5c5c">Claude Code, Codex, Pi</text>
+
+              <rect x="182" y="318" width="236" height="104" rx="4" fill="#ffffff" stroke="#888888"/>
+              <text x="300" y="362" text-anchor="middle" font-size="24" font-weight="700" fill="currentColor">Your computer</text>
+              <text x="300" y="396" text-anchor="middle" font-size="15" fill="#5c5c5c">files, commands, browser</text>
+
+              <line x1="242" y1="82" x2="356" y2="82" stroke="#111111" stroke-width="2" marker-end="url(#arr-loop)"/>
+              <text x="299" y="22" text-anchor="middle" font-size="19" fill="currentColor">a request</text>
+
+              <line x1="440" y1="138" x2="364" y2="312" stroke="#111111" stroke-width="2" marker-end="url(#arr-loop)"/>
+              <text x="398" y="268" font-size="19" fill="currentColor">runs a tool</text>
+
+              <line x1="236" y1="314" x2="160" y2="140" stroke="#111111" stroke-width="2" marker-end="url(#arr-loop)"/>
+              <text x="200" y="268" text-anchor="end" font-size="19" fill="currentColor">the result</text>
+
+              <rect x="470" y="166" width="128" height="62" rx="4" fill="none" stroke="#5c5c5c" stroke-dasharray="5 4"/>
+              <text x="534" y="192" text-anchor="middle" font-size="14" fill="#5c5c5c">sometimes</text>
+              <text x="534" y="215" text-anchor="middle" font-size="14" fill="#5c5c5c">asks you</text>
+
+              <circle id="loop-dot" cx="242" cy="82" r="8" fill="#111111" visibility="hidden"/>
+            </svg>
+          </div>
+        </div>
+        <aside class="notes">
+          The model is the same kind you use in a chat window. The model writes a request, the program runs it on your computer, and the program sends the result back to the model. The program repeats the cycle until the model returns no further request. When a step is wrong, the computer often returns an error message, and the program sends the error message to the model on the next turn. In the program's settings you choose which steps you approve first. The program shows the approval prompt, so only you can approve a step.
+        </aside>
+      </section>
+
+      <!-- 5 · WHY MATH FIRST -->
+      <section>
+        <h2>Verifiability</h2>
+        <div class="content">
+          <p class="lead">In math, researchers can leave AI running unattended against an answer key or a proof checker</p>
+          <ul class="cues after-lead">
+            <li>DeepSeek trained its model on math problems that came with an answer key <span class="cite">(Nature, 2025)</span></li>
+            <li>A program called Lean checked all 17 million lines of the Riemann proof, roughly 200 days of reading for a person</li>
+            <li>In the dissertation example coming up, I graded the agent's work myself</li>
+          </ul>
+        </div>
+        <aside class="notes">
+          Researchers used AI to settle old problems in mathematics before other fields because a program can check a mathematical answer. Companies train a model by giving it a problem, checking the answer it writes, and adjusting the model toward answers that pass. When a program does the checking, a company can repeat the cycle over and over with no person grading the answers. DeepSeek described its version in Nature in 2025. On math problems with one right answer, a program compared the model's final answer with the right one. In 2025 the AI researcher Jason Wei proposed what he calls verifier's rule, that the easier it is to check answers to a task, the easier it is to train AI to do the task. Andrej Karpathy made the same point in November 2025. Mathematicians can check whole proofs with a program too. Lean is a proof assistant, a program that accepts a proof only if every step follows. Levent Alpöge of Anthropic, working with Claude, released a proof of the Riemann Hypothesis on November 20 as 17,374,215 lines of Lean, and the Lean FRO and the Mathlib Initiative certified it the next day. A person reading one line a second without stopping would need about 200 days. Ben Green of Oxford wrote in the London Review of Books that he does not believe any mathematician could yet give a coherent colloquium talk on even the broad strategy. A shorter Lean proof of about 477,000 lines was published on November 25. Separately, on November 20, Ravi Vakil, the president of the American Mathematical Society, posted a 940-page manuscript by Alessandro Masullo. Masullo wrote his proposed proof without AI, and Brian Conrad has been reviewing it for months. About 90 volunteers have been writing it in Lean to check it, and nobody has confirmed it yet.
+        </aside>
+      </section>
+
+      <!-- 6 · DISSERTATIONS: FOLDER AND REQUEST -->
+      <section>
+        <h2>An agent reads 23 GC dissertations</h2>
+        <div class="content">
+          <div class="split" style="grid-template-columns: 0.9fr 1.1fr;">
+            <div>
+              <p class="panel-label">The folder on my computer</p>
+              <div class="files">
+                <div class="file"><p class="name">dissertations.csv</p><p class="desc">A list of 23 GC psychology dissertations from CUNY Academic Works</p></div>
+                <div class="file"><p class="name">fulltext/</p><p class="desc">PDFs of all 23 dissertations</p></div>
+                <div class="file"><p class="name">rubric-v1.md</p><p class="desc">A one-page rubric on participatory research</p><p class="desc">Question: Did members of the studied community help design or conduct the research?</p></div>
+              </div>
+            </div>
+            <div>
+              <p class="panel-label">My instructions to the agent</p>
+              <ul class="cues small" style="gap: 14px;">
+                <li>Apply the rubric to each dissertation, one at a time</li>
+                <li>Judge each one from the author's account of how the research was done</li>
+                <li>Back each decision with a quote and its page number</li>
+                <li>Build a web page where I can review the decisions</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <aside class="notes">
+          I made this example for a talk at the Critical Psychology Colloquium in October. On the left are the files in a folder on my computer, and on the right is a summary of the request I typed. I ran it on October 5 in Claude Code, with training turned off, on public dissertations. Under the rubric, Include means the author describes members of the studied community helping to design, conduct, analyze, or share the research. Exclude means community members took part only as participants or respondents. Review means the author claims participatory principles and doesn't describe what community members did. I turned off the approval prompts for the run, because there were only public PDFs and no passwords in the folder, and I read the transcript afterward.
+        </aside>
+      </section>
+
+      <!-- 7 · DISSERTATIONS: THE RUN -->
+      <section>
+        <h2>Steps the agent took</h2>
+        <div class="content" style="justify-content: flex-start; margin-top: 18px;">
+          <iframe class="replay-frame" src="demo/steps.html" title="Six moments from the agent's work on the dissertations"></iframe>
+        </div>
+        <aside class="notes">
+          Click Next to step through six moments, with their times. The whole thing was 58 actions in about six minutes. The lines beside a time are the agent's own notes, as they appeared in its window while it worked. The text its commands returned is in the grey boxes. It used pdftotext to pull the text and kept page markers so it could cite pages. When the agent searched for methods headings it got noise as well as headings, so it read each section itself. In the quote check, the agent's script did not find the quotation on page 63 of gc_etds-4460, because "follow-up" was split across a line break. The agent changed its check to handle hyphenated breaks and ran it again. The full transcript has all 58 actions, and I can replay them there in 90 seconds.
+        </aside>
+      </section>
+
+      <!-- 8 · RESULTS OF THE RUN -->
+      <section>
+        <h2>Results of the run</h2>
+        <div class="content">
+          <div class="split" style="grid-template-columns: 1.05fr 0.95fr; gap: 44px; align-items: center;">
+            <div style="display: grid; gap: 22px;">
+              <ul class="cues">
+                <li>The agent marked 14 dissertations Include, 2 Review, and 7 Exclude</li>
+                <li>It gave a quote and a page number for every decision</li>
+                <li>It checked every quote against the PDF</li>
+                <li>It flagged seven close calls for me to look at</li>
+              </ul>
+              <p class="small"><a href="run/decisions.html" target="_blank" rel="noopener">Open the review page</a></p>
+            </div>
+            <div>
+              <a href="run/decisions.html" target="_blank" rel="noopener"><img class="shot" src="img/run-review.png" alt="The review page the agent built, showing all 23 decisions. Each card shows a dissertation title, a one-sentence reason, a quoted passage, and a link to the PDF page."></a>
+              <p class="cap" style="margin-top: 8px !important;">The review page the agent built</p>
+            </div>
+          </div>
+        </div>
+        <aside class="notes">
+          The agent did a good job. I did not ask it to check its quotations. It wrote a script that compared every quotation with the text of the PDF page it had cited, and it ran the script itself. One comparison failed at first because a word was hyphenated across a line break, and the agent fixed its check and ran it again. In its final report it listed seven close calls for me to look at: the two it marked Review, four Includes where the community's role was limited, and the Hungary dissertation, gc_etds-1976. In the Hungary dissertation the author reports a participatory project, co-coordinated with homeless researchers, in Chapter 6, and the other chapters are historical and policy analysis, and the agent marked it Include. In the math example, Lean checked the entire proof. Here a script could check that the quotations are on their pages. I had no program to check the decisions themselves, or to find a relevant passage the agent passed over in the seven dissertations it excluded. Reading a sample of the decisions against the dissertations is the inter-rater check you already know. In my course, students doing the dataset project will have another person review a sample of the decisions.
+        </aside>
+      </section>
+
+      <!-- 9 · BEYOND MATH -->
+      <section>
+        <h2>Beyond math</h2>
+        <div class="content" style="gap: 34px;">
+          <div class="zones">
+            <div>
+              <p class="zone-head">Researchers are publishing original results made with AI systems in fields where an answer can be tested</p>
+              <ul class="cues tight zone-list">
+                <li>A proof of the Riemann Hypothesis in mathematics <span class="cite">(November 2026)</span></li>
+                <li>A proof of part of the Yang–Mills problem in physics <span class="cite">(October 2026)</span></li>
+                <li>A proof that VP ≠ VNP in computer science <span class="cite">(November 2026)</span></li>
+                <li>A new formula for gluon scattering in particle physics <span class="cite">(February 2026)</span></li>
+              </ul>
+            </div>
+            <div>
+              <p class="zone-head">In fields where an answer is hard to check, AI systems are further behind</p>
+              <ul class="cues tight zone-list">
+                <li>In the dissertation example, I reviewed the agent's decisions myself</li>
+                <li>On tasks that are harder to train AI systems on, METR found the same rate of improvement starting months later <span class="cite">(November 2026)</span></li>
+                <li>Professionals rated AI systems' work at least as good as an expert's on 1 in 8 tasks in 2024 and almost half in 2025 <span class="cite">(OpenAI's GDPval)</span></li>
+                <li>Scientists who use AI publish three times as many papers on a narrower range of data-rich topics <span class="cite">(Nature, January 2026)</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <aside class="notes" id="beyond-notes">
+          On the left are three proofs that a program checked this fall, in mathematics, physics, and computer science. OpenAI announced the Yang–Mills proof on October 26, and a committee chaired by David Gross said on November 9 that OpenAI proved existence and did not prove a mass gap. Anthropic and OpenAI each announced a Lean-checked proof that VP does not equal VNP on November 23. The fourth item is a February paper on gluon scattering amplitudes by Guevara, Lupsasca, Skinner, Strominger, and Weil. The authors report that they got the conjectured formula from GPT-5.2 Pro and a proof from an internal OpenAI model, and that they then checked it themselves. On the right are the dissertation decisions, and nobody has a program that can check them. METR, an independent evaluator, reported on November 20 that tasks costlier to build into training are reached about 4.6 months later per doubling of that cost, with about the same rate of improvement. It also found "worse judgment than human experts" in agents on tasks with no clear empirical feedback. In OpenAI's GDPval, professionals from 44 occupations graded the work blind: GPT-4o's work was rated as good as or better than an expert's on 12.5% of tasks, and Claude Opus 4.1's on 47.6%. Hao, Xu, Li, and Evans looked at 41.3 million natural-science papers in Nature in January: scientists who use AI publish 3.02 times as many papers, and the range of topics studied shrank 4.63% as they moved toward data-rich areas.
+        </aside>
+      </section>
+
+      <!-- 10 · FOUR RESPONSES FROM SCHOLARS -->
+      <section>
+        <h2>Four responses from scholars</h2>
+        <div class="content">
+          <div class="four">
+            <div>
+              <p class="resp">Some are walking away from problems researchers can now settle with AI systems</p>
+              <p class="case"><span>Noga Alon on Erdős problems, Quanta, August 2026</span></p>
+            </div>
+            <div>
+              <p class="resp">Some are using the tools heavily to attack harder problems</p>
+              <p class="case"><span>Alpöge and Buckmaster on Navier–Stokes, November 2026</span><span>Jeremy Avigad, October 2026</span></p>
+            </div>
+            <div>
+              <p class="resp">Some are holding results made with AI systems to disciplinary standards</p>
+              <p class="case"><span>Clay Mathematics Institute, December 4</span><span>Polymath proposal for a readable Riemann proof, November 24</span><span>SAIR Understanding challenge, December 4</span></p>
+            </div>
+            <div>
+              <p class="resp">Some are setting limits on academic use of AI, including refusal</p>
+              <p class="case"><span>AAUP resolution, June 2026</span></p>
+            </div>
+          </div>
+        </div>
+        <aside class="notes">
+          Scholars have responded in public in four ways this year, and I take one way on each of the next four slides. Most of the cases come from mathematicians because AI companies published results in mathematics first.
+        </aside>
+      </section>
+
+      <!-- 11 · WALK AWAY -->
+      <section>
+        <h2>Walk away from solvable problems</h2>
+        <div class="content">
+          <p class="lead">Some researchers are moving away from questions that they can now settle with AI systems</p>
+          <ul class="cues after-lead">
+            <li>Noga Alon, a Princeton mathematician, has stopped working on Erdős problems now that researchers are solving them with AI systems <span class="cite">(Quanta, August 2026)</span></li>
+            <li>Faculty in other fields may step back from routine descriptive surveys or standard replications</li>
+          </ul>
+        </div>
+        <aside class="notes">
+          Alon is at Princeton and estimates that he solved a few dozen Erdős problems over his career. He told Quanta, "Once AI started to solve them, there is no point anymore." Erdős problems are a long list of open questions that Paul Erdős left, and Thomas Bloom tracks them at erdosproblems.com. For the second bullet I have no reports yet. I am suggesting it as a possibility, and the same goes for the other-fields bullets on the next three slides.
+        </aside>
+      </section>
+
+      <!-- 12 · USE THE TOOLS HEAVILY -->
+      <section>
+        <h2>Use the tools heavily to attack harder problems</h2>
+        <div class="content">
+          <p class="lead">Some researchers are taking on larger questions by using AI systems for large searches and computations</p>
+          <ul class="cues after-lead">
+            <li>Levent Alpöge of Anthropic and Tristan Buckmaster of NYU used AI systems and Lean on their Navier–Stokes proof <span class="cite">(November 2026)</span></li>
+            <li>Jeremy Avigad of Carnegie Mellon argues for taking on harder problems <span class="cite">(October 2026)</span></li>
+            <li>Faculty in other fields may work with archives or datasets too large for one scholar or lab to read by hand</li>
+          </ul>
+        </div>
+        <aside class="notes">
+          Alpöge and Buckmaster's Navier–Stokes proof has no external force term, and Matei Coiculescu joined them on a companion paper on the Euler equations, arXiv 2611.26772. The Next Web reports that they used Claude and OpenAI's Codex, and nobody outside has checked either result yet. Jeremy Avigad, who directs the Institute for Computer-Aided Reasoning in Mathematics at Carnegie Mellon, made the general case for the choice Alpöge and Buckmaster made. Terence Tao published Avigad's essay "The Future of Mathematics" as a guest post on October 5, and Avigad gives solving harder problems as the first of his three answers.
+        </aside>
+      </section>
+
+      <!-- 13 · HOLD TO STANDARDS -->
+      <section>
+        <h2>Hold to disciplinary standards</h2>
+        <div class="content">
+          <p class="lead">Some scholars are treating a result made with an AI system as unfinished until people can explain and defend it under their field's standards</p>
+          <ul class="cues after-lead">
+            <li>The Clay Mathematics Institute, which awards the Millennium Prizes, says it stands by the principles behind its prize rules <span class="cite">(December 4)</span></li>
+            <li>Mathematicians are starting two projects to explain proofs that people do not yet understand <span class="cite">(Polymath proposal, November 24, and SAIR Understanding challenge, December 4)</span></li>
+            <li>Faculty in other fields may require verifiable sources and scholars who can defend an argument in person</li>
+          </ul>
+        </div>
+        <aside class="notes" id="standards-notes">
+          On December 4, Clay called Alpöge's announcement "a moment of enormous historic significance" and wrote that the path to rigorous human understanding will be "arduous." Clay did not restate the prize rules and said the principles behind them remain valid. On its rules page, Clay lists publication in a qualifying outlet, at least two years, and general acceptance in the mathematics community. Mathematicians have started two efforts toward a proof people can understand. Anurag Sahay, Will Sawin, and Lior Silberman proposed the Polymath project in a guest post on Terence Tao's blog. Tao chairs the board of the SAIR Foundation. In SAIR's challenge, teams pick a result whose proof is poorly understood, find the key idea, and explain it in a 15-minute video for mathematicians in other fields. SAIR opens registration on December 10 and releases results on March 31.
+        </aside>
+      </section>
+
+      <!-- 14 · REFUSE OR SET LIMITS -->
+      <section>
+        <h2>Refuse or set limits</h2>
+        <div class="content">
+          <p class="lead">Some faculty are declining to use AI systems for core scholarly or teaching work</p>
+          <ul class="cues after-lead">
+            <li>AAUP delegates demanded the right to opt out of AI systems in a June 2026 resolution against using AI to replace or devalue academic labor</li>
+            <li>Departments and committees may write AI rules for dissertations and journals, including rules for human-subjects and archival data</li>
+            <li>Faculty may set AI-free assignments where students have to learn a skill themselves</li>
+          </ul>
+        </div>
+        <aside class="notes">
+          Delegates approved resolution 5, "Taking Control of AI and Technology," at the AAUP's Biennial Meeting in June 2026. They also resolved that AI use affecting working conditions should be subject to collective bargaining and that faculty, staff, and students should have oversight bodies with authority over procurement. I am suggesting the possibilities in the last two bullets too. The resolution's full phrase is "de-skilling, replace, or devalue academic labor."
+        </aside>
+      </section>
+
+      <!-- 15 · SCHOLARLY COMMUNICATION -->
+      <section>
+        <h2>Scholarly communication</h2>
+        <div class="body" style="grid-template-columns: minmax(0, 1fr) 430px;">
+          <div class="vis left">
+            <svg class="diagram" id="arxiv-chart" viewBox="0 0 732 400" width="732" height="400" role="img" aria-label="New submissions to arXiv each month from January 2019 to November 2026. The count was 20,569 in September 2024 and 40,363 in September 2026."></svg>
+            <p class="cap">New submissions to arXiv each month, January 2019 to November 2026</p>
+          </div>
+          <ul class="cues small" id="scholcomm-cues" style="gap: 13px;">
+            <li>People post 100- to 200-page AI-written papers that no human has read <span class="cite">(Thomas Bloom, mathematician, in Quanta)</span></li>
+            <li>arXiv now limits each person to two papers a month <span class="cite">(since October 1)</span></li>
+            <li>More conference submissions are AI-written <span class="cite">(NeurIPS: 28% of position papers, up from 8%)</span></li>
+            <li>Reviewers are using AI too <span class="cite">(Pangram: 21% of ICLR peer reviews, November 2025)</span></li>
+          </ul>
+        </div>
+        <p class="src" id="scholcomm-src">arXiv monthly submission statistics, downloaded December 6, 2026, and arXiv blog, October 1, 2026. NeurIPS blog, June 2, 2026. Pangram Labs. Quanta, August 3, 2026.</p>
+        <aside class="notes" id="scholcomm-notes">
+          Authors can now produce papers faster than moderators and reviewers can read them. arXiv's staff report 20,569 new submissions for September 2024 and 40,363 for September 2026, then 42,152 for October and 41,912 for November. Thomas Bloom, who runs the Erdős problems site, told Quanta of the long AI-written papers people post, "no human has read it, and no human is going to read it." In May, Thomas Dietterich of arXiv's advisory council announced a one-year ban for authors who submit unchecked AI output. Since October 1, a submitter may post two papers in a calendar month and have three under review at once, under a limit that arXiv's staff announced that day. Conference organizers report more AI-written submissions too. NeurIPS reviewed its position-paper track in June and flagged 273 of 969 submissions, 28.2%, as substantially AI-written, up from 8.2% in 2025, and it desk-rejected 178. Reviewers use AI as well, and a year ago, in November 2025, Pangram ran its detector on the reviews for ICLR 2026 and classed 15,899 of them, 21%, as fully AI-generated.
+        </aside>
+      </section>
+
+      <!-- 16 · 2027 -->
+      <section>
+        <h2>2027</h2>
+        <div class="body" style="grid-template-columns: minmax(0, 1fr) 430px;">
+          <div class="vis left">
+            <svg class="diagram" id="horizon-chart" viewBox="0 0 732 400" width="732" height="400" role="img" aria-label="The length of task, in hours of expert work, that each AI model finishes half the time, by the model's release date, from 7 minutes in May 2024 to about 40 hours in September 2026. METR's trend line doubles about every 3.6 months. Extended as a dashed line, it reaches 200 hours, the longest task in METR's set, in July 2027."></svg>
+            <p class="cap" id="horizon-cap">The longest task each AI model can finish about half the time, measured in the hours it would take an expert (METR, an independent evaluator). The dashed line is the trend extended into 2027, which METR calls a naive extrapolation.</p>
+          </div>
+          <ul class="cues small" id="expect-cues" style="gap: 13px;">
+            <li>Faster progress as developers use AI systems to build their next models <span class="cite">(METR, November 2026)</span></li>
+            <li>Systems that can do five weeks of an expert's work by July 2027, if METR's trend continues</li>
+            <li>More results in other fields where an answer can be tested</li>
+            <li>More findings from models the public cannot use, like the cryptography weaknesses OpenAI and Anthropic reported on December 5</li>
+            <li>A few private companies that control the computing power still deciding what to publish and when</li>
+          </ul>
+        </div>
+        <p class="src" id="expect-src">METR, capability update, November 20, 2026 (Figure 10), and assessment of Anthropic, November 5, 2026. Anthropic and OpenAI joint statement, December 5, 2026.</p>
+        <aside class="notes" id="expect-notes">
+          METR is an independent evaluator. Each dot is one model at its release date, and its height is the length of task, in hours of expert work, that the model finishes half the time. METR puts the latest public models near 40 hours on its full task set and gives a range for the 40-hour estimate of 13 to about 2,600 hours. On the tasks a program can score, METR reports up to 27 hours. METR fits a trend that doubles about every 3.6 months, and by extending it METR gets 200 hours in July 2027. 200 hours is the longest task METR has, so METR cannot measure past 200 hours, and it calls the July 2027 projection a naive extrapolation. METR also wrote that it cannot rule out a drastic acceleration in the next couple of years on the public evidence. Developers now use AI to build models, so they may keep up the 3.6-month pace. On November 5, METR assessed Anthropic, the company that makes the Claude models I use, and found it improving its models at about 1.9 times its earlier rate. METR attributed about 80% of the speedup to AI and noted that Anthropic redacted a majority of the evidence. Researchers are publishing in the testable fields from the earlier slide. On December 5, Anthropic and OpenAI said they had found weaknesses in "some of the cryptography that protects the internet" while testing unreleased models, and that they are moving their own systems to post-quantum cryptography by the first half of 2027. They also said they are not publishing their methods or exact discovery timelines, so readers outside the companies and the government cannot check the claim. A few companies own the computing power for work at this scale, and they decide what to publish and when.
+        </aside>
+      </section>
+
+      <!-- 17 · SOURCES -->
+      <section>
+        <h2>Sources</h2>
+        <div class="sources" id="sources">
+          <p>Lean FRO and Mathlib Initiative, "Lean verification of the Riemann Hypothesis," Lean community blog, November 21, 2026.</p>
+          <p>DeepSeek-AI, "DeepSeek-R1 incentivizes reasoning in LLMs through reinforcement learning," Nature 645, 633–638, 2025. Jason Wei, "Asymmetry of verification and verifier's rule," jasonwei.net, July 15, 2025. Andrej Karpathy on verifiability, November 16, 2025, quoted by Simon Willison.</p>
+          <p>Alessandro Masullo, The Music of the Primes, manuscript posted November 20, 2026, and its Lean formalization project, github.com/mccorvie/riemann-masullo.</p>
+          <p>Clay Mathematics Institute, statement on the Millennium Prize Problems, December 4, 2026, and prize rules, claymath.org.</p>
+          <p>OpenAI announcements, September 8 and October 26, 2026. Levent Alpöge and Tristan Buckmaster, Navier–Stokes preprint, November 20, 2026. Alpöge, Buckmaster, and Matei Coiculescu, arXiv:2611.26772.</p>
+          <p>Guevara, Lupsasca, Skinner, Strominger, and Weil, arXiv:2602.12176, February 13, 2026.</p>
+          <p>Konstantin Kakaes, "Why the Legendary Erdős Problems Are Falling to AI," Quanta Magazine, August 3, 2026, and Quanta's weekly math and AI dispatch, October 29 to December 3, 2026.</p>
+          <p>Ben Green, London Review of Books, December 2026, quoted in Quanta.</p>
+          <p>Jeremy Avigad, "The Future of Mathematics," guest post on Terence Tao's blog, October 5, 2026.</p>
+          <p>Anurag Sahay, Will Sawin, and Lior Silberman, "G.R.H. Polymath," guest post on Terence Tao's blog, November 24, 2026.</p>
+          <p>Terence Tao, "New SAIR competition: the Understanding challenge," December 4, 2026.</p>
+          <p>AAUP, "Taking Control of AI and Technology," resolution 5, Biennial Meeting, June 2026.</p>
+          <p>arXiv, monthly submission statistics, arxiv.org/stats/monthly_submissions, downloaded December 6, 2026, and "Updated rate limit policy," arXiv blog, October 1, 2026.</p>
+          <p>NeurIPS, "AI-generated papers in the NeurIPS 2026 position paper track," June 2, 2026.</p>
+          <p>Pangram Labs, "Pangram Predicts 21% of ICLR Reviews are AI-Generated," November 2025.</p>
+          <p>Anthropic and OpenAI, "Joint statement from Anthropic and OpenAI on recent advances in cryptography," December 5, 2026.</p>
+          <p>METR, Q4 2026 capability update, November 20, 2026, Figure 10 data, and assessment of Anthropic, November 5, 2026.</p>
+          <p>Tejal Patwardhan et al., "GDPval: Evaluating AI Model Performance on Real-World Economically Valuable Tasks," arXiv:2510.04374, October 2025.</p>
+          <p>Qianyue Hao, Fengli Xu, Yong Li, and James Evans, "Artificial intelligence tools expand scientists' impact but contract science's focus," Nature, January 14, 2026, doi:10.1038/s41586-025-09922-y.</p>
+          <p>The dissertation run: Claude Code, October 5, 2026, on 23 public dissertations from CUNY Academic Works. The review page is linked on slide 8.</p>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+  <script src="data.js"></script>
+  <script src="deck.js"></script>
+</body>
+</html>

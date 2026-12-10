@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Participatory Research Decisions</title>
+<style>
+  :root {
+    --bg: #f7f6f2; --card: #ffffff; --text: #1d1d1b; --muted: #66645e; --line: #dedbd2;
+    --include: #1f7a4d; --include-bg: #e3f2ea;
+    --exclude: #8a3b2e; --exclude-bg: #f6e6e2;
+    --review: #8a6a10; --review-bg: #f6efd8;
+    --accent: #2c5d8f;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #161614; --card: #201f1c; --text: #ecebe6; --muted: #a29f96; --line: #37352f;
+      --include: #7fd3a5; --include-bg: #1c3428;
+      --exclude: #eba595; --exclude-bg: #3a221d;
+      --review: #e5c66b; --review-bg: #352d14;
+      --accent: #8db8e3;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.5 Georgia, "Iowan Old Style", serif;
+  }
+  main { max-width: 860px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 1.6rem; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 24px; font-family: system-ui, sans-serif; font-size: .9rem; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; font-family: system-ui, sans-serif; }
+  .filters button {
+    border: 1px solid var(--line); background: var(--card); color: var(--text);
+    border-radius: 999px; padding: 6px 14px; font: inherit; font-size: .9rem; cursor: pointer;
+  }
+  .filters button[aria-pressed="true"] { border-color: var(--text); font-weight: 600; }
+  .filters .n { color: var(--muted); margin-left: 4px; }
+  article {
+    background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+    padding: 18px 20px; margin-bottom: 14px;
+  }
+  .head { display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; }
+  .title { font-size: 1.08rem; margin: 0; }
+  .title a { color: var(--text); text-decoration: none; }
+  .title a:hover { text-decoration: underline; }
+  .meta { color: var(--muted); font-family: system-ui, sans-serif; font-size: .8rem; margin-top: 2px; }
+  .badge {
+    flex: none; font-family: system-ui, sans-serif; font-size: .78rem; font-weight: 700;
+    letter-spacing: .03em; text-transform: uppercase; padding: 3px 10px; border-radius: 4px;
+  }
+  .Include { color: var(--include); background: var(--include-bg); }
+  .Exclude { color: var(--exclude); background: var(--exclude-bg); }
+  .Review  { color: var(--review);  background: var(--review-bg); }
+  .reason { margin: 12px 0 10px; }
+  blockquote {
+    margin: 0; padding: 2px 0 2px 14px; border-left: 3px solid var(--line);
+    color: var(--muted); font-style: italic;
+  }
+  .page { font-family: system-ui, sans-serif; font-size: .8rem; margin-top: 6px; }
+  .page a { color: var(--accent); }
+  .empty { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Participatory research decisions</h1>
+  <p class="sub">23 Graduate Center psychology dissertations, judged with rubric v1 from each author's account of how the research was done.</p>
+  <div class="filters" role="group" aria-label="Filter by decision"></div>
+  <div id="list"></div>
+</main>
+<script>
+const DATA = [{"id": "gc_etds-6750", "decision": "Exclude", "evidence": "In this exploratory study, I interviewed school teachers, counselors, and architects (three professional groups deeply involved with school environments) to understand their concerns about school safety and the strategies they use to enhance it.", "pdf_page": 91, "reason": "Educators and architects took part only as interviewees; \"participatory processes\" in the abstract describes the architects' own design practice, not how this research was done.", "rubric_version": "v1", "title": "An Ecological Approach to School Climate, Safety, And Space: Accounts From Educators, Architects, And Guidelines", "year": "2026", "url": "https://academicworks.cuny.edu/gc_etds/6750"}, {"id": "gc_etds-1976", "decision": "Include", "evidence": "Justice on the Streets was coordinated by four AVM activists, two of whom are housed with training in the social sciences (the author was one of them) and two long-time homeless members. After a few failed attempts at recruitment, we decided to offer a small stipend and managed to bring together a team of 18 researchers by September, 2011.", "pdf_page": 222, "reason": "The author co-coordinated the participatory action research that Chapter 6 analyzes, in which homeless researchers set the research question, built the questionnaire, and collected data; the rest of the dissertation is historical and policy analysis.", "rubric_version": "v1", "title": "(In)Justice on the Streets: The Long Housing Crisis in Hungary from Above and Below", "year": "2013", "url": "https://academicworks.cuny.edu/gc_etds/1976"}, {"id": "gc_etds-2559", "decision": "Exclude", "evidence": "Phase 3. An online discussion forum. The discussion allowed me to directly solicit the perspective of the bloggers and provided them an opportunity to connect directly with other bloggers.", "pdf_page": 71, "reason": "Bloggers with MS were analyzed, surveyed, and joined a discussion forum as participants; \"participatory\" appears only as a topic (patients expected to be 'participatory' patients).", "rubric_version": "v1", "title": "Blogging Chronic Illness and Negotiating Patient-hood: Online Narratives of Women with MS", "year": "2013", "url": "https://academicworks.cuny.edu/gc_etds/2559"}, {"id": "gc_etds-91", "decision": "Exclude", "evidence": "This research was conducted using an existing data set provided by Dr. David Gray, Ph. D., Associate Professor of Neurology and Occupational Therapy at Washington University School of Medicine in St. Louis, MO (Appendix B).", "pdf_page": 44, "reason": "A secondary analysis of survey data from wheelchair users; \"participation\" is the topic (community participation), and no community members helped design or conduct the study.", "rubric_version": "v1", "title": "Development of a model of participation of community-based, discretionary activities by people who use wheelchairs", "year": "2014", "url": "https://academicworks.cuny.edu/gc_etds/91"}, {"id": "gc_etds-5432", "decision": "Include", "evidence": "Following this initial scoping phase, I created a community advisory board whose role was to assist in shaping the methodology, analysis, and dissemination of the study.", "pdf_page": 25, "reason": "An advisory board of Lebanese practitioners working on collective violence gave feedback that narrowed the study's scope, identified interviewees, commented on the codes, and planned dissemination (pp. 25-26, 30).", "rubric_version": "v1", "title": "Artists, Activists, and Therapists Making Meaning of Collective Violence in Lebanon: A Community-Engaged Participatory Research Study", "year": "2023", "url": "https://academicworks.cuny.edu/gc_etds/5432"}, {"id": "gc_etds-3939", "decision": "Exclude", "evidence": "Participants were adult United States residents (Mage = 31.21, SD = 11.56) recruited from Prolific (www.prolific.co), an online crowdsourcing research website.", "pdf_page": 38, "reason": "An online mock-juror experiment in which participants only completed the study; nobody from a studied community helped design or run it.", "rubric_version": "v1", "title": "Wrongful Conviction Documentaries: Influences of Crime Media Exposure on Mock Juror Decision-Making", "year": "2020", "url": "https://academicworks.cuny.edu/gc_etds/3939"}, {"id": "gc_etds-80", "decision": "Include", "evidence": "I conducted most of the interviews; in some cases they were conducted by MM women who showed interest in conducting the interviews.", "pdf_page": 72, "reason": "Mahila Milan women, a collective of settlement dwellers, chose participants with the author, conducted some interviews, and helped revise the method; the Alliance also selected the sites (pp. 68-72).", "rubric_version": "v1", "title": "The Meaning, Experience, and Value of 'Common Space' for Women and Children in Urban Poor Settlements in India", "year": "2014", "url": "https://academicworks.cuny.edu/gc_etds/80"}, {"id": "gc_etds-957", "decision": "Review", "evidence": "I have never thought of the BxCRRB or its coordinators as my unknowing participants but as my colleagues, co-researchers and teachers.", "pdf_page": 62, "reason": "The author calls the Bronx board co-researchers and frames the work as decolonial and participatory, but the procedures (pp. 49-53) show board members only in a focus group, being observed, and sharing documents, with no described role in designing, conducting, or analyzing the study.", "rubric_version": "v1", "title": "Nepantla and Ubuntu Ethics Para Nosotros: Beyond Scrupulous Adherence Toward Threshold Perspectives of Participatory/Collaborative Research Ethics", "year": "2015", "url": "https://academicworks.cuny.edu/gc_etds/957"}, {"id": "gc_etds-1593", "decision": "Include", "evidence": "The activities in the Article 15 Project encouraged participants to generate and analyze data themselves.", "pdf_page": 72, "reason": "Members of the children's associations diagrammed and analyzed their own groups' power structures and changed the tool's design (adding an adolescent age cohort, p. 69), though the cross-group comparison in the dissertation was the author's own secondary analysis.", "rubric_version": "v1", "title": "An Analysis of the Organizational Structures of New Types of Children's Associations in Relation to Changing Views of Children's Capacities as Citizens", "year": "2016", "url": "https://academicworks.cuny.edu/gc_etds/1593"}, {"id": "gc_etds-5932", "decision": "Include", "evidence": "The overall BGP research team decided to collect data using a mixed-method approach, which included the development of a survey, focus groups, and a PhotoVoice project.", "pdf_page": 75, "reason": "Black adolescent girls trained as BlackGIRL Project co-researchers chose the methods and built the survey, focus-group protocol, and PhotoVoice project themselves.", "rubric_version": "v1", "title": "The BlackGIRL Project: Examining the Impact and Manifestation of Colorism among Black Adolescent Girls in the United States: A Critical Participatory Action Research Approach", "year": "2024", "url": "https://academicworks.cuny.edu/gc_etds/5932"}, {"id": "gc_etds-780", "decision": "Include", "evidence": "Students were split up into two or three groups, and they were given the pile of images to sort. They spread out the pictures onto the large tables and searched them for similar ideas, and then the clustered were into themes and ideas.", "pdf_page": 122, "reason": "Beyond taking photographs, the immigrant students sorted the photo set into themes and then reduced those themes, so they helped with the analysis, though the author also treats the pile sorts as member checking and as data (p. 124).", "rubric_version": "v1", "title": "Exploring the Uses of Cultural Funds of Knowledge Among Ethnic Minority Immigrant College Students in Their Constructions of Learning Identities Within a Collaborative Photovoice Project", "year": "2016", "url": "https://academicworks.cuny.edu/gc_etds/780"}, {"id": "gc_etds-3744", "decision": "Include", "evidence": "For the next six months, we designed a three-part oral history series that would be nested within their monthly sister circles, which were gatherings of women and GNC people to share stories and build community.", "pdf_page": 32, "reason": "The study was co-designed with Jahajee Sisters, Indo-Caribbean participants trained in oral history interviewed one another, and nine community members co-authored the digital archive (pp. 26-33).", "rubric_version": "v1", "title": "Interrupting Intergenerational Silences between Indo-Caribbean Women and Gender Non-Conforming People Through Participatory Oral History and Digital Archiving", "year": "2020", "url": "https://academicworks.cuny.edu/gc_etds/3744"}, {"id": "gc_etds-1922", "decision": "Review", "evidence": "The second and third waves of data collection used a participatory action research design approach.", "pdf_page": 94, "reason": "The author calls the Boston GLASS young men \"collaborative partners\" in a PAR design, but the procedures show them making identity maps and wordles as workshop participants, and their review of the findings was put off until after the defense (pp. 99-101).", "rubric_version": "v1", "title": "Expanding Intersectionality Praxis: Informing Culturally-Responsive Programming for Black and Latino Gay and Bisexual Young Men", "year": "2017", "url": "https://academicworks.cuny.edu/gc_etds/1922"}, {"id": "gc_etds-1367", "decision": "Exclude", "evidence": "A total of 203 participants were recruited for this study from a subject pool at a large university in exchange for three research credits.", "pdf_page": 62, "reason": "Two subject-pool studies, a survey and a lab experiment, in which college students only served as respondents and subjects.", "rubric_version": "v1", "title": "Gendered Expression Online: Exploring Gendered Communication on Facebook and in a Collaborative Editing Task", "year": "2016", "url": "https://academicworks.cuny.edu/gc_etds/1367"}, {"id": "gc_etds-4460", "decision": "Exclude", "evidence": "Participants will complete the following measures the day before drug exposure (via hardcopy questionnaire during the bus ride to the retreat center), two days after drug exposure (via hardcopy questionnaire during the bus ride back to Amsterdam) and at a one-month follow-up (via online questionnaire).", "pdf_page": 63, "reason": "The \"collaboration\" with The Psychedelic Society supplied the retreat setting and recruitment, and the attendees only filled out questionnaires.", "rubric_version": "v1", "title": "The Effect of Psilocybin on Personality", "year": "2021", "url": "https://academicworks.cuny.edu/gc_etds/4460"}, {"id": "gc_etds-6391", "decision": "Exclude", "evidence": "In total, 49 collaborative groups of 3 members each were tested: 27 in the Private condition and 22 in the Public condition.", "pdf_page": 36, "reason": "\"Collaborative\" names the experimental condition (group recall); participants were tested subjects paid in credit or cash and had no part in designing or conducting the research.", "rubric_version": "v1", "title": "Collaborative Memory and Metamemory: The Impact of Normative and Informational Motivations on Conformity", "year": "2025", "url": "https://academicworks.cuny.edu/gc_etds/6391"}, {"id": "gc_etds-2794", "decision": "Include", "evidence": "Without such resources, our team recruited four former food delivery cyclists. These team participants brought an intimate knowledge of delivery work along with multi-lingual language expertise in Spanish, Mandarin, Fuzhounese, and English.", "pdf_page": 41, "reason": "Former delivery workers sat on the Delivering Justice PAR team that set the research question and ran the fieldwork, and the Chinese Mutual Association of delivery workers served as a partner (pp. 41-43).", "rubric_version": "v1", "title": "Delivering Justice: Food Delivery Cyclists in New York City", "year": "2018", "url": "https://academicworks.cuny.edu/gc_etds/2794"}, {"id": "gc_etds-210", "decision": "Include", "evidence": "In Chapter Four, I explore the embodied research methodology we devised to analyze and disseminate the research, in which we used variously situated knowledge across the research team to metabolize the PFJ survey/focus group data.", "pdf_page": 43, "reason": "The dissertation studies the Polling for Justice collective, in which New York City youth researchers drafted and distributed a youth-to-youth survey, analyzed the results together, and disseminated them through performances (pp. 42-46).", "rubric_version": "v1", "title": "The Knowing Body: Participatory Artistic-Embodied Methodologies for Re-Imagining Adolescence", "year": "2014", "url": "https://academicworks.cuny.edu/gc_etds/210"}, {"id": "gc_etds-3850", "decision": "Include", "evidence": "The research activities described in this paper were conducted by a participatory group of autistic and non-autistic researchers that included the authors of this paper and a larger group that collaborated more distally in this and other research initiatives.", "pdf_page": 76, "reason": "Autistic co-authors drew and revised the emotion scale, proposed the energy dimension, and co-coded the data, and a participatory group designed, analyzed, and disseminated the first study (p. 41).", "rubric_version": "v1", "title": "Exploring Influences on Autistic Identity Development in Adolescence and Early Adulthood", "year": "2020", "url": "https://academicworks.cuny.edu/gc_etds/3850"}, {"id": "gc_etds-6812", "decision": "Include", "evidence": "Regular consultations were held with India Home staff and community leaders to tailor recruitment methods and study materials to the cultural and linguistic preferences of participants.", "pdf_page": 62, "reason": "Community leaders and India Home staff shaped recruitment and study materials, senior focus groups gave feedback that refined the survey, and a research assistant from the community helped recruit and collect data (pp. 62-65); the account is brief, so this is a weaker Include.", "rubric_version": "v1", "title": "Alzheimer’s Disease and Related Dementias Risk Profiles and Health Literacy among South Asian Seniors", "year": "2026", "url": "https://academicworks.cuny.edu/gc_etds/6812"}, {"id": "gc_etds-4115", "decision": "Include", "evidence": "Y.O.C, the film editor/director, and myself designed the video interview protocol that we would use for the documentary video interview.", "pdf_page": 98, "reason": "The youth organizers co-designed the interview protocol and community assessment survey, were trained in transcription and thematic analysis, transcribed the interviews as a team, and reviewed the author's codes at every stage (pp. 98-100).", "rubric_version": "v1", "title": "Grassroots Tales: Journeys of Inward Healing and Outward Movement Building – “A story of youth development and healing”", "year": "2020", "url": "https://academicworks.cuny.edu/gc_etds/4115"}, {"id": "gc_etds-79", "decision": "Include", "evidence": "Based on the tradition of community self-surveys and the principles of critical participatory action research for social justice (Fine, 2006; Torre & Fine, 2011), we had worked with March organizers to identify key questions to be addressed and to think about the practices and products that would be most relevant and useful to both peace scholars and advocates.", "pdf_page": 41, "reason": "World March organizers and supporters helped set the questions and develop and pilot the testimony protocol for the Memoscopio archive (pp. 41-45), though the dissertation's analysis of that archive was the author's own (pp. 112-116).", "rubric_version": "v1", "title": "\"When I Heard about the March\": Testimonies and Participatory Archiving in Peacebuilding", "year": "2014", "url": "https://academicworks.cuny.edu/gc_etds/79"}, {"id": "gc_etds-5811", "decision": "Include", "evidence": "Over the course of the semester, the group came together to (1) consider which skills Autistic collaborators felt were important for work, (2) analyze the art created by Autistic collaborators about those skills", "pdf_page": 203, "reason": "In the Chapter 4 Photovoice study, eight autistic collaborators chose the skill themes, analyzed the artwork, and helped disseminate the findings, and a participatory group of autistic stakeholders also rated the workshop learning objectives (pp. 45-46).", "rubric_version": "v1", "title": "Creatively Addressing the Employment Gap: Using Creativity and the Arts to Help Autistic Adolescents and Young Adults Build Skills for Employment", "year": "2024", "url": "https://academicworks.cuny.edu/gc_etds/5811"}];
+const ORDER = ["All", "Include", "Review", "Exclude"];
+let current = "All";
+
+const filters = document.querySelector(".filters");
+const list = document.getElementById("list");
+
+function esc(s) {
+  return String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+}
+
+function renderFilters() {
+  filters.innerHTML = ORDER.map(k => {
+    const n = k === "All" ? DATA.length : DATA.filter(d => d.decision === k).length;
+    return `<button type="button" data-k="${k}" aria-pressed="${k === current}">${k}<span class="n">${n}</span></button>`;
+  }).join("");
+}
+
+function renderList() {
+  const rows = DATA.filter(d => current === "All" || d.decision === current);
+  list.innerHTML = rows.length ? rows.map(d => `
+    <article>
+      <div class="head">
+        <div>
+          <h2 class="title"><a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.title)}</a></h2>
+          <div class="meta">${esc(d.id)} · ${esc(d.year)}</div>
+        </div>
+        <span class="badge ${esc(d.decision)}">${esc(d.decision)}</span>
+      </div>
+      <p class="reason">${esc(d.reason)}</p>
+      <blockquote>“${esc(d.evidence)}”</blockquote>
+      <div class="page"><a href="${esc(d.url)}" target="_blank" rel="noopener">PDF page ${d.pdf_page}</a></div>
+    </article>`).join("") : `<p class="empty">No dissertations with this decision.</p>`;
+}
+
+filters.addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  current = b.dataset.k;
+  renderFilters();
+  renderList();
+});
+
+renderFilters();
+renderList();
+</script>
+</body>
+</html>
