@@ -1,0 +1,1531 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run Transcript</title><style>
+:root{--bg:#fff;--fg:#111;--muted:#5c5c5c;--line:#d4d4d4;--tint:#f3f3f3;--link:#1a4f9c;--include:#1d6b3f;--review:#9a5b00;color-scheme:light}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 "Helvetica Neue",Helvetica,Arial,sans-serif}
+main{max-width:960px;margin:0 auto;padding:24px 20px 80px}
+h1{font-size:1.7rem;margin:0 0 6px} .meta{color:var(--muted);margin:0 0 18px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.bar button{font:inherit;padding:5px 14px;border-radius:3px;border:1px solid #888;background:var(--bg);color:var(--fg);cursor:pointer}
+.bar button.primary{background:var(--fg);border-color:var(--fg);color:var(--bg);font-weight:600}
+.clock{font-variant-numeric:tabular-nums;color:var(--muted);margin-left:auto}
+.prompt{background:var(--tint);padding:14px 16px;font-family:Menlo,monospace;font-size:.86rem;white-space:pre-wrap}
+section{margin-top:30px} h2{font-size:1.2rem;margin:0 0 6px;display:flex;gap:10px;align-items:baseline} h2 .n{color:var(--muted)}
+.pn{color:var(--muted);margin:0 0 12px;max-width:72ch}
+.act{border-top:1px solid var(--line);padding:10px 0;margin:4px 0}
+.hd{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap} .num{font-weight:700;font-size:.85rem;min-width:72px} .time{color:var(--muted);font-size:.8rem;font-variant-numeric:tabular-nums} .desc{flex:1}
+details{margin-top:6px} summary{cursor:pointer;color:var(--muted);font-size:.85rem}
+pre{background:var(--tint);padding:10px;overflow-x:auto;font-size:.78rem;white-space:pre-wrap;word-break:break-word}
+.say{margin:10px 0;padding:2px 0 2px 12px;border-left:3px solid var(--line)}
+.say .time{margin-right:8px}
+.shot{display:block;margin-top:8px} .shot img{max-width:100%;max-height:340px;object-fit:cover;object-position:top;border:1px solid var(--line)}
+.dec{margin:8px 0 2px;padding:8px 10px;background:var(--tint)} .dec .ev{margin:6px 0 2px} .dec .rs{margin:0;color:var(--muted);font-size:.92rem}
+.tag{font-size:.75rem;font-weight:700;padding:2px 6px;border:1.5px solid currentColor;color:var(--muted)}
+.tag.include{color:var(--include)} .tag.review{border-style:dashed;color:var(--review)}
+.final{background:var(--tint);padding:14px 16px;white-space:pre-wrap}
+a{color:var(--link)} .hidden{display:none !important}
+.ev.reveal{animation:fade .35s ease-out} @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.ev.reveal{animation:none}}
+</style></head><body><main>
+<h1>Transcript of the October 5 run</h1>
+<p class="meta">Claude Code, run in a folder holding dissertations.csv, the 23 PDFs, and rubric-v1.md. 58 actions in 6 minutes 5 seconds. Times are minutes:seconds from the start. The agent could edit files in the folder and run commands without asking. <a href="decisions.html">Open the review page</a>.</p>
+<div class="bar"><button id="replay" class="primary">Replay the run</button><label>in <select id="speed"><option value="45">45 seconds</option><option value="90" selected>90 seconds</option><option value="180">3 minutes</option></select></label><button id="all">Show everything</button><span class="clock" id="clock"></span></div>
+<p class="prompt ev" data-t="0">This folder has dissertations.csv, a list of 23 GC psychology dissertations from CUNY Academic Works; their full texts in fulltext/; and rubric-v1.md, a rubric. Apply the rubric to each dissertation, one at a time. For each one, extract the text, find where the author describes how the research was done, and read that part before deciding. Do not use keyword matching. Save the decisions in a new file with one row per dissertation: the id, the decision, a quoted passage as evidence with its PDF page number, a one-sentence reason, and the rubric version. Do not change dissertations.csv. Then build a simple web page where I can read each decision beside the title and its evidence, and filter by decision. Do not start a server or open a browser; tell me how to open it.</p>
+<section><h2 class="ev" data-t="4"><span class="n">1</span> Pulled the text out of each PDF, page by page</h2><p class="pn ev" data-t="4">The agent listed the folder, recorded a checksum of dissertations.csv, and ran <code>pdftotext</code> on all 23 PDFs, marking where each PDF page begins so it could cite page numbers later.</p><div class="act ev" data-t="4"><div class="hd"><span class="num">Action 1</span><span class="time">0:04</span><span class="desc">List files, show rubric and CSV header</span></div><details><summary>Command</summary><pre>ls -la &amp;&amp; ls fulltext | head -50 &amp;&amp; cat rubric-v1.md &amp;&amp; head -c 3000 dissertations.csv &amp;&amp; wc -l dissertations.csv; which pdftotext; uv --version</pre></details><details><summary>Output</summary><pre>total 128
+drwxr-xr-x@  8 user            wheel    256 Oct  5 13:56 .
+drwx------@ 33 user            wheel   1056 Oct  5 13:55 ..
+-rw-r--r--@  1 user            wheel     60 Oct  5 13:55 .source-sha
+-rw-r--r--@  1 user            wheel  57028 Oct  5 13:55 dissertations.csv
+drwxr-xr-x@ 25 user            wheel    800 Oct  5 13:55 fulltext
+-rw-r--r--@  1 user            wheel   1078 Oct  5 13:55 rubric-v1.md
+-rw-r--r--@  1 user            wheel      0 Oct  5 13:56 run-report.txt
+-rw-r--r--@  1 user            wheel      0 Oct  5 13:56 run-stderr.txt
+gc_etds-1367.pdf
+gc_etds-1593.pdf
+gc_etds-1922.pdf
+gc_etds-1976.pdf
+gc_etds-210.pdf
+gc_etds-2559.pdf
+gc_etds-2794.pdf
+gc_etds-3744.pdf
+gc_etds-3850.pdf
+gc_etds-3939.pdf
+gc_etds-4115.pdf
+gc_etds-4460.pdf
+gc_etds-5432.pdf
+gc_etds-5811.pdf
+gc_etds-5932.pdf
+gc_etds-6391.pdf
+gc_etds-6750.pdf
+gc_etds-6812.pdf
+gc_etds-780.pdf
+gc_etds-79.pdf
+gc_etds-80.pdf
+gc_etds-91.pdf
+gc_etds-957.pdf
+# Rubric, version 1
+
+For each dissertation, decide whether the research was participatory: did people from the community being studied help design or conduct it?
+
+Judge from the author&#x27;s own account of how the research was done, usually the methods chapter. Do not look anything up.
+
+## Decisions
+
+**Include.** The author describes members of the studied community helping to design, conduct, analyze, or disseminate the research, for example as co-researchers, youth researchers, or members of a research collective.
+
+**Exclude.** Community members took part only as participants, interviewees, or survey respondents. Or the author uses &quot;participatory,&quot; &quot;participation,&quot; or &quot;collaborative&quot; for the topic, a partner&#x27;s own practice, or recruitment, not for how this research was done.
+
+**Review.** The author claims participatory or community-based principles, or na
+… [3,322 more characters]</pre></details></div><div class="act ev" data-t="10"><div class="hd"><span class="num">Action 2</span><span class="time">0:10</span><span class="desc">Extract per-page text from each PDF</span></div><details><summary>Command</summary><pre>S=~/run/scratchpad &amp;&amp; mkdir -p $S/text &amp;&amp; shasum dissertations.csv &gt; $S/csv.sha &amp;&amp; cat .source-sha &amp;&amp; for f in fulltext/*.pdf; do id=$(basename $f .pdf); pdftotext -layout $f - | awk &#x27;BEGIN{RS=&quot;\f&quot;; p=1} {print &quot;=== PDF PAGE &quot; p &quot; ===&quot;; print; p++}&#x27; &gt; $S/text/$id.txt; echo &quot;$id $(pdfinfo $f | grep Pages | awk &#x27;{print $2}&#x27;) $(wc -l &lt; $S/text/$id.txt)&quot;; done; cut -d, -f1,2 dissertations.csv | head -30</pre></details><details><summary>Output</summary><pre>4af54777273378867db383a1cbd13c46b7eff386  dissertations.csv
+gc_etds-1367 153     6977
+gc_etds-1593 199     9626
+gc_etds-1922 227    12887
+gc_etds-1976 317    16611
+gc_etds-210 194     8130
+gc_etds-2559 186     8535
+gc_etds-2794 274    12778
+gc_etds-3744 158     7649
+gc_etds-3850 164     7542
+gc_etds-3939 111     4995
+gc_etds-4115 305    15255
+gc_etds-4460 193     8904
+gc_etds-5432 105     4798
+gc_etds-5811 426    15366
+gc_etds-5932 250    10385
+gc_etds-6391 173     8144
+gc_etds-6750 180     8529
+gc_etds-6812 150     6776
+gc_etds-780 442    20242
+gc_etds-79 257    11867
+gc_etds-80 447    22450
+gc_etds-91 143     5625
+gc_etds-957 197     9312
+id,year
+gc_etds-6750,2026
+gc_etds-1976,2013
+gc_etds-2559,2013
+gc_etds-91,2014
+gc_etds-5432,2023
+gc_etds-3939,2020
+gc_etds-80,2014
+gc_etds-957,2015
+gc_etds-1593,2016
+gc_etds-5932,2024
+gc_etds-780,2016
+gc_etds-3744,2020
+gc_etds-1922,2017
+gc_etds-1367,2016
+gc_etds-4460,2021
+gc_etds-6391,2025
+gc_etds-2794,2018
+gc_etds-210,2014
+gc_etds-3850,2020
+gc_etds-6812,2026
+gc_etds-4115,2020
+gc_etds-79,2014
+gc_etds-5811,2024</pre></details></div></section><section><h2 class="ev" data-t="22"><span class="n">2</span> Searched each text for its methods chapter</h2><p class="pn ev" data-t="22">It searched every text for headings that mention methods or methodology, then used the list of hits to find where each author describes how the research was done.</p><div class="act ev" data-t="22"><div class="hd"><span class="num">Action 3</span><span class="time">0:22</span><span class="desc">Locate methods headings in each text</span></div><details><summary>Command</summary><pre>cd ~/run/scratchpad/text &amp;&amp; for f in *.txt; do echo &quot;##### $f&quot;; grep -n -i -E &quot;^\s*(chapter|[0-9IVX]+\.?)\s.*method|^\s*method(s|ology)?\b|=== PDF PAGE&quot; $f | grep -v &quot;PDF PAGE&quot; | head -8; done</pre></details><details><summary>Output</summary><pre>##### gc_etds-1367.txt
+274:                  Methods                                        24
+282:                  Methods                                        50
+1507:Methods
+1540:method of controlling for potential outliers in the data due to age differences, individuals
+2828:Methods
+2971:methods to learn more about other people living near me.
+3785:Methods (p. 63), the female peer editor had actually added some of the original text in
+5598:   27. I use online methods to meet people.
+##### gc_etds-1593.txt
+615:methods in the current research. Also working with Nepali child rights clubs, Joachim Theis
+2456:methods. The fourth pattern was similar to the previous in that an external individual
+2960:methods. I define each below.
+2962:       Methods for reinforcing positive group values. Value reinforcement methods
+2988:       Methods for analyzing existing knowledge of power dynamics. Brainstorming
+2990:methods use a stepwise analytical framework to rearrange, often visually, existing
+3017:       Methods for generating and analyzing new data about power dynamics. Data
+3029:methods are most beneficial to the groups using them; however, they may also benefit
+##### gc_etds-1922.txt
+354:Chapter 4: “Michael’s Story”, Methods, &amp; Qualitative Analysis Approach .....72
+##### gc_etds-1976.txt
+386:4. Methodology and structure of the work……………………………………………………24
+1974:4. Methodology and structure of the work
+9129:methods can complement each other and support various immediate human needs as well as
+10863:methods including photography, filmmaking, interviewing, oral histories and archival work.
+13013:methods and theories to uncover power relations and the structures of inequality” (Low and
+14165:methods. While some tentative efforts have been made to forge a common agenda among all
+1
+… [9,347 more characters]</pre></details></div><div class="say ev" data-t="24"><span class="time">0:24</span>Now reading each methods section in turn. Starting with gc_etds-6750.</div></section><section><h2 class="ev" data-t="26"><span class="n">3</span> Read each methods section and recorded a decision, one dissertation at a time</h2><p class="pn ev" data-t="26">For each dissertation it read the methods section (sometimes the table of contents first), wrote down a decision with a quoted passage and page number, and moved to the next one. Each “Record decision” command saves the decision for the dissertation it had just read.</p><div class="act ev" data-t="26"><div class="hd"><span class="num">Action 4</span><span class="time">0:26</span><span class="desc">Read part of gc_etds-6750&#x27;s text</span></div><details><summary>Command</summary><pre>file: gc_etds-6750.txt</pre></details><details><summary>Output</summary><pre>2030	        •   How do they act to improve school climate, and what obstacles arise along the way?
+2031	
+2032	        These questions informed the qualitative design and guided the semi-structured interviews
+2033	
+2034	described below.
+2035	
+2036	
+2037	
+2038	                                                  33
+2039	
+2040	=== PDF PAGE 47 ===
+2041	                                             Methods
+2042	
+2043	       This exploratory qualitative study examined how school teachers and counselors think
+2044	
+2045	about and define school climate, the strategies they use to improve it, and the challenges they face
+2046	
+2047	in doing so. The study sought to understand school climate as a lived, context-dependent
+2048	
+2049	experience shaped by everyday practices and institutional conditions. A semi-structured interview
+2050	
+2051	design was used to allow for in-depth exploration of participants’ perspectives while maintaining
+2052	
+2053	flexibility to pursue emergent ideas during conversation.
+2054	
+2055	       Fifteen educators (eleven teachers and four school counselors) participated in the study.
+2056	
+2057	Participants represented 11 schools across early education through high school, primarily in public
+2058	
+2059	schools, with one from a charter school. Their professional experience ranged from 4 to over 40
+2060	
+2061	years and encompassed a variety of roles, including classroom teachers, ENL specialists,
+2062	
+2063	counselors, principals, and program directors.
+2064	
+2065	       Four teachers and one counselor worked at the same early childhood public school serving
+2066	
+2067	3K to first grade students. Several participants had experience in multiple educational settings, and
+2068	
+2069	one teacher, though no longer in the classroom, was included for her extensive ex
+… [10,920 more characters]</pre></details></div><div class="act ev" data-t="28"><div class="hd"><span class="num">Action 5</span><span class="time">0:28</span><span class="desc">Read part of gc_etds-6750&#x27;s text</span></div><details><summary>Command</summary><pre>file: gc_etds-6750.txt</pre></details><details><summary>Output</summary><pre>4240	       are the major themes in those guidelines, and what issues are being emphasized? What
+4241	
+4242	       resolutions do they offer to these issues?
+4243	
+4244	   3. What strategies do teachers, counselors, and school architects use to enhance school
+4245	
+4246	       safety? What strategies are shared, and where do they diverge?
+4247	
+4248	                                              Methods
+4249	
+4250	       In this exploratory study, I interviewed school teachers, counselors, and architects (three
+4251	
+4252	professional groups deeply involved with school environments) to understand their concerns about
+4253	
+4254	school safety and the strategies they use to enhance it. Teachers and counselors were included
+4255	
+4256	due to their daily, direct involvement with students and school life, which equips them with
+4257	
+4258	invaluable insights into the challenges and practices related to safety. Architects were included in
+4259	
+4260	alignment with the study’s ecological framework, which conceptualizes school safety as
+4261	
+4262	embedded within a hierarchy of socio-spatial contexts. Their unique spatial perspective enriches
+4263	
+4264	the conversation on school safety as a multifaceted, context-dependent issue.
+4265	
+4266	       All interviews were semi-structured and conversational. A set of predefined guiding
+4267	
+4268	questions was used, but interviews were open-ended to allow for follow-up and clarification based
+4269	
+4270	on participants’ responses. The conversations began with broader themes and moved toward
+4271	
+4272	specific concerns and strategies raised by each participant. The interviews were conducted in two
+4273	
+4274	phases. The first phase, carried out in 2019, focused on school architects and emphasized safety
+4275	
+4276	issues related to th
+… [4,985 more characters]</pre></details></div><div class="act ev" data-t="36"><div class="hd"><span class="num">Action 6</span><span class="time">0:36</span><span class="desc">Record decision; read 1976 methodology</span></div><div class="dec"><span class="tag exclude">Exclude</span> <b>gc_etds-6750</b> · page 91<p class="ev">“In this exploratory study, I interviewed school teachers, counselors, and architects (three professional groups deeply involved with school environments) to understand their concerns about school safety and the strategies they use to enhance it.”</p><p class="rs">Educators and architects took part only as interviewees; &quot;participatory processes&quot; in the abstract describes the architects&#x27; own design practice, not how this research was done.</p></div><details><summary>Command</summary><pre>cd ~/run/scratchpad &amp;&amp; cat &gt;&gt; decisions.jsonl &lt;&lt;&#x27;EOF&#x27;
+{&quot;id&quot;:&quot;gc_etds-6750&quot;,&quot;decision&quot;:&quot;Exclude&quot;,&quot;page&quot;:91,&quot;evidence&quot;:&quot;In this exploratory study, I interviewed school teachers, counselors, and architects (three professional groups deeply involved with school environments) to understand their concerns about school safety and the strategies they use to enhance it.&quot;,&quot;reason&quot;:&quot;Educators and architects took part only as interviewees; \&quot;participatory processes\&quot; in the abstract describes the architects&#x27; own design practice, not how this research was done.&quot;}
+EOF
+sed -n 1960,2200p text/gc_etds-1976.txt</pre></details><details><summary>Output</summary><pre>tenure and have recently affected large parts of Hungarian society and need to be studied
+
+extensively. However, they fall outside the scope of my work as I focus on the most extreme
+
+manifestations of housing poverty. Finally, while I make some occasional references to the
+
+housing conditions of poor, especially Roma people living in segregated settlements in rural
+
+areas, the focus of this work remains on homelessness and inadequate housing in urban
+
+settings, especially in the capital city, Budapest.
+
+
+
+4. Methodology and structure of the work
+
+        This dissertation examines policies regarding housing and homelessness from both
+
+above and below – from the perspective of the state and from the point of the grassroots. To
+
+understand the state, I examine local and national policies and regulations as well as the
+
+everyday practices of state representatives. To understand the grassroots, I analyze the actions
+
+of people who do not have access to adequate housing, from individual resistance to collective
+
+movements. While the dissertation covers a relatively broad time span from the end of the 19th
+
+century up to the present, geographically it focuses on the city of Budapest, which is the
+
+capital and the only city in Hungary with metropolitan characteristics.11 Methodologically, I
+
+have drawn on a variety of primary and secondary sources as well as qualitative and
+
+quantitative methods to build my arguments. The dissertation has three main parts: the history
+
+11
+   Out of Hungary’s total population of almost 10 million, Budapest is home to about one-fifth of its residents
+(close to 2 million people) and together with its metropolitan area, it is home to up to 2.5 million people
+(Population Reference Bureau, 2011). The next largest city, Debrecen, has around 200 thou
+… [8,881 more characters]</pre></details></div><div class="act ev" data-t="41"><div class="hd"><span class="num">Action 7</span><span class="time">0:41</span><span class="desc">Locate Chapter 6 in 1976</span></div><details><summary>Command</summary><pre>cd ~/run/scratchpad/text &amp;&amp; grep -n -E &quot;Chapter 6|Justice on the Streets&quot; gc_etds-1976.txt | head -30</pre></details><details><summary>Output</summary><pre>10:(In)Justice on the Streets: The Long Housing Crisis in Hungary
+282:       I am especially grateful to the homeless researchers of the Justice on the Streets team:
+294:Dósa was extremely helpful in translating Chapter 6 for members of the Justice on the Streets
+343:history. In addition to volunteering for The City is for All and supporting Justice on the Streets
+525:Chapter 6. “I am using my brain again.” Reclaiming citizenship through research:
+535:2. Justice on the Streets: participatory action research about discrimination against homeless
+539:3. The production of radical knowledge in Justice on the Streets…………………………..213
+1182:research Justice on the Streets reveals, these two types of knowledge do not contradict but
+2103:advancing the goals of grassroots social movements. In Chapter 6, I reflect on this issue by
+2107:fought for housing rights between 2004 and 2008, and Justice on the Streets, a participatory
+2124:Justice on the Streets used both qualitative (interviews, personal experiences) and quantitative
+9362:action research project Justice on the Streets, homeless researchers of The City is for All
+9368:research, including its methodology and findings, see Chapter 6). In the following, I use the
+9407:research (see Chapter 6), it is still extremely low. At the same time, the proportion of people
+9425:complaint, the Justice on the Streets research team collected data about complaints filed
+10776:                                          Chapter 6.
+10839:participatory action research Justice on the Streets and discuss the theoretical and political
+10945:István Petrák, a homeless researcher in Justice on the Streets put it: “After all, everyone is
+11477:2. Justice on the Streets: participatory action research about discrimination against
+11504:Justice on the Stre
+… [1,219 more characters]</pre></details></div><div class="act ev" data-t="44"><div class="hd"><span class="num">Action 8</span><span class="time">0:44</span><span class="desc">Read 1976 Chapter 6 description of PAR</span></div><details><summary>Command</summary><pre>cd ~/run/scratchpad/text &amp;&amp; sed -n 335,360p gc_etds-1976.txt; echo ----; sed -n 10820,10870p gc_etds-1976.txt; echo -----; sed -n 11470,11720p gc_etds-1976.txt</pre></details><details><summary>Output</summary><pre>greatest thanks for providing such stable support for my work in so many respects:
+
+intellectually, emotionally and financially. The first readers of my work, I greatly appreciate
+
+their enthusiasm, support and critiques. My father has been an amazing source of information,
+
+knowledge and insight, especially with regards to Marxism, social theory and Hungarian
+
+history. In addition to volunteering for The City is for All and supporting Justice on the Streets
+
+in very tangible ways, my mother has always been there to help me get through a block or
+
+dilemma by patiently listening to me and channeling my frustration in constructive directions.
+
+       While I am grateful for the immense help from all the wonderful people in my life
+
+(and many more whom I did not have a chance to name here), it is important to note that I
+
+alone bear responsibility for all of the contents – and also possible errors – of this dissertation.
+
+=== PDF PAGE 10 ===
+                                                                                             ix
+
+                                 TABLE OF CONTENTS
+
+Abstract………………………………………………………………………………………iv
+----
+movements and activists, and assess their transformative potential. First, I provide an
+
+overview of the right to research as a theoretical, ethical and political framework for engaged
+
+scholarship. Then, instead of trying to define the exact boundaries of research, I reflect on the
+
+=== PDF PAGE 207 ===
+                                                                                          190
+
+ways in which research – taken out of a positivist context – can be used to advance the goals
+
+of social movements. I take a deeper look at two examples of social science intervention
+
+based on my personal experiences with two distinct forms of col
+… [12,806 more characters]</pre></details></div><div class="act ev" data-t="51"><div class="hd"><span class="num">Action 9</span><span class="time">0:51</span><span class="desc">Record decision; read 2559 methods</span></div><div class="dec"><span class="tag include">Include</span> <b>gc_etds-1976</b> · page 222<p class="ev">“Justice on the Streets was coordinated by four AVM activists, two of whom are housed with training in the social sciences (the author was one of them) and two long-time homeless members. After a few failed attempts at recruitment, we decided to offer a small stipend and managed to bring together a team of 18 researchers by September, 2011.”</p><p class="rs">The author co-coordinated the participatory action research that Chapter 6 analyzes, in which homeless researchers set the research question, built the questionnaire, and collected data; the rest of the dissertation is historical and policy analysis.</p></div><details><summary>Command</summary><pre>cd ~/run/scratchpad &amp;&amp; cat &gt;&gt; decisions.jsonl &lt;&lt;&#x27;EOF&#x27;
+{&quot;id&quot;:&quot;gc_etds-1976&quot;,&quot;decision&quot;:&quot;Include&quot;,&quot;page&quot;:222,&quot;evidence&quot;:&quot;Justice on the Streets was coordinated by four AVM activists, two of whom are housed with training in the social sciences (the author was one of them) and two long-time homeless members. After a few failed attempts at recruitment, we decided to offer a small stipend and managed to bring together a team of 18 researchers by September, 2011.&quot;,&quot;reason&quot;:&quot;The author co-coordinated the participatory action research that Chapter 6 analyzes, in which homeless researchers set the research question, built the questionnaire, and collected data; the rest of the dissertation is historical and policy analysis.&quot;}
+EOF
+sed -n 2820,3100p text/gc_etds-2559.txt</pre></details><details><summary>Output</summary><pre>gender and patient-hood, including dominant rhetorics. Finally, I demonstrate how
+
+blogging is part of a new cultural paradigm that both empowers and constrains individuals
+
+in their health care, and how new conceptions and practices of being a patient are created
+
+and reinforced by patients and the medical establishment alike through such online
+
+engagements.
+
+
+
+
+                                                                                                49
+
+=== PDF PAGE 61 ===
+CHAPTER 3: METHODS
+
+
+
+Rationale for studying blogs
+
+
+       Personal blogs document the author’s experiences and offer the researcher a
+
+window into those thoughts, as well as a location to study the practice of bringing those
+
+thoughts into the public realm. They create a historical, and if the blog is maintained, an
+
+ongoing record. In order to understand the perspective of bloggers with chronic disease, I
+
+conceptualize blogs as occupying three overlapping domains:
+
+
+       First, blogging is an intentional and active pursuit from which bloggers derive some
+
+benefit (Luik 2010; Stavrositu &amp; Sundar 2008). Blogs are places to tell stories and the
+
+Internet allows bloggers to reach a wide and disparate audience almost instantaneously. It
+
+also dissolves geographical boundaries and allows people to seek out and find others
+
+whose stories are similar. In making connections, bloggers engage in a network with other
+
+bloggers whom they may not know personally, or may come to know online or,
+
+occasionally, offline (Miller &amp; Shepherd 2004). This dissertation explores the nature of
+
+those connections that arise from the blogs and in discussion with other bloggers.
+
+
+       Second, a person who has a chronic illness, and who blogs about that illness,
+
+experiences that illness in two overlapping domain
+… [8,626 more characters]</pre></details></div><div class="say ev" data-t="53"><span class="time">0:53</span>Two of 23 decided so far (6750 Exclude, 1976 Include); now reading 2559&#x27;s methods chapter on its data collection.</div><div class="act ev" data-t="55"><div class="hd"><span class="num">Action 10</span><span class="time">0:55</span><span class="desc">Continue reading 2559 methods</span></div><details><summary>Command</summary><pre>cd ~/run/scratchpad &amp;&amp; sed -n 3100,3500p text/gc_etds-2559.txt | grep -v &#x27;^\s*$&#x27;</pre></details><details><summary>Output</summary><pre>and engagement with the medical establishment, from the perspective of individual
+patients. However, studying the ‘blogosphere’ can be difficult. Herring (2010) claims that
+&quot;the full extent of the blogosphere is nearly unmeasureable&quot; (p. 244) due to the de-
+centralized nature of the Internet. While there are numerous blog-hosting platforms (like
+Blogger and WordPress) they are by no means the only locations for blogs. In addition, the
+high rate of blog creation and abandonment, the existence of private blogs, and blogs in
+other languages that are not indexed by English language search engines, make the search
+even more difficult. Also, it can be difficult to distinguish between blogs created and
+maintained by individuals and ones created by corporations or organizations that include
+posts written by self-identified patients. These factors make random sampling of a specific
+type of blog impossible. Nevertheless, a few systematic efforts have been made to
+accurately capture the blogosphere (Lenhart &amp; Fox 2006, Herring, 2010, Hookway 2008).
+       Specific to health-related blogs, Miller and Pole (2010) conducted a systematic
+search of the most influential health-related blogs with a US-focus. 9 They identified 951
+blogs and examined the content of the blogs and blogger characteristics, such as
+demographics (gender, age, education, employment) and the orientation of the content,
+9 Their study only attempted to identify health blogs appropriate to their study, not
+estimate the number of health blogs in general or compared to other types of blogs.
+                                                                                             55
+=== PDF PAGE 67 ===
+such as professional, personal, or informational. More than one third of the total sample
+(37.7%) blogged from the 
+… [13,241 more characters]</pre></details></div><div class="act ev" data-t="62"><div class="hd"><span class="num">Action 11</span><span class="time">1:02</span><span class="desc">Record decision; read 91 methods</span></div><div class="dec"><span class="tag exclude">Exclude</span> <b>gc_etds-2559</b> · page 71<p class="ev">“Phase 3. An online discussion forum. The discussion allowed me to directly solicit the perspective of the bloggers and provided them an opportunity to connect directly with other bloggers.”</p><p class="rs">Bloggers with MS were analyzed, surveyed, and joined a discussion forum as participants; &quot;participatory&quot; appears only as a topic (patients expected to be &#x27;participatory&#x27; patients).</p></div><details><summary>Command</summary><pre>cd ~/run/scratchpad &amp;&amp; cat &gt;&gt; decisions.jsonl &lt;&lt;&#x27;EOF&#x27;
+{&quot;id&quot;:&quot;gc_etds-2559&quot;,&quot;decision&quot;:&quot;Exclude&quot;,&quot;page&quot;:71,&quot;evidence&quot;:&quot;Phase 3. An online discussion forum. The discussion allowed me to directly solicit the perspective of the bloggers and provided them an opportunity to connect directly with other bloggers.&quot;,&quot;reason&quot;:&quot;Bloggers with MS were analyzed, surveyed, and joined a discussion forum as participants; \&quot;participatory\&quot; appears only as a topic (patients expected to be &#x27;participatory&#x27; patients).&quot;}
+EOF
+sed -n 1820,2150p text/gc_etds-91.txt | grep -v &#x27;^\s*$&#x27;</pre></details><details><summary>Output</summary><pre>participation among wheelchair users in discretionary, community-based activities and leads
+directly to the following research questions.
+=== PDF PAGE 44 ===
+                                                                                                   28
+                                             Methods
+       This research was conducted using an existing data set provided by Dr. David Gray, Ph.
+D., Associate Professor of Neurology and Occupational Therapy at Washington University
+School of Medicine in St. Louis, MO (Appendix B). Gray’s research interests encompass broadly
+ranging disability and socio-political topics including accessibility, care provision, and equality.
+The data were collected with support from the National Institute on Disability and Rehabilitation
+Research (NIDRR), award number H133B060018 as part of the Research and Training Center on
+Independent Living at The University of Kansas, Lawrence, KS. This NIDRR funded project
+studied how people with mobility impairments perform skills within and outside of their homes.
+Data were collected regarding environmental access and participants’ opinions regarding their
+own functional abilities. These data were also used to determine the parametric characteristics of
+the PARTS/M, a measure developed by Gray with funding from the Centers for Disease Control
+and Prevention (R04/CCR714134-03S).
+Instruments
+       The data extracted and analyzed in this dissertation were collected using the following
+four instruments: The Participation Survey/Mobility (PARTS/M; Appendix C), The Personal
+Independence Profile (PIP; Appendix D), The Reintegration to Normal Living Index (RNLI;
+Appendix E), and the Medical Outcomes Study 36-Item Short Form Health Survey (SF-36;
+Appendix F).
+=== PDF PAGE 45 ===
+                   
+… [11,287 more characters]</pre></details></div><div class="act ev" data-t="67"><div class="hd"><span class="num">Action 12</span><span class="time">1:07</span><span class="desc">Record decision; read 5432 method</span></div><div class="dec"><span class="tag exclude">Exclude</span> <b>gc_etds-91</b> · page 44<p class="ev">“This research was conducted using an existing data set provided by Dr. David Gray, Ph. D., Associate Professor of Neurology and Occupational Therapy at Washington University School of Medicine in St. Louis, MO (Appendix B).”</p><p class="rs">A secondary analysis of survey data from wheelchair users; &quot;participation&quot; is the topic (community participation), and no community members helped design or conduct the study.</p></div><details><summary>Command</summary><pre>cd ~/run/scratchpad &amp;&amp; cat &gt;&gt; decisions.jsonl &lt;&lt;&#x27;EOF&#x27;
+{&quot;id&quot;:&quot;gc_etds-91&quot;,&quot;decision&quot;:&quot;Exclude&quot;,&quot;page&quot;:44,&quot;evidence&quot;:&quot;This research was conducted using an existing data set provided by Dr. David Gray, Ph. D., Associate Professor of Neurology and Occupational Therapy at Washington University School of Medicine in St. Louis, MO (Appendix B).&quot;,&quot;reason&quot;:&quot;A secondary analysis of survey data from wheelchair users; \&quot;participation\&quot; is the topic (community participation), and no community members helped design or conduct the study.&quot;}
+EOF
+sed -n 720,1000p text/gc_etds-5432.txt | grep -v &#x27;^\s*$&#x27;</pre></details><details><summary>Output</summary><pre>                                                9
+=== PDF PAGE 21 ===
+                                            CHAPTER 3
+                                               Method
+       This study utilized a Participatory Action Research (PAR) framework grounded in a
+qualitative, phenomenological approach to launch a collaborative inquiry into the lived
+experiences of collective violence in Lebanon, by initiating a process of reflection and action in
+collaboration with mental health workers, artists, and activists in Lebanon. PAR, a framework
+for approaching community research influenced by the work of Freire (1996) and principles of
+liberation psychology (Martín-Baró, 1998), prioritizes the participation of community members
+as co-investigators in the research at each level of the research process (i.e., the construction of
+research methods, research design, analysis, dissemination). It argues that research with
+communities can be a vehicle of transformation, and transformative justice, through engagement
+in collaborative inquiry (Rivera, 2020; Torre &amp; Fine, 2012). It does by creating ‘contact zones’,
+or social spaces where differently situated people across varying relationships to power
+collaborate in service of a shared pursuit (Torre et al., 2008). Phenomenology is an approach to
+qualitative research which aims at understanding the “essence” of a certain phenomenon. It holds
+certain principles around the research process, including valuing an idiographic process that
+centers the subjectivities of its participants and holding the double heuristic, where the researcher
+is making meaning of the participant making meaning of a lived experience.
+       Approval was initially granted by the University Institutional Review Board contingent
+on receiving approval in Lebanon,
+… [9,995 more characters]</pre></details></div><div class="act ev" data-t="71"><div class="hd"><span class="num">Action 13</span><span class="time">1:11</span><span class="desc">Continue reading 5432 method</span></div><details><summary>Command</summary><pre>cd ~/run/scratchpad &amp;&amp; sed -n 1000,1400p text/gc_etds-5432.txt | grep -v &#x27;^\s*$&#x27;</pre></details><details><summary>Output</summary><pre>explained that due to the already limited sample size, the plan was to recruit a snowball sample
+based on identified collaborating organizations. The limitations of the sample and the voices not
+represented in this iteration of the study would be addressed in the write-up of the study.
+Additionally, during this advisory board, members began to identify research participants that
+would be a good fit to be interviewed for the study.
+Data Collection
+       Following the initial advisory board meeting, I began the process of recruitment for data
+collection. Data collection consisted of ten individual in-depth interviews and four focus groups.
+Individual In-depth Interviews
+       A total of ten in-depth individual interviews were conducted between January 2022 and
+May 2022. For those identified as potential key informants through advisory board members,
+advanced verbal consent was gathered from advisory board members for potential key
+informants to be contacted via email or telephone. Following this, potential research participants
+were contacted via email or telephone. Following the interviews, a snowball sampling approach
+was utilized by asking key informants to suggest potential research participants. I set up a time to
+                                                 15
+=== PDF PAGE 27 ===
+conduct the in-depth interview in a private space most convenient to the participant. The first
+three in-depth interviews were conducted in person in Lebanon in an enclosed, private office
+space. An additional seven in-depth interviews were conducted after I returned to New York City
+over Zoom, also while both I and the participant were in enclosed, private spaces. The interviews
+were conducted in a mix of Arabic and English. In six of the interviews, the participant’s
+preferred langu
+… [13,804 more characters]</pre></details></div><div class="act ev" data-t="77"><div class="hd"><span class="num">Action 14</span><span class="time">1:17</span><span class="desc">Record decision; read 3939 method</span></div><div class="dec"><span class="tag include">Include</span> <b>gc_etds-5432</b> · page 25<p class="ev">“Following this initial scoping phase, I created a community advisory board whose role was to assist in shaping the methodology, analysis, and dissemination of the study.”</p><p class="rs">An advisory board of Lebanese practitioners working on collective violence gave feedback that narrowed the study&#x27;s scope, identified interviewees, commented on the codes, and planned dissemination (pp. 25-26, 30).</p></div><details><summary>Command</summary><pre>cd ~/run/scratchpad &amp;&amp; cat &gt;&gt; decisions.jsonl &lt;&lt;&#x27;EOF&#x27;
+{&quot;id&quot;:&quot;gc_etds-5432&quot;,&quot;decision&quot;:&quot;Include&quot;,&quot;page&quot;:25,&quot;evidence&quot;:&quot;Following this initial scoping phase, I created a community advisory board whose role was to assist in shaping the methodology, analysis, and dissemination of the study.&quot;,&quot;reason&quot;:&quot;An advisory board of Lebanese practitioners working on collective violence gave feedback that narrowed the study&#x27;s scope, identified interviewees, commented on the codes, and planned dissemination (pp. 25-26, 30).&quot;}
+EOF
+sed -n 1640,1950p text/gc_etds-3939.txt | grep -v &#x27;^\s*$&#x27;</pre></details><details><summary>Output</summary><pre>exposed to programs where law enforcement is depicted negatively (i.e., wrongful conviction
+related media). Importantly, I did not predict a change in juror bias for the control group or the
+naturally exposed group as there were no interventions of media exposure between the two
+measures of juror bias.
+       H2-B: Juror bias will significantly predict verdicts such that higher juror bias will predict
+increased odds of a guilty verdict. As noted earlier, juror bias has been shown to be predictive of
+mock juror decision-making, at least in ambiguous cases. Thus, I predicted that participants
+higher on this measure would be more likely to vote guilty compared to those who score lower
+on this measure.
+                                              Method
+Participants
+       An a priori power analysis using G*Power (Faul et al., 2009; Erdfelder, Buchner, &amp;
+Lang, 2009) indicated N = 179 was sufficient to detect a medium effect size, Cohen’s f = .25
+with 80% power. I conducted this power analysis for the hypothesized three-way interaction of
+media exposure group and case type. Although early PTP research showed an overall small
+effect size for PTP (Steblay et al., 1999) a medium effect size was chosen as most effect sizes in
+psychology have been found to be medium (Richard et al., 2003) and a sample size for this effect
+size was feasible for the present project. Limitations are addressed in the discussion section.
+=== PDF PAGE 38 ===
+WRONGFUL CONVICTION MEDIA AND MOCK JURORS                                                        27
+        Participants were oversampled by 10% to account for potential participant loss due to
+failed attention or manipulation checks. Thus, a sample of N = 198 was recruited. Data was
+excluded from 19 participants for failing a liberal attention ch
+… [11,499 more characters]</pre></details></div><div class="act ev" data-t="82"><div class="hd"><span class="num">Action 15</span><span class="time">1:22</span><span class="desc">Record decision; read 80 methods</span></div><div class="dec"><span class="tag exclude">Exclude</span> <b>gc_etds-3939</b> · page 38<p class="ev">“Participants were adult United States residents (Mage = 31.21, SD = 11.56) recruited from Prolific (www.prolific.co), an online crowdsourcing research website.”</p><p class="rs">An online mock-juror experiment in which participants only completed the study; nobody from a studied community helped design or run it.</p></div><details><summary>Command</summary><pre>cd ~/run/scratchpad &amp;&amp; cat &gt;&gt; decisions.jsonl &lt;&lt;&#x27;EOF&#x27;
+{&quot;id&quot;:&quot;gc_etds-3939&quot;,&quot;decision&quot;:&quot;Exclude&quot;,&quot;page&quot;:38,&quot;evidence&quot;:&quot;Participants were adult United States residents (Mage = 31.21, SD = 11.56) recruited from Prolific (www.prolific.co), an online crowdsourcing research website.&quot;,&quot;reason&quot;:&quot;An online mock-juror experiment in which participants only completed the study; nobody from a studied community helped design or run it.&quot;}
+EOF
+sed -n 4200,4420p text/gc_etds-80.txt | grep -v &#x27;^\s*$&#x27;; grep -n -i -E &quot;^\s*(chapter|part|introduction|1\. |3\. )&quot; text/gc_etds-80.txt | head -40</pre></details><details><summary>Output</summary><pre>       cooperate. Like when we are going to the MM office and we call the others they say
+                                                                                                 70
+=== PDF PAGE 84 ===
+       things like – “you go …you go..who is going to come, if you are jobless you go, we
+       are not going to come there and waste our time”. It is so frustrating.’
+We discussed the possibilities at length, and the women present promised to get their act
+together and have an anganwadi running within a year.
+2. Methods
+Multiple research methods were used to capture and understand the significance of common
+space for families living in the settlement. All methods were put to test in this site, and fine-
+tuned to better fit the needs of the project. As these methods have already been described
+in detail in chapter three I will be summarizing the methods used in tabular form for each
+case study. In addition, maps of the group tours with brief descriptions are also included.
+In both the children-led tour and the adult-led tour participants took us to places outside
+the settlement as well as inside the settlement. Figure 11 shows a map of the group tours
+outside the settlement and Figure 12 shows the tours within the settlement. Children spent
+a lot of time showing us places they frequented outside the settlement for play, toileting, or
+hanging about.
+                                                                                               71
+=== PDF PAGE 85 ===
+Figure 11: Map of participant group tours outside the settlement
+Figure 12: Map of participant group tours inside the settlement
+                                                                   72
+=== PDF PAGE 86 ===
+    Table 2: Overview of methods used in BE settlement
+Method       Participants     
+… [13,202 more characters]</pre></details></div><div class="say ev" data-t="84"><span class="time">1:24</span>Six done; now reading gc_etds-80&#x27;s research-design chapter (Mumbai settlements study).</div><div class="act ev" data-t="86"><div class="hd"><span class="num">Action 16</span><span class="time">1:26</span><span class="desc">Read 80 research design chapter</span></div><details><summary>Command</summary><pre>cd ~/run/scratchpad &amp;&amp; sed -n 3286,3830p text/gc_etds-80.txt | grep -v &#x27;^\s*$&#x27;</pre></details><details><summary>Output</summary><pre>                        Chapter 2: Research Design and Settings
+Robert Yin (2009) in his work ‘Case Study Research: Design and Methods’ defines the ‘case
+study’ as a research methodology with a two-fold definition:
+       1) A case study is an empirical inquiry that
+           •   investigates a contemporary phenomenon in depth and within it’s real-life
+               context, especially when
+           •   the boundaries between phenomenon and context are not clearly evident.
+       2) The case study inquiry
+           •   copes with the technically distinctive situation in which there will be many
+               more variables of interest than data points, and as one result
+           •   relies on multiple sources of evidence, with data needing to converge in a
+               triangular fashion, and as another result
+           •   benefits from the prior development of theoretical propositions to guide data
+               collection and analysis.
+           (Pg 623 and 648, emphasis added)
+The phenomenon of ‘common space’, as revealed in the review of literature had been little
+explored in the context of urban poor settlements, particularly in relation to the Indian sub-
+continent. Furthermore, boundaries of ‘common space’ in settlements are ambiguous and
+are perceived differently by residents, planners, and politicians (Patel 2012). For example,
+the space immediately outside houses is considered private by women who use the space
+for a variety of household chores. Children consider the same space as semi-private and
+often play there with siblings and friends. Planners consider all space outside the four walls
+of a dwelling as public space, and base their redevelopment plans on this understanding.
+They seldom distinguish public spaces such as streets from common spa
+… [19,492 more characters]</pre></details></div><div class="act ev" data-t="94"><div class="hd"><span class="num">Action 17</span><span class="time">1:34</span><span class="desc">Record decision; locate 957 chapters</span></div><div class="dec"><span class="tag include">Include</span> <b>gc_etds-80</b> · page 72<p class="ev">“I conducted most of the interviews; in some cases they were conducted by MM women who showed interest in conducting the interviews.”</p><p class="rs">Mahila Milan women, a collective of settlement dwellers, chose participants with the author, conducted some interviews, and helped revise the method; the Alliance also selected the sites (pp. 68-72).</p></div><details><summary>Command</summary><pre>cd ~/run/scratchpad &amp;&amp; cat &gt;&gt; decisions.jsonl &lt;&lt;&#x27;EOF&#x27;
+{&quot;id&quot;:&quot;gc_etds-80&quot;,&quot;decision&quot;:&quot;Include&quot;,&quot;page&quot;:72,&quot;evidence&quot;:&quot;I conducted most of the interviews; in some cases they were conducted by MM women who showed interest in conducting the interviews.&quot;,&quot;reason&quot;:&quot;Mahila Milan women, a collective of settlement dwellers, chose participants with the author, conducted some interviews, and helped revise the method; the Alliance also selected the sites (pp. 68-72).&quot;}
+EOF
+grep -n -i -E &quot;^\s*(chapter|methodology|method|research design|data collection)&quot; text/gc_etds-957.txt | head -40</pre></details><details><summary>Output</summary><pre>331:Chapter 1: Nepantla and Ubuntu Ethics Para Nosotros: Beyond Scrupulous Adherence
+353:Chapter 2: Results of the Individual Interview Analyses........................................................ 54
+374:Chapter 3: A De-colonial Ethnography of the BxCRRB ........................................................ 88
+422:  Chapter 1: Nepantla and Ubuntu Ethics Para Nosotros: Beyond Scrupulous Adherence
+533:method of social research that involves inserting more bodies into exploitative, non-
+3079:                   Chapter 2: Results of the Individual Interview Analyses
+3741:       research designs.
+3967:methods or of research procedures though PAR is often characterized as such. Jennifer however,
+4703:           Chapter 3: A De-colonial Ethnography of the BxCRRB
+5586:methods training, and to provide a pool of researcher trainees from Einstein’s Institute for
+5929:methods class many moons ago. This is one of the ethical dilemmas in community-
+7703:method? Regarding the issue you have decided to focus on, what is your relationship to this
+Shell cwd was reset to ~/scratchpad/demo-run2</pre></details></div><div class="act ev" data-t="98"><div class="hd"><span class="num">Action 18</span><span class="time">1:38</span><span class="desc">Read 957 TOC and methods discussion</span></div><details><summary>Command</summary><pre>cd ~/run/scratchpad &amp;&amp; sed -n 325,400p text/gc_etds-957.txt | grep -v &#x27;^\s*$&#x27;; sed -n 2540,2800p text/gc_etds-957.txt | grep -v &#x27;^\s*$&#x27;</pre></details><details><summary>Output</summary><pre>                                                     TABLE OF CONTENTS
+                                                                                                                                            Page
+Dedication ..................................................................................................................................... vi
+Acknowledgements .................................................................................................................... viii
+TABLE OF CONTENTS ............................................................................................................. x
+List of Figures ............................................................................................................................. xiii
+Chapter 1: Nepantla and Ubuntu Ethics Para Nosotros: Beyond Scrupulous Adherence
+Toward Threshold Perspectives of Participatory/Collaborative Research Ethics ................. 1
+   Defining Participatory Research ................................................................................................. 3
+   A Social Scientist’s Prime Directive ........................................................................................... 7
+          Dethroning Institutional Review Boards as the arbiters of ethics...................................... 11
+          Illuminating what’s ignored by the IRB process. .............................................................. 13
+   Research Ethics Born from Flesh, from Experience, from Nepantlas ...................................... 18
+          Hoglets and home spaces ................................................................................................... 20
+   Unearthing Nepantla Ethics Para Nosotros ..........................................
+… [17,850 more characters]</pre></details></div><div class="act ev" data-t="103"><div class="hd"><span class="num">Action 19</span><span class="time">1:43</span><span class="desc">Read rest of 957 methods</span></div><details><summary>Command</summary><pre>cd ~/run/scratchpad &amp;&amp; sed -n 2800,3080p text/gc_etds-957.txt | grep -v &#x27;^\s*$&#x27;</pre></details><details><summary>Output</summary><pre>=== PDF PAGE 63 ===
+between me and the board I am most definitely on the lower rungs of the ladder. This is a de-
+colonial ethnography because I have endeavored to give as much as I have taken and I am
+committed to contributing to sustaining this space. With the end of the grant that has financially
+supported the BxCRRB in sight, while many key people have left to pursue other work, after the
+MOA I have with the board has expired, I will still be here doing anything I can to support the
+board.
+         In the pages that follow, I will attempt to explain the circumstances by which I stumbled
+upon the opportunity to document the work of the BxCRRB as a site of possibility. The primary
+finding of this de-colonial ethnography is that the Bronx Community Research Review Board
+has outgrown its prescribed frame. While this growth is a cause for much celebration it is
+simultaneous a source of great tension. In the pages that follow, I will attempt to organize the
+results of this work. I will try to speak to all of my suppositions, all of the things that were
+“predetermined” by me as I worked this process “within the boundaries of” the CUNY Graduate
+Center doctoral program’s “standard procedures and regulations for research projects and thesis
+writing.” (Chilisa, 2012 p. 294) The final product will be unconventional; there will be two
+semi-interdependent results sections. The first results section will detail the findings of the
+interview data I collected from 26 graduate students, veteran researchers, and community
+partners regarding their experience engaged in participatory research. The second results section,
+will detail the results of the de-colonial ethnography of the Bronx Community Research Review
+Board (BxCRRB). Using the analyses of the interviews and ethnography, I wi
+… [9,136 more characters]</pre></details></div><div class="act ev" data-t="111"><div class="hd"><span class="num">Action 20</span><span class="time">1:51</span><span class="desc">Record decision; locate 1593 chapters</span></div><div class="dec"><span class="tag review">Review</span> <b>gc_etds-957</b> · page 62<p class="ev">“I have never thought of the BxCRRB or its coordinators as my unknowing participants but as my colleagues, co-researchers and teachers.”</p><p class="rs">The author calls the Bronx board co-researchers and frames the work as decolonial and participatory, but the procedures (pp. 49-53) show board members only in a focus group, being observed, and sharing documents, with no described role in designing, conducting, or analyzing the study.</p></div><details><summary>Command</summary><pre>cd ~/run/scratchpad &amp;&amp; cat &gt;&gt; decisions.jsonl &lt;&lt;&#x27;EOF&#x27;
+{&quot;id&quot;:&quot;gc_etds-957&quot;,&quot;decision&quot;:&quot;Review&quot;,&quot;page&quot;:62,&quot;evidence&quot;:&quot;I have never thought of the BxCRRB or its coordinators as my unknowing participants but as my colleagues, co-researchers and teachers.&quot;,&quot;reason&quot;:&quot;The author calls the Bronx board co-researchers and frames the work as decolonial and participatory, but the procedures (pp. 49-53) show board members only in a focus group, being observed, and sharing documents, with no described role in designing, conducting, or analyzing the study.&quot;}
+EOF
+grep -n -i -E &quot;^\s*(chapter|method|participatory|research design|data collection|procedure)&quot; text/gc_etds-1593.txt | head -40</pre></details><details><summary>Output</summary><pre>261:     CHAPTER I ...................................................................................................................... 1	
+  
+278:     CHAPTER II ................................................................................................................... 12	
+  
+295:     CHAPTER III .................................................................................................................. 26	
+  
+322:     CHAPTER IV .................................................................................................................. 43	
+  
+337:     CHAPTER V ................................................................................................................... 60	
+  
+353:     CHAPTER VI .................................................................................................................. 86	
+  
+372:     CHAPTER VII ............................................................................................................... 140	
+  
+384:     CHAPTER VII ............................................................................................................... 156	
+  
+522:                                             CHAPTER I
+615:methods in the current research. Also working with Nepali child rights clubs, Joachim Theis
+1110:                                              CHAPTER II
+1850:                                               CHAPTER III
+2456:methods. The fourth pattern was similar to the previous in that an external individual
+2730:                                         CHAPTER IV
+2899:participatory and democratic potentials of child-managed groups, and justified further
+2960:methods. I define each below.
+2962:       Methods for reinforcing positive group values. Value reinforcement methods
+2988:       Method
+… [1,297 more characters]</pre></details></div><div class="act ev" data-t="116"><div class="hd"><span class="num">Action 21</span><span class="time">1:56</span><span class="desc">Read 1593 TOC and Chapter V start</span></div><details><summary>Command</summary><pre>cd ~/run/scratchpad &amp;&amp; sed -n 255,400p text/gc_etds-1593.txt | grep -v &#x27;^\s*$&#x27;; sed -n 3483,3700p text/gc_etds-1593.txt | grep -v &#x27;^\s*$&#x27;</pre></details><details><summary>Output</summary><pre>     LIST OF TABLES ............................................................................................................ xii	
+  
+     LIST OF FIGURES ......................................................................................................... xiii	
+  
+     CHAPTER I ...................................................................................................................... 1	
+  
+     Introduction ..................................................................................................................... 1	
+  
+        Overview of the Research ............................................................................................. 1	
+  
+        The State of Research on Children’s Associations ....................................................... 2	
+  
+        What are Children’s Associations? ............................................................................... 5	
+  
+        The Role of Adults in Children’s Associations .............................................................. 8	
+  
+        The Need to Focus This Research on Children Rather Than Youth ............................. 9	
+  
+        An Overview of This Dissertation ................................................................................ 11	
+  
+     CHAPTER II ................................................................................................................... 12	
+  
+     Perspectives on Children’s Citizenship ...................................................................... 12	
+  
+        Changing Perspectives on Children’s Citizenship ...................................................... 12	
+  
+        Children’s Membership Groups in the Early 20th Century........................................... 12	
+  
+        The Chi
+… [17,425 more characters]</pre></details></div><div class="say ev" data-t="118"><span class="time">1:58</span>Nine done; checking 1593&#x27;s Article 15 Project chapter to see what role the children&#x27;s groups played.</div><div class="act ev" data-t="122"><div class="hd"><span class="num">Action 22</span><span class="time">2:02</span><span class="desc">Read 1593 Chapter IV</span></div><details><summary>Command</summary><pre>cd ~/run/scratchpad &amp;&amp; sed -n 2730,2960p text/gc_etds-1593.txt | grep -v &#x27;^\s*$&#x27;</pre></details><details><summary>Output</summary><pre>                                         CHAPTER IV
+                                  THE ARTICLE 15 PROJECT
+My Evolving Role in the Article 15 Project
+       This dissertation research grew out of questions and interests I developed as a
+team member and co-director of the Article 15 Project. I joined the project development
+team in April 2011 to coordinate field research with children’s associations in Latin America
+and South Asia. After the first year as a member of the team, my role evolved to include co-
+directing new fieldwork with new and existing partners. In 2014, I proposed to use the data
+generated during the Article 15 Project as part of my dissertation research. As a result, I
+was involved in two levels of research. The first level was as a workshop facilitator where
+my responsibilities included helping children and adults in workshops critically analyze the
+data they generated about their group’s organizational structure and decision-making
+processes. The second level was as an investigator where I engaged in a comparative and
+theoretically-driven analysis of a range of different groups.
+       This chapter follows my journey with the Article 15 Project and is divided into three
+sections describing the project evolution, as well as how the project informed the aims and
+research questions addressed in the current investigation. In the first section, I detail the
+early history and purpose of the Article 15 Project. In the second, I describe the pilot
+workshops and participants. In the third section, I highlight some of the participatory and
+highly visual methods and data generated during these workshops, as well as how they
+evolved across each workshop setting.
+The History and Purpose of the Article 15 Project
+       The Article 15 Project is a global partner
+… [7,344 more characters]</pre></details></div><div class="act ev" data-t="126"><div class="hd"><span class="num">Action 23</span><span class="time">2:06</span><span class="desc">Read 1593 piloting section</span></div><details><summary>Command</summary><pre>cd ~/run/scratchpad &amp;&amp; sed -n 3040,3480p text/gc_etds-1593.txt | grep -v &#x27;^\s*$&#x27;</pre></details><details><summary>Output</summary><pre>provisional kit of tools, the core project partners recruited workshop participants for two
+regional workshops to take place in South America and South Asia in the fall of 2011. In the
+spring of 2011, World Vision staff had solicited expressions of interest from their country
+offices globally. Fourteen country offices responded, and children and adults connected to
+nine of these country offices participated in the subsequent workshops. At the same time,
+Save the Children Norway was hosting a series of trainings for children and adults on the
+topic of peacebuilding, including one in Bogota, Colombia, and another in Kathmandu,
+=== PDF PAGE 64 ===
+                                                                                               49
+Nepal. CERG worked collaboratively with both World Vision and Save the Children Norway
+to design the workshops that allowed participation of the greatest number of children and
+adults within the means of the available time and funds. CERG researchers, myself
+included, prepared informational materials about the workshop and research, including
+child-friendly materials on the purpose and scope of the workshop, the research goals, and
+additional information related to ethical procedures for obtaining informed consent. CERG
+researchers translated all workshop materials into Spanish for the first workshop in Bogota,
+and Save the Children and World Vision staff translated materials for non-English speakers
+for the workshop in Kathmandu.
+Piloting and Revising the Kit of Tools (September 2011 to Present)
+       In order to allow participants an opportunity to adapt the workshop to their needs,
+CERG designed the workshop activities to be modular, meaning that the majority of
+activities did not require completion of another activities in a spe
+… [15,061 more characters]</pre></details></div><div class="act ev" data-t="135"><div class="hd"><span class="num">Action 24</span><span class="time">2:15</span><span class="desc">Record decision; read 5932 methodology</span></div><div class="dec"><span class="tag include">Include</span> <b>gc_etds-1593</b> · page 72<p class="ev">“The activities in the Article 15 Project encouraged participants to generate and analyze data themselves.”</p><p class="rs">Members of the children&#x27;s associations diagrammed and analyzed their own groups&#x27; power structures and changed the tool&#x27;s design (adding an adolescent age cohort, p. 69), though the cross-group comparison in the dissertation was the author&#x27;s own secondary analysis.</p></div><details><summary>Command</summary><pre>cd ~/run/scratchpad &amp;&amp; cat &gt;&gt; decisions.jsonl &lt;&lt;&#x27;EOF&#x27;
+{&quot;id&quot;:&quot;gc_etds-1593&quot;,&quot;decision&quot;:&quot;Include&quot;,&quot;page&quot;:72,&quot;evidence&quot;:&quot;The activities in the Article 15 Project encouraged participants to generate and analyze data themselves.&quot;,&quot;reason&quot;:&quot;Members of the children&#x27;s associations diagrammed and analyzed their own groups&#x27; power structures and changed the tool&#x27;s design (adding an adolescent age cohort, p. 69), though the cross-group comparison in the dissertation was the author&#x27;s own secondary analysis.&quot;}
+EOF
+sed -n 1826,2000p text/gc_etds-5932.txt | grep -v &#x27;^\s*$&#x27;</pre></details><details><summary>Output</summary><pre>Methodology
+Critical Participatory Action Research
+       According to Fine and Torre (2021), critical participatory action research (CPAR) is “a
+framework for engaging research with communities interested in documenting, challenging, and
+                                                 24
+=== PDF PAGE 40 ===
+transforming conditions of social justice…and offers a way to think about how, with whom, and
+for whom we design research, analyze our findings, and disseminate results” (p. 4-6). CPAR
+projects are centrally concerned with questions of accountability, power, systemic inequities, and
+structural violence. In CPAR, “traditional” researchers commit to the process of co-creation of
+research and action with and for those most impacted by any given injustice. Similar to other
+participatory action approaches, CPAR is a democratizing and decolonizing process of
+traditional research, where those most impacted and otherwise committed are engaged as co-
+researchers (participatory), and research is geared towards social action.
+       Compared to other PAR approaches, critical PAR “intentionally focuses on questions of
+power and injustice, intersectionality, and action” (Fine and Torre, 2021, p. 6). CPAR
+acknowledges that to answer the questions the community poses and to find solutions to the
+violence those most impacted face, researchers must engage members with lived experience at
+every step of the research process. They must expand their understanding of traditional
+knowledge, evidence, and methodologies; while also carefully considering how and with whom
+findings are presented to the world. In CPAR, the research process is aimed at solving societal
+ills—and projects typically engage in community-led theory building, public re-education, and
+mobilizing and organizing for so
+… [5,210 more characters]</pre></details></div><div class="act ev" data-t="140"><div class="hd"><span class="num">Action 25</span><span class="time">2:20</span><span class="desc">Read 5932 research team description</span></div><details><summary>Command</summary><pre>cd ~/run/scratchpad &amp;&amp; sed -n 2700,2830p text/gc_etds-5932.txt | grep -v &#x27;^\s*$&#x27;; echo ----; sed -n 3420,3480p text/gc_etds-5932.txt | grep -v &#x27;^\s*$&#x27;</pre></details><details><summary>Output</summary><pre>cultural stressor and using strategies to manage these emotions (Showing Love &amp;
+Understanding). These strategies involved the B.A.S.I.C.S skills, which invited BGP co-
+researchers to think about safe and stable resources they can use to navigate cultural stress
+through the following categories: Body-focused Coping, Activism, Social Support, Investing in
+Self, Calming Activities, and Spiritual Connection. In addition to each BGP-co-researcher
+developing their individual B.A.S.I.C.S. plan, the entire BGP research team also developed a
+collective B.A.S.I.C.S coping plan that can be used in-group (Figure 4.) The collective BGP
+coping plan included:
+   B – Body-focused Coping: Yoga, breathing exercises
+   A – Activism: BlackGIRL Project – growth, openness, mindfulness
+   S – Social Support: group walks, ice breakers
+   I – Investing in Self: sleeping habits, a break from socials, listening to music
+   C – Calming Activities: coloring, meditation, watching YouTube videos
+   S – Spiritual Connection: headspace videos, angel numbers, journaling
+   Sisterhood &amp; Allyship: Based on the principles of Black Feminist Methodology and the
+REACH Finding My Allies concept, BGP researchers were also encouraged to connect with one
+another and utilize each other as resources during experiences of cultural stress. Instead of
+“allies” we used the word “sisterfriend” and collectively reflected on (a) what makes a good
+sisterfriend (Figure 6), and (b) when to use my sisterfriend. We also engaged in an activity to
+strengthen sisterhood among the researchers, which involved each co-researcher interviewing
+                                                43
+=== PDF PAGE 59 ===
+each other and discussing one way in which they are different and one way in which they are
+similar to one another for five
+… [5,439 more characters]</pre></details></div><div class="say ev" data-t="141"><span class="time">2:21</span>Clear Include. Next: gc_etds-1593 done, now gc_etds-780 (Photovoice).</div><div class="act ev" data-t="146"><div class="hd"><span class="num">Action 26</span><span class="time">2:26</span><span class="desc">Record decision; read 780 methodology</span></div><div class="dec"><span class="tag include">Include</span> <b>gc_etds-5932</b> · page 75<p class="ev">“The overall BGP research team decided to collect data using a mixed-method approach, which included the development of a survey, focus groups, and a PhotoVoice project.”</p><p class="rs">Black adolescent girls trained as BlackGIRL Project co-researchers chose the methods and built the survey, focus-group protocol, and PhotoVoice project themselves.</p></div><details><summary>Command</summary><pre>cd ~/run/scratchpad &amp;&amp; cat &gt;&gt; decisions.jsonl &lt;&lt;&#x27;EOF&#x27;
+{&quot;id&quot;:&quot;gc_etds-5932&quot;,&quot;decision&quot;:&quot;Include&quot;,&quot;page&quot;:75,&quot;evidence&quot;:&quot;The overall BGP research team decided to collect data using a mixed-method approach, which included the development of a survey, focus groups, and a PhotoVoice project.&quot;,&quot;reason&quot;:&quot;Black adolescent girls trained as BlackGIRL Project co-researchers chose the methods and built the survey, focus-group protocol, and PhotoVoice project themselves.&quot;}
+EOF
+sed -n 1130,1420p text/gc_etds-780.txt | grep -v &#x27;^\s*$&#x27;</pre></details><details><summary>Output</summary><pre>   2. What experiences do ethnic minority immigrant college students perceive as barriers to
+       and supports of their learning, engagement and achievement?
+   3. What kinds of funds of knowledge in relation to academic learning are present and
+       utilized by ethnic minority immigrant college students?
+                                           Methodology
+       With the lens of this research centered upon elucidating ethnic minority immigrant
+students’ funds of knowledge and their recognition and activation of these funds in their
+construction of learning identities, this study utilized a qualitative research design to explore the
+complexities of the everyday experiences and meanings that ethnic minority immigrant college
+students bring to school from the contexts of home and community. The data for this study was
+obtained from several sources inlcuding via Photovoice techniques.
+       Photovoice involves asking participants to use photographs to document aspects of their
+lives and experiences. The photovoice process allows participants to become documentarians of
+their own communities. This process integrates photography with critical discussion to
+investigate emergent issues from the perspective of “resident experts—that is, the people living,
+working, playing and praying in a targeted context” (Freedman, Pitner, Powers, &amp; Anderson,
+2012, p. 4). In this study, participants were asked to utilize their smartphones (with camera and
+internet capability) to take digital photographs and short videos that depict their understanding
+of, beliefs about and the issues related to their lives as immigrant students, and by exploring the
+places within which these constructs take place. In taking these pictures, participants were
+guided by specific phototopics, primarily—“t
+… [10,512 more characters]</pre></details></div><div class="act ev" data-t="151"><div class="hd"><span class="num">Action 27</span><span class="time">2:31</span><span class="desc">Read 780 detailed methods chapter</span></div><details><summary>Command</summary><pre>cd ~/run/scratchpad &amp;&amp; sed -n 4500,5000p text/gc_etds-780.txt | grep -v &#x27;^\s*$&#x27;</pre></details><details><summary>Output</summary><pre>                             CHAPTER 4: RESEARCH DESIGN
+       This dissertation sought to gain a better understanding of ethnic minority immigrant
+students’ perceptions of their cultural funds of knowledge in relation to learning in college and to
+explore how students draw upon and leverage their cultural knowledge as resources in
+developing potential learning identities. This section will review the methods used to explore the
+research questions. It will then offer an overview of the study with attention to the data collection
+and data analysis procedures used. Also included is my rationale for seeking an activity-based
+method like Photovoice, information about the study setting, the participants and methods of
+recruitment, early study planning, the Photovoice method used in data collection (including
+group discussions and one-on-one interviews), my early research attempts and gaining informed
+consent.
+       This study utilized a qualitative research design. In this approach, the goal is to
+understand the meaning people have constructed of their world and their lived experiences and to
+examine the social situation and practices that make up the figured worlds of the participants. In
+doing so, the goal is to achieve a holistic rather than a reductionist understanding of everyday
+experience (Bogdan &amp; Biklen, 1998; Maxwell, 2013; Merriam, 1998, 2009; Patton, 1990;
+Schram, 2003; Schwandt, 2000). In qualitative research, eliciting participants’ emic views
+(insider perspective) (Wilkin &amp; Liamputtong, 2010) is of central importance. The emic view is
+about the personal interpretations of his or her reason, value or beliefs ands. This is opposed to
+the etic view (outsider perspective) where the researcher interprets this belief. Beyond these
+reasons, values and beyond these t
+… [19,608 more characters]</pre></details></div><div class="act ev" data-t="156"><div class="hd"><span class="num">Action 28</span><span class="time">2:36</span><span class="desc">Continue reading 780 procedures and analysis</span></div><details><summary>Command</summary><pre>cd ~/run/scratchpad &amp;&amp; sed -n 5000,5700p text/gc_etds-780.txt | grep -v &#x27;^\s*$&#x27; | sed -n 1,400p</pre></details><details><summary>Output</summary><pre>&lt;persisted-output&gt;
+Output too large (29.7KB). Full output saved to: ~/run/tool-results/bv55xg8cx.txt
+
+Preview (first 2KB):
+                                                                                                  91
+       This pilot study also shed light on the notion of confianza, which is the mutual trust and
+connectedness that immigrants perceive as members of immigrant communities——which
+allows them to engage in acts of social exchange (and dialogue). This concept was examined
+further in the current study. More important, the findings from this study allowed me to generate
+a series of open-ended and semi-structured questions for use in the current study. Furthermore, in
+both studies, participant narratives depicted the impact of race in the immigrant educational
+experience.
+       This pilot study had several limitations. Mainly, it consisted of one extended focus group
+(a conversation that lasted for approximately 4 hours), and the information gathered can only be
+representative of this particular group of students. In addition, this study only included one ethnic
+minority immigrant group.
+       In 2013, I piloted a mini-survey based on themes drawn from the focus group study
+conducted in 2010, along with new information gathered from the literature on immigration and
+funds of knowledge (see Suarez-Orozco, Suarez-Orozco, &amp; Todorova, 2009; Moll, Amanti,
+Neff, &amp; Gonzalez, 2005). This mini-survey was conducted online using the service Survey
+Monkey. It was piloted with 47 community college students from various ethnic and cultural
+backgrounds. I used this survey to assess the salien
+… [584 more characters]</pre></details></div><div class="act ev" data-t="160"><div class="hd"><span class="num">Action 29</span><span class="time">2:40</span><span class="desc">Read the rest of the previous long output</span></div><details><summary>Command</summary><pre>file: bv55xg8cx.txt</pre></details><details><summary>Output</summary><pre>20	survey questions used, such as, readability and ease of comprehension. I found this process quite
+21	useful in helping me to construct the format of the present study, and it led me to finding the
+22	literature on the Photovoice method. I found these survey measures limiting, primarily because
+23	they did not engage students in reflecting on their cultural knowledge. These measures did not
+24	present students with an opportunity to actively engage with and creatively express their beliefs
+25	=== PDF PAGE 106 ===
+26	                                                                                                     92
+27	and values about learning, nor did they provide them with an avenue through which they could
+28	construct notions of their learning identities.
+29	The Setting
+30	       Community Colleges play an important role in educating disadvantaged, less
+31	academically prepared students, including racial and ethnic minorities, low-income students,
+32	first-generation college attendees, and adult learners. In America, community colleges serve
+33	nearly half (43 percent) of all U.S. undergraduates (Kim &amp; Diaz, 2013). By virtue of their open-
+34	access policies, affordability, proximity, and wide range of course offerings, including English as
+35	a second language (ESL), these institutions play a crucial part in educating America’s newcomer
+36	immigrants (Szelenyi, 2002). New York is currently one of the top five states in terms of the
+37	number of first- and second-generation immigrant immigrants (Batalova &amp; Terrazas, 2010). The
+38	City University of New York (CUNY) reports having had a continued increase in the number of
+39	immigrant students across the various campuses among the foreign-born immigrant student
+40	population. In 1990, 33 percent of CUNY’s enterin
+… [28,145 more characters]</pre></details></div><div class="act ev" data-t="164"><div class="hd"><span class="num">Action 30</span><span class="time">2:44</span><span class="desc">Locate pile sorting description in 780</span></div><details><summary>Command</summary><pre>cd ~/run/scratchpad &amp;&amp; grep -n -i &quot;pile sort&quot; text/gc_etds-780.txt | head; </pre></details><details><summary>Output</summary><pre>497:Figure 37. Pile Sorting Starter Piles .......................................................................................304
+498:Figure 38. Students Engaged in Pile Sorting Activity ...........................................................304
+5586:                              Training      2 Pile Sorting   Pile Sorting
+5590:                                            pile sorted      Interviews
+5594:            Finalization of   Journals                       pile sorted
+5857:       Pile sorts. Prior to starting the study, I had planned that each person would have their
+5873:could be found within the images, they engaged in pile sorts. Over the six-week period, students
+5875:completed three photo topics and three pile sorts. For the pile-sorts, several copies of these
+5883:worksheet to complete these pile sorts. These pile-sorts were useful because they allowed the
+5891:their piles, this then became a catalyst for further discussion. After each pile sort, I compiled all
+Shell cwd was reset to ~/scratchpad/demo-run2</pre></details></div><div class="act ev" data-t="168"><div class="hd"><span class="num">Action 31</span><span class="time">2:48</span><span class="desc">Read 780 pile sort and analysis</span></div><details><summary>Command</summary><pre>cd ~/run/scratchpad &amp;&amp; sed -n 5840,6000p text/gc_etds-780.txt | grep -v &#x27;^\s*$&#x27;</pre></details><details><summary>Output</summary><pre>students kept notebooks to document any information that they felt they did not have a chance to
+express during the group sessions. By the end of the study, the students had taken a total of 107
+photographs. Below is a breakdown of the images by photo topic.
+Table 2: Distribution of Student Images by Photo Topic
+  Photo Topic                  SCHOOL               COMMUNITY                   HOME
+  Number of images               33                    31                        43
+  Total: 107
+=== PDF PAGE 122 ===
+                                                                                                   108
+       Pile sorts. Prior to starting the study, I had planned that each person would have their
+own album on the shared Facebook page, so that they could pre-sort their images prior to coming
+to the session. I did make the albums. However, it was tricky getting the students to access
+albums via their cell phones. It seemed that the albums were easier to access if they uploaded
+their images via computer, added an additional step in uploading the images, which the students
+were not very keen on doing.
+       The images placed on the shared Facebook page provided a host of ideas. In order to
+examine the pictures and get the students to reflect on the embedded funds of knowledge that
+could be found within the images, they engaged in pile sorts. Over the six-week period, students
+completed three photo topics and three pile sorts. For the pile-sorts, several copies of these
+images were printed out. Students were split up into two or three groups, and they were given the
+pile of images to sort. They spread out the pictures onto the large tables and searched them for
+similar ideas, and then the clustered were into themes and ideas. Students were given an activity
+worksh
+… [6,754 more characters]</pre></details></div><div class="say ev" data-t="172"><span class="time">2:52</span>Thirteen decided; 780 has students doing thematic pile-sorts of the photos, so it&#x27;s an Include with a caveat. Moving on to 3744.</div><div class="act ev" data-t="177"><div class="hd"><span class="num">Action 32</span><span class="time">2:57</span><span class="desc">Record decision; read 3744 methodology</span></div><div class="dec"><span class="tag include">Include</span> <b>gc_etds-780</b> · page 122<p class="ev">“Students were split up into two or three groups, and they were given the pile of images to sort. They spread out the pictures onto the large tables and searched them for similar ideas, and then the clustered were into themes and ideas.”</p><p class="rs">Beyond taking photographs, the immigrant students sorted the photo set into themes and then reduced those themes, so they helped with the analysis, though the author also treats the pile sorts as member checking and as data (p. 124).</p></div><details><summary>Command</summary><pre>cd ~/run/scratchpad &amp;&amp; cat &gt;&gt; decisions.jsonl &lt;&lt;&#x27;EOF&#x27;
+{&quot;id&quot;:&quot;gc_etds-780&quot;,&quot;decision&quot;:&quot;Include&quot;,&quot;page&quot;:122,&quot;evidence&quot;:&quot;Students were split up into two or three groups, and they were given the pile of images to sort. They spread out the pictures onto the large tables and searched them for similar ideas, and then the clustered were into themes and ideas.&quot;,&quot;reason&quot;:&quot;Beyond taking photographs, the immigrant students sorted the photo set into themes and then reduced those themes, so they helped with the analysis, though the author also treats the pile sorts as member checking and as data (p. 124).&quot;}
+EOF
+sed -n 1049,1400p text/gc_etds-3744.txt | grep -v &#x27;^\s*$&#x27;</pre></details><details><summary>Output</summary><pre>                                          Methodology
+       The methodology for this study was designed to explore two interrelated questions: How
+do the stories that Indo-Caribbean women and gender non-conforming (GNC) people tell
+challenge dominant narratives about resistance to historical oppression? How might oral history
+and digital archiving be used to work against the historical erasure of women and GNC people?
+For the first stage of the research, I partnered with a gender justice organization based in New
+York City, Jahajee Sisters, and designed a methodology combining elements of participatory
+action research (PAR) with oral history. The second stage brought together nine community
+members to co-create a digital archive and engage in a reflective process about questions of
+access, privacy, and accountability through semi-structured interviews.
+       I was both the primary researcher of the project and a participant; I completed an oral
+history interview and was a member of the group of co-authors who worked on the creation of
+the digital archive. In mapping the effects of social injustice, researchers might choose to “study
+up” (i.e, study those who hold power) or “study down” (i.e, study those who have been
+disempowered). I chose to “study across” because of my commitments to thinking through how
+research can be used to support ongoing social justice efforts in the communities I belong to.
+Starecheski (2014) argues that when scholars produce knowledge that can be deployed by a
+movement with which they are allied, they become engaged in an iterative process of testing and
+refining that knowledge. In other words, engagement and alliance with a social movement can
+contribute to scholarly rigor.
+       This approach also moves away from notions of the “detached 
+… [12,884 more characters]</pre></details></div><div class="act ev" data-t="186"><div class="hd"><span class="num">Action 33</span><span class="time">3:06</span><span class="desc">Record decision; read 3850 methods and participatory section</span></div><div class="dec"><span class="tag include">Include</span> <b>gc_etds-3744</b> · page 32<p class="ev">“For the next six months, we designed a three-part oral history series that would be nested within their monthly sister circles, which were gatherings of women and GNC people to share stories and build community.”</p><p class="rs">The study was co-designed with Jahajee Sisters, Indo-Caribbean participants trained in oral history interviewed one another, and nine community members co-authored the digital archive (pp. 26-33).</p></div><details><summary>Command</summary><pre>cd ~/run/scratchpad &amp;&amp; cat &gt;&gt; decisions.jsonl &lt;&lt;&#x27;EOF&#x27;
+{&quot;id&quot;:&quot;gc_etds-3744&quot;,&quot;decision&quot;:&quot;Include&quot;,&quot;page&quot;:32,&quot;evidence&quot;:&quot;For the next six months, we designed a three-part oral history series that would be nested within their monthly sister circles, which were gatherings of women and GNC people to share stories and build community.&quot;,&quot;reason&quot;:&quot;The study was co-designed with Jahajee Sisters, Indo-Caribbean participants trained in oral history interviewed one another, and nine community members co-authored the digital archive (pp. 26-33).&quot;}
+EOF
+sed -n 1640,1760p text/gc_etds-3850.txt | grep -v &#x27;^\s*$&#x27;; echo -----; sed -n 3400,3700p text/gc_etds-3850.txt | grep -v &#x27;^\s*$&#x27;</pre></details><details><summary>Output</summary><pre>                                             Methods
+Participants
+        Participants included 19 adolescents (ages 14-19, Mage=15.9 years) with a parent-
+confirmed autism spectrum diagnosis and each of their mothers. The first author recruited
+families to participate via email. Any parent was allowed to participate, but only mothers elected
+to do so. Parents were not asked to disclose if they had any diagnoses. However, one mother self-
+identified as autistic. All research procedures were approved by the institutional review board of
+the City University of New York and parents/adolescents provided written consent/assent prior
+to participation.
+        All adolescent participants were recruited from an informal educational program in a
+large urban area where they were enrolled for at least a one-week period during July and/or
+August of 2018. The program was designed to help “students who learn differently” learn
+computer science principles and other STEM topics. While interacting with autistic adolescents
+in the program in the summers of 2016 and 2017 (prior to conducting this study), it became
+apparent that many were unaware of their diagnoses and unfamiliar with autism despite
+participating in a program which serves mostly autistic children and adolescents. This study and
+the accompanying interview protocol were designed based on this observation. At the time that
+this study was conducted, autism itself was not discussed openly during instruction as some
+                                                27
+=== PDF PAGE 40 ===
+program participants had not been informed of their diagnosis.2 All students in this program use
+speech to communicate.
+Table 1
+Participant Demographics
+                                                                    %             n
+    Co-occ
+… [22,327 more characters]</pre></details></div><div class="act ev" data-t="191"><div class="hd"><span class="num">Action 34</span><span class="time">3:11</span><span class="desc">Record decision; read 4115 methodology</span></div><div class="dec"><span class="tag include">Include</span> <b>gc_etds-3850</b> · page 76<p class="ev">“The research activities described in this paper were conducted by a participatory group of autistic and non-autistic researchers that included the authors of this paper and a larger group that collaborated more distally in this and other research initiatives.”</p><p class="rs">Autistic co-authors drew and revised the emotion scale, proposed the energy dimension, and co-coded the data, and a participatory group designed, analyzed, and disseminated the first study (p. 41).</p></div><details><summary>Command</summary><pre>cd ~/run/scratchpad &amp;&amp; cat &gt;&gt; decisions.jsonl &lt;&lt;&#x27;EOF&#x27;
+{&quot;id&quot;:&quot;gc_etds-3850&quot;,&quot;decision&quot;:&quot;Include&quot;,&quot;page&quot;:76,&quot;evidence&quot;:&quot;The research activities described in this paper were conducted by a participatory group of autistic and non-autistic researchers that included the authors of this paper and a larger group that collaborated more distally in this and other research initiatives.&quot;,&quot;reason&quot;:&quot;Autistic co-authors drew and revised the emotion scale, proposed the energy dimension, and co-coded the data, and a participatory group designed, analyzed, and disseminated the first study (p. 41).&quot;}
+EOF
+sed -n 4090,4420p text/gc_etds-4115.txt | grep -v &#x27;^\s*$&#x27;</pre></details><details><summary>Output</summary><pre>                                                 55
+=== PDF PAGE 83 ===
+Grassroots Tales: Journeys of Inward Healing and Outward Movement Building
+                                                            Chapter 4
+                                           Methodology and Epistemology
+       H.O.L.L.A!’s Youth Organizing Collective (Y.O.C), H.O.L.L.A! co-founders, community and youth pose for a picture
+       with their legacy mural in the background at the Center for NuLeadership office after a long day of prepping for their
+       album release party. Ethnographic Documentation by H.O.L.L.A!’s Youth Organizing Praxis. Figure 5
+                     Introduction: Epistemological Soundtrack: Liberation Psychology
+       Liberation Psychology is my epistemological soundtrack. This frame grounds this
+dissertation methodological scholarship and ethics. Rooted in Liberation Theology (Gutierrez,
+1973), Liberation Psychology is an explicit strategy to reshape psychological tools, and the uses
+of such tools in psychology. Liberation Psychology recognizes that violence lives within the
+power structure of empirical scholarship, and within the field of psychology. Liberation
+Psychology is political project: an empirical stance and community praxis to address structural
+privilege built into academic assumption of knowledge production (Stoudt, 2009 &amp; Lewin, 1946)
+                                                                  56
+=== PDF PAGE 84 ===
+Grassroots Tales: Journeys of Inward Healing and Outward Movement Building
+that plays out in objectivity, that challenges the academic history; positivist thoughts, and neutral
+stances within research (Sandwick, et al. 2018). Liberation psychology reframes who has the
+right to research (Appadurai, 2006). Liberation psychology is a pr
+… [11,118 more characters]</pre></details></div><div class="act ev" data-t="195"><div class="hd"><span class="num">Action 35</span><span class="time">3:15</span><span class="desc">Continue reading 4115 method section</span></div><details><summary>Command</summary><pre>cd ~/run/scratchpad &amp;&amp; sed -n 4420,5000p text/gc_etds-4115.txt | grep -v &#x27;^\s*$&#x27;</pre></details><details><summary>Output</summary><pre>       I have organized and co-facilitated Healing Justice Movement workshops/circles with
+participants all throughout New York City, and across the nation. I’ve experienced participants
+express their humanity in many different settings, and under many different emotion states. In
+meetings, rallies, at home with family, local community parties with peers, conference with other
+youth organizers, panels with other scholars/experts, workshops, Healing Justice circles, and one
+on one. These experiences offer me macro and micro insights of participants individual
+transformation, community healing praxis, and healing-centered organizing process.
+Participatory Action Research
+       Dr. Michelle Fine, Dr. Brett Stoudt, and many of the Public Science Project researchers
+often talk about PAR projects as “babies” or projects that derive from a PAR project. (Michelle
+Fine, Critical Participatory Action Research Institute, 2014). PAR “babies” as a concept is a
+critical reminder that knowledge, and/or histories, and/or relationships are always wrapped in
+dialogue with each other. The participatory research, I co-conducted in this dissertation stands on
+Dubois’ ethnographic praxis and community assessment process to gather data that could speak
+to the “collective lie” of violence (Du Bois, &amp; Eaton, 1899). The participatory research praxis I
+engaged is in conversation with political stances of empirical processes to engage local
+                                                62
+=== PDF PAGE 90 ===
+Grassroots Tales: Journeys of Inward Healing and Outward Movement Building
+community in research with various levels of participations Freire, (1970), Fals-Borda (1959)
+Martin Baro (1990) Lykes, (1997) Payne, 2013, and Stoudt, et al. 2014.
+       The dissertation is baby of many learnings, 
+… [21,611 more characters]</pre></details></div><div class="act ev" data-t="201"><div class="hd"><span class="num">Action 36</span><span class="time">3:21</span><span class="desc">Record decision; read 4460 methods</span></div><div class="dec"><span class="tag include">Include</span> <b>gc_etds-4115</b> · page 98<p class="ev">“Y.O.C, the film editor/director, and myself designed the video interview protocol that we would use for the documentary video interview.”</p><p class="rs">The youth organizers co-designed the interview protocol and community assessment survey, were trained in transcription and thematic analysis, transcribed the interviews as a team, and reviewed the author&#x27;s codes at every stage (pp. 98-100).</p></div><details><summary>Command</summary><pre>cd ~/run/scratchpad &amp;&amp; cat &gt;&gt; decisions.jsonl &lt;&lt;&#x27;EOF&#x27;
+{&quot;id&quot;:&quot;gc_etds-4115&quot;,&quot;decision&quot;:&quot;Include&quot;,&quot;page&quot;:98,&quot;evidence&quot;:&quot;Y.O.C, the film editor/director, and myself designed the video interview protocol that we would use for the documentary video interview.&quot;,&quot;reason&quot;:&quot;The youth organizers co-designed the interview protocol and community assessment survey, were trained in transcription and thematic analysis, transcribed the interviews as a team, and reviewed the author&#x27;s codes at every stage (pp. 98-100).&quot;}
+EOF
+sed -n 2727,3050p text/gc_etds-4460.txt | grep -v &#x27;^\s*$&#x27;; sed -n 125,140p text/gc_etds-4460.txt</pre></details><details><summary>Output</summary><pre>                                                  Methods
+       To date, no investigator has yet probed the effect of classic psychedelics on personality
+through a contemporary psychodynamic lens. As these substances are increasingly legalized and
+reintroduced into the psychotherapeutic frame, a deeper understanding of their effect on
+personality and overall wellbeing - as well as their clinical contraindications and potential pitfalls
+- will prove essential. As a result, this study represents a preliminary investigation into the effect
+of classic psychedelics on psychodynamic constructs that are thought to undergird personality:
+psychiatric symptomatology, attachment style, mentalization, personality organization, prosocial
+behavior and a capacity for flourishing.
+Participants
+       Data will be collected through a collaboration with The Psychedelic Society, a non-profit
+organization based in the United Kingdom. According to the organization’s mission statement:
+       “The Psychedelic Society believes the conscious use of psychedelics can help create a
+       more compassionate and joyful world through an appreciation of the unity and
+       interconnectedness of all things. Psychedelics have been used by humans for thousands
+       of years for healing and spiritual development. After decades of misinformation, and
+       outlawing on political as opposed to scientific grounds, the potential of these substances
+       is starting to be recognized again. We exist to reinstate the public understanding of and
+       access to psychedelics in the UK and beyond.”
+As part of their work, The Psychedelic Society facilitates what they call Experience Retreats in
+the Netherlands, where participants ingest psilocybin truffles in a safe, legal and ceremonial
+context, under the
+… [12,317 more characters]</pre></details></div><div class="act ev" data-t="208"><div class="hd"><span class="num">Action 37</span><span class="time">3:28</span><span class="desc">Record decision; read 6391 methodology</span></div><div class="dec"><span class="tag exclude">Exclude</span> <b>gc_etds-4460</b> · page 63<p class="ev">“Participants will complete the following measures the day before drug exposure (via hardcopy questionnaire during the bus ride to the retreat center), two days after drug exposure (via hardcopy questionnaire during the bus ride back to Amsterdam) and at a one-month follow-up (via online questionnaire).”</p><p class="rs">The &quot;collaboration&quot; with The Psychedelic Society supplied the retreat setting and recruitment, and the attendees only filled out questionnaires.</p></div><details><summary>Command</summary><pre>cd ~/run/scratchpad &amp;&amp; cat &gt;&gt; decisions.jsonl &lt;&lt;&#x27;EOF&#x27;
+{&quot;id&quot;:&quot;gc_etds-4460&quot;,&quot;decision&quot;:&quot;Exclude&quot;,&quot;page&quot;:63,&quot;evidence&quot;:&quot;Participants will complete the following measures the day before drug exposure (via hardcopy questionnaire during the bus ride to the retreat center), two days after drug exposure (via hardcopy questionnaire during the bus ride back to Amsterdam) and at a one-month follow-up (via online questionnaire).&quot;,&quot;reason&quot;:&quot;The \&quot;collaboration\&quot; with The Psychedelic Society supplied the retreat setting and recruitment, and the attendees only filled out questionnaires.&quot;}
+EOF
+sed -n 1565,1800p text/gc_etds-6391.txt | grep -v &#x27;^\s*$&#x27; | head -120</pre></details><details><summary>Output</summary><pre>Methodology
+Participants
+       Enrolled. In total, 49 collaborative groups of 3 members each were tested: 27 in the
+Private condition and 22 in the Public condition. All participants were neurologically- and
+psychologically-normal, fluent speakers of English, with normal or corrected-to-normal vision
+and hearing. Participants received SONA credit or $15/hour for participation. Due to data loss
+from internet connectivity issues and programming errors, I excluded 7 Private groups and 2
+Public groups, leaving 20 groups in each collaborative condition. The inclusion of 20 groups in
+each condition should yield sufficient power to achieve 80% power for detecting a medium
+effect at a significance criterion of .05. This estimate was based on a power analysis using G*
+Power version 3.1.9.7 (Faul et al., 2007) for a 3 (Group Type: Nominal, Private, Public) x 2
+(First Retrieval Test, Final Individual Retrieval Test) Mixed Measures ANOVA.
+                                                 24
+=== PDF PAGE 37 ===
+       Within these 20 groups (60 participants), six participants in the Public condition and five
+participants in the Private condition did not have recorded data on the second test (only) due to
+problems with online connectivity. In order to retain data from these groups in the analysis
+overall, I averaged the second recognition test performance across the two members with
+recorded data. Additionally, only 19 public groups were included in the analysis of the second
+questionnaire responses, due to one Public group being given the wrong questionnaire.
+       A total of 87 participants were tested individually, in excess of the 60 participants needed
+to match the collaborative groups. This was due to the testing strategy to maximize the likelihood
+of testing complete groups o
+… [7,982 more characters]</pre></details></div><div class="say ev" data-t="210"><span class="time">3:30</span>Eighteen decided; now on 6391, a lab experiment on collaborative recall.</div><div class="act ev" data-t="214"><div class="hd"><span class="num">Action 38</span><span class="time">3:34</span><span class="desc">Record decision; read 6812 methods</span></div><div class="dec"><span class="tag exclude">Exclude</span> <b>gc_etds-6391</b> · page 36<p class="ev">“In total, 49 collaborative groups of 3 members each were tested: 27 in the Private condition and 22 in the Public condition.”</p><p class="rs">&quot;Collaborative&quot; names the experimental condition (group recall); participants were tested subjects paid in credit or cash and had no part in designing or conducting the research.</p></div><details><summary>Command</summary><pre>cd ~/run/scratchpad &amp;&amp; cat &gt;&gt; decisions.jsonl &lt;&lt;&#x27;EOF&#x27;
+{&quot;id&quot;:&quot;gc_etds-6391&quot;,&quot;decision&quot;:&quot;Exclude&quot;,&quot;page&quot;:36,&quot;evidence&quot;:&quot;In total, 49 collaborative groups of 3 members each were tested: 27 in the Private condition and 22 in the Public condition.&quot;,&quot;reason&quot;:&quot;\&quot;Collaborative\&quot; names the experimental condition (group recall); participants were tested subjects paid in credit or cash and had no part in designing or conducting the research.&quot;}
+EOF
+sed -n 2928,3200p text/gc_etds-6812.txt | grep -v &#x27;^\s*$&#x27;</pre></details><details><summary>Output</summary><pre>                                            METHODS
+Study Design
+       This study employed a cross-sectional design to assess dementia literacy, cardiovascular,
+psychosocial, and lifestyle risk factors among South Asian seniors (aged 55 and above) residing
+in New York City. Participants were recruited from community centers, senior housing, and
+events organized by India Home, a community-based organization serving South Asian seniors.
+The recruitment strategy was shaped by community leaders and India Home staff, ensuring it
+was culturally sensitive and responsive to the needs of the community.
+       The study incorporated components of CBPR to align practices with these principles
+while addressing the study’s specific goals. India Home facilitated the partnership between
+researchers and the South Asian senior community, ensuring cultural appropriateness throughout
+the research process. Regular consultations were held with India Home staff and community
+leaders to tailor recruitment methods and study materials to the cultural and linguistic
+preferences of participants. The research team, which included bilingual and bicultural
+researchers, worked closely with India Home to conduct data collection in ways that respected
+and accommodated participants’ needs.
+       Participants completed an adapted dementia literacy measure along with a survey
+assessing cardiovascular, psychosocial, and lifestyle risk factors, as well as demographic
+information. Interpretation and multilingual support were provided as necessary by researchers
+fluent in South Asian languages, including Bangla, Hindi, Urdu, and Gujarati. This cultural
+sensitivity extended to all aspects of the study, from recruitment to data collection.
+       To align with CBPR practices, the study incorporated focus grou
+… [8,589 more characters]</pre></details></div><div class="act ev" data-t="224"><div class="hd"><span class="num">Action 39</span><span class="time">3:44</span><span class="desc">Record decision; read 210 methods</span></div><div class="dec"><span class="tag include">Include</span> <b>gc_etds-6812</b> · page 62<p class="ev">“Regular consultations were held with India Home staff and community leaders to tailor recruitment methods and study materials to the cultural and linguistic preferences of participants.”</p><p class="rs">Community leaders and India Home staff shaped recruitment and study materials, senior focus groups gave feedback that refined the survey, and a research assistant from the community helped recruit and collect data (pp. 62-65); the account is brief, so this is a weaker Include.</p></div><details><summary>Command</summary><pre>cd ~/run/scratchpad &amp;&amp; cat &gt;&gt; decisions.jsonl &lt;&lt;&#x27;EOF&#x27;
+{&quot;id&quot;:&quot;gc_etds-6812&quot;,&quot;decision&quot;:&quot;Include&quot;,&quot;page&quot;:62,&quot;evidence&quot;:&quot;Regular consultations were held with India Home staff and community leaders to tailor recruitment methods and study materials to the cultural and linguistic preferences of participants.&quot;,&quot;reason&quot;:&quot;Community leaders and India Home staff shaped recruitment and study materials, senior focus groups gave feedback that refined the survey, and a research assistant from the community helped recruit and collect data (pp. 62-65); the account is brief, so this is a weaker Include.&quot;}
+EOF
+sed -n 1665,2060p text/gc_etds-210.txt | grep -v &#x27;^\s*$&#x27;</pre></details><details><summary>Output</summary><pre>                                           Methods
+         This dissertation is a critical ethnography of the production of knowledge within a
+participatory action research group. Critical ethnographies aim to produce intact,
+subjective, and therefore complex data-stories from which to make sense of the world.
+Written explicitly through the eyes/brain/fingers/tongue of the author/researcher, this
+dissertation-ethnography holds validity because of multiple sources of data, transparent
+description of analysis, and the validity of the data itself. In this dissertation,
+methodology and findings are entwined inextricably with each other. The near-conflation
+is intentional and is characteristic of a critical participatory action research stance. In-
+depth discussion of methodology is included in each findings chapter however, in this
+‘Methods’ chapter I detail the bodies of data I used and how I went about generating
+findings for this dissertation.
+         This chapter has three parts. The bulk of the chapter consists of a description of
+the particular methodologies of praxis and process that we used in Polling for Justice to
+do our work. Prior to that discussion, I begin with an orientation to the key
+methodological influences I pulled from in writing the dissertation, followed by a
+description of the analytic approaches I employed to produce the dissertation findings.
+Methodological Influences
+     My approach is shaped by ethnographic scholars who are grounded in critical race,
+feminist, and post-structural theory (Behar, 2003; Wolf, 1992; Luttrell, 1997, 2003; Fine
+1990; Gallagher, 2007; Winn, 2010; Stewart, 1996; Stewart, 2007). Meaning, authors
+who are explicit about their own subjectivity in relation to the research, who work from
+an understanding of social experienc
+… [14,948 more characters]</pre></details></div><div class="act ev" data-t="230"><div class="hd"><span class="num">Action 40</span><span class="time">3:50</span><span class="desc">Record decision; locate 1367 sections</span></div><div class="dec"><span class="tag include">Include</span> <b>gc_etds-210</b> · page 43<p class="ev">“In Chapter Four, I explore the embodied research methodology we devised to analyze and disseminate the research, in which we used variously situated knowledge across the research team to metabolize the PFJ survey/focus group data.”</p><p class="rs">The dissertation studies the Polling for Justice collective, in which New York City youth researchers drafted and distributed a youth-to-youth survey, analyzed the results together, and disseminated them through performances (pp. 42-46).</p></div><details><summary>Command</summary><pre>cd ~/run/scratchpad &amp;&amp; cat &gt;&gt; decisions.jsonl &lt;&lt;&#x27;EOF&#x27;
+{&quot;id&quot;:&quot;gc_etds-210&quot;,&quot;decision&quot;:&quot;Include&quot;,&quot;page&quot;:43,&quot;evidence&quot;:&quot;In Chapter Four, I explore the embodied research methodology we devised to analyze and disseminate the research, in which we used variously situated knowledge across the research team to metabolize the PFJ survey/focus group data.&quot;,&quot;reason&quot;:&quot;The dissertation studies the Polling for Justice collective, in which New York City youth researchers drafted and distributed a youth-to-youth survey, analyzed the results together, and disseminated them through performances (pp. 42-46).&quot;}
+EOF
+grep -n -i -E &quot;Method|Chapter|participatory&quot; text/gc_etds-1367.txt | head -40</pre></details><details><summary>Output</summary><pre>260:Chapters
+274:                  Methods                                        24
+282:                  Methods                                        50
+383:                                          CHAPTER 1
+1071:                                     CHAPTER TWO
+1313:compared to women (Muscanell &amp; Guadagno, 2012) and men used SNSs as a method of
+1507:Methods
+1540:method of controlling for potential outliers in the data due to age differences, individuals
+1560:instrument). Participants were asked a series of questions about their demographics, methods
+1844:men more frequently reporting using an alternative contact method such as asking for a
+2032:contact methods may differ by gender. The similarities between men and women may reflect
+2132:traditional contact methods such as asking for Facebook information in person, whereas
+2194:                                      CHAPTER THREE
+2428:detection methods on Wikipedia data from the Main Namespace area, an area that includes a
+2755:experimental research methods to identify the underlying mechanisms of editing behaviors in
+2828:Methods
+2848:(see Procedures, p. 63). As a method of controlling for potential outliers in the data due to
+2971:methods to learn more about other people living near me.
+3419:This consensus coding method resulted in a 100% percent agreement in the coding. The
+3421:number of addition and deletions for each section were coded as a method of assessing
+3785:Methods (p. 63), the female peer editor had actually added some of the original text in
+3925:discussed in the methods section, the actual contributions of each editor were
+4633:                                   CHAPTER FOUR
+4905:and the use of a self-report data collection method. Results from this study reflect college
+4911:observational methods of
+… [667 more characters]</pre></details></div><div class="act ev" data-t="234"><div class="hd"><span class="num">Action 41</span><span class="time">3:54</span><span class="desc">Read 1367 two methods sections</span></div><details><summary>Command</summary><pre>cd ~/run/scratchpad &amp;&amp; sed -n 1500,1580p text/gc_etds-1367.txt | grep -v &#x27;^\s*$&#x27;; echo ----; sed -n 2825,2900p text/gc_etds-1367.txt | grep -v &#x27;^\s*$&#x27;</pre></details><details><summary>Output</summary><pre>               behind blocking/unfriending others on Facebook?
+           c. Do women have larger, more expansive online social networks illustrated
+               through a larger number of identified friends on Facebook?
+Methods
+       Participants. College students were recruited from a subject-pool at a large, public
+university. This particular college enrolls approximately 14,300 students each year, with
+13,300 undergraduate students and 1,000 graduate and professional students (College of
+Staten Island College Portrait, n.d.). In 2014, the majority of students on this campus
+identified as women (55%), while 45% identified as men. In addition, this campus contains a
+relatively large amount of diversity in its student population each year. In 2014, just over half
+=== PDF PAGE 36 ===
+GENDERED EXPRESSIONS ONLINE                                                                24
+of the students identified as White (54%), and other prominent ethnicities included 17% as
+Hispanic, 14% as African American/Black, 12% as Asian, and 2% as International. Although
+the average student age is 22 years old, the age of students on this campus range dramatically
+and almost ¼ of undergraduates in 2014 were attending part-time. Consequently, the overall
+student population represents a relatively diverse campus of working-class students (45% of
+undergraduates are low-income).
+       Students who did not have a Facebook page were excluded from analyses. As a
+method of controlling for potential outliers in the data due to age differences, individuals
+above the age of 25 were also excluded from data analysis. A total of 538 college students
+(285 women, 253 men) were included in the study with ages ranging from 18 to 25 (M =
+19.17, SD = 1.68). Participants’ ethnicities were not mutually exc
+… [4,391 more characters]</pre></details></div><div class="act ev" data-t="240"><div class="hd"><span class="num">Action 42</span><span class="time">4:00</span><span class="desc">Record decision; locate 1922 methods</span></div><div class="dec"><span class="tag exclude">Exclude</span> <b>gc_etds-1367</b> · page 62<p class="ev">“A total of 203 participants were recruited for this study from a subject pool at a large university in exchange for three research credits.”</p><p class="rs">Two subject-pool studies, a survey and a lab experiment, in which college students only served as respondents and subjects.</p></div><details><summary>Command</summary><pre>cd ~/run/scratchpad &amp;&amp; cat &gt;&gt; decisions.jsonl &lt;&lt;&#x27;EOF&#x27;
+{&quot;id&quot;:&quot;gc_etds-1367&quot;,&quot;decision&quot;:&quot;Exclude&quot;,&quot;page&quot;:62,&quot;evidence&quot;:&quot;A total of 203 participants were recruited for this study from a subject pool at a large university in exchange for three research credits.&quot;,&quot;reason&quot;:&quot;Two subject-pool studies, a survey and a lab experiment, in which college students only served as respondents and subjects.&quot;}
+EOF
+sed -n 340,380p text/gc_etds-1922.txt; grep -n -E &quot;Methods|Qualitative Analysis Approach|Chapter 4&quot; text/gc_etds-1922.txt | head</pre></details><details><summary>Output</summary><pre> Positive Youth Development: Impacts on Youth of Color ....................31
+
+ Positive Youth Development: Impacts on GLBT Youth ........................50
+
+ Positive Youth Development: Implications for Youth at the Intersection ...51
+
+Chapter 3: Identity Development, Hyphenated Selves, &amp; the Intersectionality
+
+Framework ..................................................................53
+
+ Identity &amp; Hyphenated Selves ..............................................58
+
+ The Intersectionality Framework: Identity &amp; Beyond .......................60
+
+Chapter 4: “Michael’s Story”, Methods, &amp; Qualitative Analysis Approach .....72
+
+ Note on Research ..........................................................72
+
+ My Role in the Agency .....................................................72
+
+ Applied Example: “Michael’s Story” ........................................73
+
+ Methodological Approach ...................................................77
+
+ Procedures ................................................................84
+
+   Waves 1 &amp; 2 Secondary Data Collection: Qualitative Surveys &amp; Focus Group 84
+
+   Wave 3 Data Collection: Participatory Workshop ..........................84
+
+ Qualitative Coding Scheme &amp; Analysis .....................................89
+
+                                                                            viii
+
+=== PDF PAGE 10 ===
+Chapter 5: Exploratory Findings, General Qualitative Outcomes,
+
+&amp; “Michael’s Story”.........................................................93
+
+ Internal/Personal Constructs .............................................106
+
+354:Chapter 4: “Michael’s Story”, Methods, &amp; Qualitative Analysis Approach .....72
+4711:                                  Chapter 4
+4713:         “Michael’s Story”, Methods, &amp; Qualitative Analysis Appro
+… [217 more characters]</pre></details></div><div class="act ev" data-t="244"><div class="hd"><span class="num">Action 43</span><span class="time">4:04</span><span class="desc">Read 1922 Chapter 4 methods</span></div><details><summary>Command</summary><pre>cd ~/run/scratchpad &amp;&amp; sed -n 4711,5500p text/gc_etds-1922.txt | grep -v &#x27;^\s*$&#x27; | grep -v -E &quot;^\s*[0-9]+\s*$&quot;</pre></details><details><summary>Output</summary><pre>                                  Chapter 4
+         “Michael’s Story”, Methods, &amp; Qualitative Analysis Approach
+Note on Research
+      This study is based, in part, on research activities conducted while I
+worked as the Program Director at Boston GLASS and a (JRI Health consultant.
+Boston GLASS is a social service agency based in Boston, Massachusetts that
+primarily serves GLBT youth of color (historically Black and Latino) between
+the ages of 13-25. Annually, Boston GLASS serves approximately 500 or more
+youth, most of which are of color. Boston GLASS is a program of the JRI,
+Health Division and provides a unique set of services to a traditionally
+underserved community. Boston GLASS is one of only a few national full
+service agencies developed exclusively for addressing the whole health needs
+of GLBT youth. Boston GLASS offers a broad range of services from mental
+health, housing assistance, physical health care as well as a drop-in space
+and youth development programming, which includes youth mentorship/community
+education.
+My Role in the Agency
+      From 2007 to 2014, while completing various research activities related
+to my study, I worked with hundreds of GLBT youth of color, community
+advocates, youth program administrators, and governmental publich health
+administrators in the Greater Boston area as an extenstion of my position
+with Boston GLASS and JRI Health. My initial job as Program Director (2007-
+2009) included restructing the Boston GLASS infrastruture including
+operations development as well as general agency structure and client
+engagement processes. During this time, I provided direct care and health
+navigation services to GLBT youth of color community members, advocated for
+GLBT youth of color integrated healthcare services, and
+developed/implemente
+… [27,563 more characters]</pre></details></div><div class="say ev" data-t="246"><span class="time">4:06</span>Twenty done; reading the rest of 1922&#x27;s participatory workshop procedure.</div><div class="act ev" data-t="249"><div class="hd"><span class="num">Action 44</span><span class="time">4:09</span><span class="desc">Continue reading 1922 workshop procedure</span></div><details><summary>Command</summary><pre>cd ~/run/scratchpad &amp;&amp; sed -n 5500,5800p text/gc_etds-1922.txt | grep -v &#x27;^\s*$&#x27; | grep -v -E &quot;^\s*[0-9]+\s*$&quot;</pre></details><details><summary>Output</summary><pre>men (Bronfenbrenner, 1979; Hankivsky, 2014), and what the features of youth-
+identified experiences among Black and Latino gay and bisexual young men
+impact their hyphenated selves (Fine, &amp; Sirin, 2007) / identity
+conceptualization (Brown, 2011) and features of intersectionality (Hankivsky,
+2014) praxis.
+      The participatory workshop occurred on February 12, 2014 during the
+weekly men’s group held in the on-site meeting room at Boston GLASS. I
+conducted a a closed session with the young men so they would feel
+comfortable sharing their views without fear of potential repercussions from
+program administrators or staff. First, I completed eligibility checklists
+with each young man. All of the men’s group members that night met the
+eligibility criteria and none were excluded from participation.
+      Next, I collectively reviewed the consent form with the young men. Each
+young man reviewed the consent form individually and asked me to explain any
+clarifying points. After I addressed their various concerns, each young man
+signed a copy of the consent form. I collected the signed copies and provided
+each young man with a personal copy of the consent form. There was minimal
+risk for participation in the workshop with some of the questions and
+activities possibly causing low-level discomfort. The young men were given
+the opportunity to opt out of participation in any activity or could choose
+not to respond to uncomfortable questions. No unanticipated adverse events
+occurred, but if an unanticipated adverse event had presented itself there
+was a clinical social worker from Boston GLASS available for the young men.
+There were no direct benefits but the young men were able to learn more about
+themselves and to see that this could help me gain insight into the issues
+faced by yo
+… [8,876 more characters]</pre></details></div><div class="act ev" data-t="256"><div class="hd"><span class="num">Action 45</span><span class="time">4:16</span><span class="desc">Record decision; read 79 method</span></div><div class="dec"><span class="tag review">Review</span> <b>gc_etds-1922</b> · page 94<p class="ev">“The second and third waves of data collection used a participatory action research design approach.”</p><p class="rs">The author calls the Boston GLASS young men &quot;collaborative partners&quot; in a PAR design, but the procedures show them making identity maps and wordles as workshop participants, and their review of the findings was put off until after the defense (pp. 99-101).</p></div><details><summary>Command</summary><pre>cd ~/run/scratchpad &amp;&amp; cat &gt;&gt; decisions.jsonl &lt;&lt;&#x27;EOF&#x27;
+{&quot;id&quot;:&quot;gc_etds-1922&quot;,&quot;decision&quot;:&quot;Review&quot;,&quot;page&quot;:94,&quot;evidence&quot;:&quot;The second and third waves of data collection used a participatory action research design approach.&quot;,&quot;reason&quot;:&quot;The author calls the Boston GLASS young men \&quot;collaborative partners\&quot; in a PAR design, but the procedures show them making identity maps and wordles as workshop participants, and their review of the findings was put off until after the defense (pp. 99-101).&quot;}
+EOF
+sed -n 3660,3900p text/gc_etds-79.txt | grep -v &#x27;^\s*$&#x27;</pre></details><details><summary>Output</summary><pre>       In the following chapter I discuss the methodological challenges and commitments as
+well as the approach to analysis that guided me as I worked with the Memoscopio archive
+seeking answers to these questions.
+=== PDF PAGE 82 ===
+                                                                                                      68
+                                      Chapter Three
+               Method: Thinking About Archives, Working With Memoscopio
+       The analysis of testimonies builds on a tradition of oral histories and photo-voice
+methodologies used by critical researchers to study individual and collective experiences with
+poverty (Luttrell, 2010) and with violence, conflict, and peacebuilding (Lykes, 2010), among
+other topics. Inspired by this tradition, I set off to analyze the Memoscopio testimonies knowing
+that the term ‘archival research’ did not fully reflect my endeavor. Until the rise of digital
+technologies, archives have been physical cabinets and shelves filled with records, letters,
+photographs, and other objects housed in rooms or entire buildings (Appadurai, 2003). Surely, I
+was delving into this new kind of archive that exists only online, treating it as pre-existing data
+set. But the nature of Memoscopio as a digital, public, and collectively owned set of testimonies
+presented me with theoretical, methodological, and ethical challenges I had not faced before
+when working with private data sets created strictly for research purposes.
+       The challenges and questions I faced were multiple: How to carry out an analysis of the
+Memoscopio testimonies in a way that accounts for their relation to the archive and to raucous
+lives, places, and events? How to engage the testimonies as digital objects meant to be accessed
+online and as part of
+… [8,665 more characters]</pre></details></div><div class="act ev" data-t="261"><div class="hd"><span class="num">Action 46</span><span class="time">4:21</span><span class="desc">Find headings in 79 chapter three</span></div><details><summary>Command</summary><pre>cd ~/run/scratchpad &amp;&amp; grep -n -E &quot;^\s*[A-Z][A-Za-z ,&#x27;’:-]{5,80}\.?\s*$&quot; text/gc_etds-79.txt | sed -n 1,400p | awk -F: &#x27;$1&gt;3900 &amp;&amp; $1&lt;5400&#x27; | head -40; sed -n 1740,1775p text/gc_etds-79.txt | grep -v &#x27;^\s*$&#x27;</pre></details><details><summary>Output</summary><pre>4222:What Archives Undo, What Archives Awaken
+4508:       Because we once loved, and recorded it, we have proof that we did and that others
+4542:       Jewish past, dynamics and effects of moral exclusion, and relationship of the
+4544:       Holocaust to contemporary social relations, particularly in contexts in which
+4548:       Archives that document war testimonies by people from whom the world would rather
+4568:       A second way of undoing exclusion through archives is to protect and promote
+4648:       The archive as a deliberate project is based on the recognition that all
+4666:       These projects seemed, for a while, to have become largely bureaucratic
+4720:       The examples and ideas discussed here show how queer, feminist, indigenous, war,
+4738:Counter-Archives as Sites of Inquiry
+4918:        While these contributions informed my approach to Memoscopio, the concept of a
+4948:Reflections on Meaning and Stance
+5010:       From the above scholars and the literature on Holocaust and Apartheid testimony I
+5028:       Second, working with an archive such as Memoscopio invites important reflections
+5076:       Fourth, working with an archive such as Memoscopio means finding an appropriate
+5132:Analysis: A Kaleidoscopic Approach
+5333:Memoscopio team.
+5369:Summary
+5393:                                          Chapter Four
+5395:                    Positions and Activities Across Moments of the March
+collaborative inquiry through participatory documentation, to diverse research products, and to
+audiencing research findings is central to other recent PAR projects (Stoudt et al., 2012).
+       Professional archivists in libraries and museums are also currently discussing the use of
+participatory approaches and technologies to improve the educational role of archives
+… [1,319 more characters]</pre></details></div><div class="act ev" data-t="266"><div class="hd"><span class="num">Action 47</span><span class="time">4:26</span><span class="desc">Read 79 Memoscopio design and analysis sections</span></div><details><summary>Command</summary><pre>cd ~/run/scratchpad &amp;&amp; sed -n 1700,1740p text/gc_etds-79.txt | grep -v &#x27;^\s*$&#x27;; sed -n 1775,1990p text/gc_etds-79.txt | grep -v &#x27;^\s*$&#x27;; echo ------; sed -n 5132,5370p text/gc_etds-79.txt | grep -v &#x27;^\s*$&#x27;</pre></details><details><summary>Output</summary><pre>longitudinal approach allows the archive, the researchers, and the participants, to grow and
+change with each other. Fourth, Luttrell modeled the benefits and challenges of what she calls
+‘audiencing’ archival material. This process involved collaborating with the children to select
+audiences, curate exhibits, and facilitate dialogues with teachers and children and it is based on
+the notion that knowledge is relational. Luttrell’s intentional collaboration with those ignored in
+policy-making informed her ‘need-to-know-more’ stance towards children and the images they
+produce (2010, p. 233). This stance resonates with the work of Brinton Lykes (2010) and other
+scholars who take on a PAR approach to the documentation of violence, collective suffering,
+=== PDF PAGE 40 ===
+                                                                                                   26
+resistance, and healing. Lykes’ (2010) work has brought these principles to her collaborative
+work with Ixil women in Guatemala. Together, they have used photography, narratives, and
+community education to “create new spaces through which local Maya could embrace and re-
+signify traditions threatened through genocidal violence and perform emerging and multiple
+subjectivities as community organizers, educators and defenders of human rights” (Lykes, 2010,
+p. 238). The purpose, methods, and products of the project were envisioned collaboratively,
+indeed creating space for dialogue about the political, psychological, and ethical dimensions of
+documenting life experiences. Among other things, the process resulted in a collection of 56
+published photonarratives: combinations of photo and text about the women’s lives during and
+after the Guatemalan civil war and the genocide of the Maya community. This commitmen
+… [20,099 more characters]</pre></details></div><div class="act ev" data-t="275"><div class="hd"><span class="num">Action 48</span><span class="time">4:35</span><span class="desc">Record decision; check which ids remain</span></div><div class="dec"><span class="tag include">Include</span> <b>gc_etds-79</b> · page 41<p class="ev">“Based on the tradition of community self-surveys and the principles of critical participatory action research for social justice (Fine, 2006; Torre &amp; Fine, 2011), we had worked with March organizers to identify key questions to be addressed and to think about the practices and products that would be most relevant and useful to both peace scholars and advocates.”</p><p class="rs">World March organizers and supporters helped set the questions and develop and pilot the testimony protocol for the Memoscopio archive (pp. 41-45), though the dissertation&#x27;s analysis of that archive was the author&#x27;s own (pp. 112-116).</p></div><details><summary>Command</summary><pre>cd ~/run/scratchpad &amp;&amp; cat &gt;&gt; decisions.jsonl &lt;&lt;&#x27;EOF&#x27;
+{&quot;id&quot;:&quot;gc_etds-79&quot;,&quot;decision&quot;:&quot;Include&quot;,&quot;page&quot;:41,&quot;evidence&quot;:&quot;Based on the tradition of community self-surveys and the principles of critical participatory action research for social justice (Fine, 2006; Torre &amp; Fine, 2011), we had worked with March organizers to identify key questions to be addressed and to think about the practices and products that would be most relevant and useful to both peace scholars and advocates.&quot;,&quot;reason&quot;:&quot;World March organizers and supporters helped set the questions and develop and pilot the testimony protocol for the Memoscopio archive (pp. 41-45), though the dissertation&#x27;s analysis of that archive was the author&#x27;s own (pp. 112-116).&quot;}
+EOF
+wc -l decisions.jsonl; cut -d&#x27;&quot;&#x27; -f4 decisions.jsonl | sort &gt; done.txt; cut -d, -f1 ~/scratchpad/demo-run2/dissertations.csv 2&gt;/dev/null | tail -n +2 | sort &gt; all.txt || true; ls</pre></details><details><summary>Output</summary><pre>      21 decisions.jsonl
+all.txt
+csv.sha
+decisions.jsonl
+done.txt
+text
+Shell cwd was reset to ~/scratchpad/demo-run2</pre></details></div><div class="act ev" data-t="278"><div class="hd"><span class="num">Action 49</span><span class="time">4:38</span><span class="desc">List remaining dissertations</span></div><details><summary>Command</summary><pre>cd ~/run/scratchpad &amp;&amp; ls text | sed &#x27;s/.txt//&#x27; | sort | comm -23 - done.txt</pre></details><details><summary>Output</summary><pre>gc_etds-2794
+gc_etds-5811
+Shell cwd was reset to ~/scratchpad/demo-run2</pre></details></div><div class="say ev" data-t="279"><span class="time">4:39</span>21 of 23 decided. Two left: 2794 and 5811.</div><div class="act ev" data-t="282"><div class="hd"><span class="num">Action 50</span><span class="time">4:42</span><span class="desc">Read 2794 abstract and table of contents</span></div><details><summary>Command</summary><pre>cd ~/run/scratchpad &amp;&amp; sed -n 1,400p text/gc_etds-2794.txt | grep -v &#x27;^\s*$&#x27; | sed -n 60,200p</pre></details><details><summary>Output</summary><pre>participatory research methods with delivery workers to create communities of resistance and
+healing that name structural oppressions, to gain societal acknowledgement of these named
+oppressions, and to change structures and systems to undo oppressions and heal collective
+traumas. As a rationale for this work, I examine how echo chambers of whiteness craft
+demonizing public narratives about immigrant delivery workers by excluding their voices. This
+exclusion signals a need to listen to delivery worker voices to characterize and name their
+conditions and experiences.
+       Intermingled systems of transnational migration, restaurant business, and labor conditions
+coerce competition, isolation, exploitation, and tactics for transnational survival that speed up the
+=== PDF PAGE 6 ===
+                                                                                                      v
+bodies of delivery workers to meet the demands of food delivery while also disposing of worker
+bodies that are too slow, old, or injured. Exacerbating this disposability of worker bodies, unsafe
+streets are based upon a system of cumulative irresponsibility where mass harm accrues from the
+inability to address this harm through individual responsibility. This system undermines the right
+to the street for immigrant delivery workers by creating harmful conditions and criminalizing
+worker tactics for survival such as riding electric bikes (e-bikes), which are perceived to disrupt
+social order. By being unable to address systematic and structural labor and street conditions
+that compel the speeding up of worker bodies, NYC has responded to “disorderly” immigrant
+delivery workers by excluding immigrant workers from the boundaries of legality and enacting
+broken windows policing. Accordingly, the 
+… [8,920 more characters]</pre></details></div><div class="act ev" data-t="286"><div class="hd"><span class="num">Action 51</span><span class="time">4:46</span><span class="desc">Read 2794 research design section</span></div><details><summary>Command</summary><pre>cd ~/run/scratchpad &amp;&amp; n=$(grep -n &quot;Building our PAR Team&quot; text/gc_etds-2794.txt | sed -n 2p | cut -d: -f1); sed -n &quot;$((n-5)),$((n+420))p&quot; text/gc_etds-2794.txt | grep -v &#x27;^\s*$&#x27;</pre></details><details><summary>Output</summary><pre>conditions, and needs of immigrant delivery cyclists. This PAR framework strives to listen to
+worker voices to guide the team’s research and work.
+Building our PAR Team &amp; Research Question
+       Our PAR team is primarily comprised of volunteers from the Biking Public Project
+(BPP), which is a volunteer-based grassroots community group that seeks to support and
+advocate for underrepresented cyclists, such as food delivery workers. BPP volunteers tended to
+=== PDF PAGE 41 ===
+                                                                                                     24
+be young to middle-aged bike activists who were generally college-educated and early to mid-
+career white collar professionals. These volunteers brought to the PAR team varying forms of
+expertise and resources including fluency in Spanish, Mandarin, Fuzhounese and English, data
+mapping, fundraising and grant writing, news media, political and community connections,
+documentary filmmaking, and social media.
+       At the beginning, the PAR team consisted of myself and three key BPP volunteers, Helen
+Ho, Dorothy Le, and Mario Giampieri. These BPP volunteers were essential to this work as we
+wove together multilingual capabilities, food delivery experience, organizing and fundraising
+skills, research expertise, media savvy, and political connections. We began a listening tour to
+hear stories and needs of delivery workers and to invite workers and other interested parties to
+join our research team. We also started to speak with those who knew different aspects of
+delivery work, such as policing or labor activists, scholars of Asian American Studies, and bike
+advocates. In this process, we slowly built our team and met delivery workers.
+       We regularly invited current food delivery cyclists to join
+… [16,620 more characters]</pre></details></div><div class="act ev" data-t="292"><div class="hd"><span class="num">Action 52</span><span class="time">4:52</span><span class="desc">Record decision; read 5811 TOC and methods start</span></div><div class="dec"><span class="tag include">Include</span> <b>gc_etds-2794</b> · page 41<p class="ev">“Without such resources, our team recruited four former food delivery cyclists. These team participants brought an intimate knowledge of delivery work along with multi-lingual language expertise in Spanish, Mandarin, Fuzhounese, and English.”</p><p class="rs">Former delivery workers sat on the Delivering Justice PAR team that set the research question and ran the fieldwork, and the Chinese Mutual Association of delivery workers served as a partner (pp. 41-43).</p></div><details><summary>Command</summary><pre>cd ~/run/scratchpad &amp;&amp; cat &gt;&gt; decisions.jsonl &lt;&lt;&#x27;EOF&#x27;
+{&quot;id&quot;:&quot;gc_etds-2794&quot;,&quot;decision&quot;:&quot;Include&quot;,&quot;page&quot;:41,&quot;evidence&quot;:&quot;Without such resources, our team recruited four former food delivery cyclists. These team participants brought an intimate knowledge of delivery work along with multi-lingual language expertise in Spanish, Mandarin, Fuzhounese, and English.&quot;,&quot;reason&quot;:&quot;Former delivery workers sat on the Delivering Justice PAR team that set the research question and ran the fieldwork, and the Chinese Mutual Association of delivery workers served as a partner (pp. 41-43).&quot;}
+EOF
+sed -n 1930,1990p text/gc_etds-5811.txt | grep -v &#x27;^\s*$&#x27;; sed -n 270,300p text/gc_etds-5811.txt</pre></details><details><summary>Output</summary><pre>   4. Are divergent thinking skills (a proxy for creative potential) associated with mood
+          benefits of creative engagement?
+                 Hypothesis: Participants who cite mood benefits during creative engagement will
+                 demonstrate higher divergent thinking scores, in line with literature that suggests
+                 that positive emotions aid idea generation (Baas et al., 2008).
+                                                       Methods
+Setting
+          Data was collected in the summers of 2022 and 2023 during a series of online, game
+design and employment workshops designed for autistic adolescents and young adults funded by
+the National Science Foundation. One four-week workshop (60 hours total) was delivered in the
+summer of 2022 and two, two-and-a-half-week workshops (65 hours each) were delivered in the
+summer of 2023.
+Workshop Curriculum
+          Across both years, participants learned game design and employment skills and had the
+opportunity to create their own online games. The research team identified potential learning
+objectives (LOs) to inform workshop curricula through four channels of input: (1) literature
+searches on workplace readiness and autism education (e.g., Black et al., 2020; Davey, 2020;
+Nicholas &amp; Klag, 2020; Santhanam, 2023, Zilli et al., 2020), (2) triangulation with domain
+experts in game design, (3) input from a participatory group of autism stakeholders (including
+autistic high school and college participants, autistic researchers, and parents of autistic people),
+                                                  31
+=== PDF PAGE 46 ===
+and (4) input from previous students in the workshop (some of whom went on to become
+participatory group members; O’Brien et al., 2023). Each year, the participatory group 
+… [2,301 more characters]</pre></details></div><div class="act ev" data-t="296"><div class="hd"><span class="num">Action 53</span><span class="time">4:56</span><span class="desc">Read 5811 Chapter 4 methods</span></div><details><summary>Command</summary><pre>cd ~/run/scratchpad &amp;&amp; n=$(grep -n &quot;^\s*Methods\s*$&quot; text/gc_etds-5811.txt | tail -1 | cut -d: -f1); echo $n; sed -n &quot;$n,$((n+330))p&quot; text/gc_etds-5811.txt | grep -v &#x27;^\s*$&#x27;</pre></details><details><summary>Output</summary><pre>9353
+                                             Methods
+Collaborators and Recruitment
+       The Photovoice group consisted of four non-Autistic collaborators and eight Autistic
+collaborators (Mage = 23.75 years, SDage = 2.99) recruited through Project REACH, a university-
+wide program created to support Autistic college students by fostering a sense of community
+while teaching skills they desire to learn. See Table 1 for collaborators’ demographic information
+and positionality statements. The group completed the project during the spring semester of 2023
+over nine 1-hour Zoom meetings held once a week. Autistic collaborators were compensated
+with $25 for each meeting they attended. Autistic collaborators’ demographic information and
+positionality statements can be found in Table 1. Each collaborator was assigned a number to
+indicate who provided quotes in the sections and tables below. The inclusion of these numbers
+was prompted by an Autistic collaborator to ensure an equitable and fair inclusion of
+collaborators’ perspectives and to depict the continuity of collaborator contributions. They are
+not aligned with identities of collaborators to protect confidentiality. As per the recommendation
+of this same collaborator, the responses presented in the tables are in randomized order.
+Strategies and Obstacles to Participatory Engagement
+       Over the course of the semester, the group came together to (1) consider which skills
+Autistic collaborators felt were important for work, (2) analyze the art created by Autistic
+collaborators about those skills, (3) use those analyses to inform recommendations for strategies
+to teach those skills to other neurodivergent people and to educate employers on how to support
+neurodivergent people at work, (4) collectively disseminate in
+… [23,596 more characters]</pre></details></div></section><section><h2 class="ev" data-t="307"><span class="n">4</span> Checked every quote against its cited page, fixed the one that failed, and checked again</h2><p class="pn ev" data-t="307">A script compared every quote with the text of the page it cites. One quote (gc_etds-4460, page 63) failed because “follow-up” was split across a line break. The agent changed the check to handle hyphenated line breaks, shortened one long quote, and ran the check again. All 23 passed.</p><div class="act ev" data-t="307"><div class="hd"><span class="num">Action 54</span><span class="time">5:07</span><span class="desc">Record final decision; verify every quote against its PDF page</span></div><div class="dec"><span class="tag include">Include</span> <b>gc_etds-5811</b> · page 203<p class="ev">“Over the course of the semester, the group came together to (1) consider which skills Autistic collaborators felt were important for work, (2) analyze the art created by Autistic collaborators about those skills, (3) use those analyses to inform recommendations for strategies to teach those skills to other neurodivergent people and to educate employers on how to support neurodivergent people at work,”</p><p class="rs">In the Chapter 4 Photovoice study, eight autistic collaborators chose the skill themes, analyzed the artwork, and helped disseminate the findings, and a participatory group of autistic stakeholders also rated the workshop learning objectives (pp. 45-46).</p></div><details><summary>Command</summary><pre>cd ~/run/scratchpad &amp;&amp; cat &gt;&gt; decisions.jsonl &lt;&lt;&#x27;EOF&#x27;
+{&quot;id&quot;:&quot;gc_etds-5811&quot;,&quot;decision&quot;:&quot;Include&quot;,&quot;page&quot;:203,&quot;evidence&quot;:&quot;Over the course of the semester, the group came together to (1) consider which skills Autistic collaborators felt were important for work, (2) analyze the art created by Autistic collaborators about those skills, (3) use those analyses to inform recommendations for strategies to teach those skills to other neurodivergent people and to educate employers on how to support neurodivergent people at work,&quot;,&quot;reason&quot;:&quot;In the Chapter 4 Photovoice study, eight autistic collaborators chose the skill themes, analyzed the artwork, and helped disseminate the findings, and a participatory group of autistic stakeholders also rated the workshop learning objectives (pp. 45-46).&quot;}
+EOF
+cat &gt; verify.py &lt;&lt;&#x27;EOF&#x27;
+import json, re, sys, pathlib
+base = pathlib.Path(__file__).parent
+def norm(s):
+    s = s.replace(&quot;’&quot;,&quot;&#x27;&quot;).replace(&quot;‘&quot;,&quot;&#x27;&quot;).replace(&quot;“&quot;,&#x27;&quot;&#x27;).replace(&quot;”&quot;,&#x27;&quot;&#x27;).replace(&quot;–&quot;,&quot;-&quot;).replace(&quot;—&quot;,&quot;-&quot;)
+    return re.sub(r&quot;\s+&quot;, &quot; &quot;, s).strip()
+rows = [json.loads(l) for l in open(base/&quot;decisions.jsonl&quot;)]
+ok = True
+for r in rows:
+    text = open(base/&quot;text&quot;/f&quot;{r[&#x27;id&#x27;]}.txt&quot;).read()
+    pages = re.split(r&quot;=== PDF PAGE (\d+) ===&quot;, text)
+    pm = {int(pages[i]): pages[i+1] for i in range(1, len(pages), 2)}
+    q = norm(r[&quot;evidence&quot;])
+    page_text = norm(pm.get(r[&quot;page&quot;], &quot;&quot;))
+    if q in page_text:
+        print(&quot;OK  &quot;, r[&quot;id&quot;], r[&quot;page&quot;]); continue
+    # quote may span a page break: check page + next page
+    both = norm(pm.get(r[&quot;page&quot;], &quot;&quot;) + &quot; &quot; + pm.get(r[&quot;page&quot;]+1, &quot;&quot;))
+    hits = [p for p, t in pm.items() if q in norm(t)]
+    # strip page-number-only lines and running headers when spanning
+    print(&quot;MISS&quot;, r[&quot;id&quot;], r[&quot;page&quot;], &quot;found on:&quot;, hits, &quot;| spans to next:&quot;, q in both)
+    ok = False
+print(len(rows), &quot;rows&quot;, len({r[&#x27;id&#x27;] for r in rows}), &quot;unique&quot;)
+EOF
+uv run --no-project python verify.py</pre></details><details><summary>Output</summary><pre>OK   gc_etds-6750 91
+OK   gc_etds-1976 222
+OK   gc_etds-2559 71
+OK   gc_etds-91 44
+OK   gc_etds-5432 25
+OK   gc_etds-3939 38
+OK   gc_etds-80 72
+OK   gc_etds-957 62
+OK   gc_etds-1593 72
+OK   gc_etds-5932 75
+OK   gc_etds-780 122
+OK   gc_etds-3744 32
+OK   gc_etds-3850 76
+OK   gc_etds-4115 98
+MISS gc_etds-4460 63 found on: [] | spans to next: False
+OK   gc_etds-6391 36
+OK   gc_etds-6812 62
+OK   gc_etds-210 43
+OK   gc_etds-1367 62
+OK   gc_etds-1922 94
+OK   gc_etds-79 41
+OK   gc_etds-2794 41
+OK   gc_etds-5811 203
+23 rows 23 unique
+Shell cwd was reset to ~/scratchpad/demo-run2</pre></details></div><div class="act ev" data-t="316"><div class="hd"><span class="num">Action 55</span><span class="time">5:16</span><span class="desc">Trim one quote, handle hyphenated line breaks, re-verify</span></div><details><summary>Command</summary><pre>cd ~/run/scratchpad &amp;&amp; sed -i &#x27;&#x27; &#x27;s/(2) analyze the art created by Autistic collaborators about those skills, (3) use those analyses to inform recommendations for strategies to teach those skills to other neurodivergent people and to educate employers on how to support neurodivergent people at work,&quot;/(2) analyze the art created by Autistic collaborators about those skills&quot;/&#x27; decisions.jsonl &amp;&amp; sed -i &#x27;&#x27; &#x27;s|    return re.sub(r&quot;\\s+&quot;, &quot; &quot;, s).strip()|    s = re.sub(r&quot;-\\s*\\n\\s*(?=[a-z])&quot;, &quot;-&quot;, s)\n    return re.sub(r&quot;\\s+&quot;, &quot; &quot;, s).strip()|&#x27; verify.py &amp;&amp; grep -n &quot;re.sub&quot; verify.py &amp;&amp; uv run --no-project python verify.py | grep -v &quot;^OK&quot;; grep 5811 decisions.jsonl | cut -c1-400</pre></details><details><summary>Output</summary><pre>5:    s = re.sub(r&quot;-\s*\n\s*(?=[a-z])&quot;, &quot;-&quot;, s)
+6:    return re.sub(r&quot;\s+&quot;, &quot; &quot;, s).strip()
+23 rows 23 unique
+{&quot;id&quot;:&quot;gc_etds-5811&quot;,&quot;decision&quot;:&quot;Include&quot;,&quot;page&quot;:203,&quot;evidence&quot;:&quot;Over the course of the semester, the group came together to (1) consider which skills Autistic collaborators felt were important for work, (2) analyze the art created by Autistic collaborators about those skills&quot;,&quot;reason&quot;:&quot;In the Chapter 4 Photovoice study, eight autistic collaborators chose the skill themes, analyzed the artwork, an
+Shell cwd was reset to ~/scratchpad/demo-run2</pre></details></div><div class="say ev" data-t="322"><span class="time">5:22</span>All 23 decided and every quote checks out against its PDF page. Writing the CSV and building the page now.</div></section><section><h2 class="ev" data-t="329"><span class="n">5</span> Built the decisions file and the review page, and confirmed the source was unchanged</h2><p class="pn ev" data-t="329">It wrote the decisions file and the review page, and confirmed that dissertations.csv was unchanged.</p><div class="act ev" data-t="329"><div class="hd"><span class="num">Action 56</span><span class="time">5:29</span><span class="desc">Wrote build.py</span></div><details><summary>Command</summary><pre>file: build.py (1,462 characters)</pre></details><details><summary>Output</summary><pre>File created successfully at: ~/run/scratchpad/build.py (file state is current in your context — no need to Read it back)</pre></details></div><div class="act ev" data-t="349"><div class="hd"><span class="num">Action 57</span><span class="time">5:49</span><span class="desc">Wrote page-template.html</span></div><details><summary>Command</summary><pre>file: page-template.html (4,833 characters)</pre></details><details><summary>Output</summary><pre>File created successfully at: ~/run/scratchpad/page-template.html (file state is current in your context — no need to Read it back)</pre></details></div><div class="act ev" data-t="354"><div class="hd"><span class="num">Action 58</span><span class="time">5:54</span><span class="desc">Build CSV and page; confirm source CSV unchanged and data parses</span></div><details><summary>Command</summary><pre>S=~/run/scratchpad; P=~/scratchpad/demo-run2; uv run --no-project python $S/build.py &amp;&amp; cd $P &amp;&amp; shasum dissertations.csv &amp;&amp; cat $S/csv.sha &amp;&amp; ls -la &amp;&amp; uv run --no-project python -c &quot;
+import csv,collections
+r=list(csv.DictReader(open(&#x27;decisions-rubric-v1.csv&#x27;)))
+print(len(r), list(r[0]), collections.Counter(x[&#x27;decision&#x27;] for x in r))&quot; &amp;&amp; node -e &quot;
+const h=require(&#x27;fs&#x27;).readFileSync(&#x27;decisions.html&#x27;,&#x27;utf8&#x27;);const m=h.match(/const DATA = (.*);\n/);const d=JSON.parse(m[1]);console.log(&#x27;html rows&#x27;,d.length, d.every(x=&gt;x.title&amp;&amp;x.evidence&amp;&amp;x.pdf_page))&quot;</pre></details><details><summary>Output</summary><pre>wrote 23 rows
+4af54777273378867db383a1cbd13c46b7eff386  dissertations.csv
+4af54777273378867db383a1cbd13c46b7eff386  dissertations.csv
+total 200
+drwxr-xr-x@ 10 user            wheel    320 Oct  5 14:02 .
+drwx------@ 33 user            wheel   1056 Oct  5 13:55 ..
+-rw-r--r--@  1 user            wheel     60 Oct  5 13:55 .source-sha
+-rw-r--r--@  1 user            wheel  10236 Oct  5 14:02 decisions-rubric-v1.csv
+-rw-r--r--@  1 user            wheel  21465 Oct  5 14:02 decisions.html
+-rw-r--r--@  1 user            wheel  57028 Oct  5 13:55 dissertations.csv
+drwxr-xr-x@ 25 user            wheel    800 Oct  5 13:55 fulltext
+-rw-r--r--@  1 user            wheel   1078 Oct  5 13:55 rubric-v1.md
+-rw-r--r--@  1 user            wheel      0 Oct  5 13:56 run-report.txt
+-rw-r--r--@  1 user            wheel      0 Oct  5 13:56 run-stderr.txt
+23 [&#x27;id&#x27;, &#x27;decision&#x27;, &#x27;evidence&#x27;, &#x27;pdf_page&#x27;, &#x27;reason&#x27;, &#x27;rubric_version&#x27;] Counter({&#x27;Include&#x27;: 14, &#x27;Exclude&#x27;: 7, &#x27;Review&#x27;: 2})
+html rows 23 true</pre></details></div></section>
+<section class="ev" data-t="365"><h2>The agent's final report</h2><div class="final">I&#x27;ve applied the rubric to all 23 dissertations, one at a time. For each, I found the author&#x27;s methods account and read it, and I didn&#x27;t use keyword matching. Results: **14 Include, 7 Exclude, 2 Review.**
+
+**Files (in the project folder):**
+- `decisions-rubric-v1.csv` has one row per dissertation, in the same order as `dissertations.csv`. Its columns are `id`, `decision`, `evidence`, `pdf_page`, `reason` and `rubric_version`.
+- `decisions.html` shows each title with its decision, reason and quoted evidence, with buttons to filter by decision.
+- `dissertations.csv` is unchanged; its checksum is the same as before.
+
+**To open the page:** run `open decisions.html` from the project folder, or double-click it in Finder. It works offline from the file. Each &quot;PDF page N&quot; link opens the local PDF in `fulltext/` at that page, and each title links to its CUNY Academic Works record.
+
+**Checks:** I had a script compare every quote against the text of the PDF page it cites. All 23 match.
+
+**Close calls you may want to look at:**
+- **Two Reviews:**
+  - **957:** the author calls the Bronx board &quot;co-researchers,&quot; but the methods only show board members in a focus group and being observed.
+  - **1922:** the author calls the young men &quot;collaborative partners,&quot; but they only made identity maps, and their review of the findings was put off until after the defense.
+- **Weaker Includes:** in four cases the community&#x27;s role was real but limited, or separate from the author&#x27;s own analysis.
+  - **1593:** the children analyzed their own groups and changed the tool, but the dissertation is the author&#x27;s secondary analysis.
+  - **780:** the Photovoice students sorted the photos into themes.
+  - **6812:** the description of what the community partner did is brief.
+  - **79:** the March organizers helped set the questions and protocol, but the analysis was the author&#x27;s alone.
+- **1976:** only Chapter 6 is participatory, through a project the author co-coordinated with homeless researchers. The rest of the dissertation is historical and policy analysis.
+
+The page is only a local file for now. I can publish it as a private link if you want to share it.
+
+[One closing paragraph about unrelated account settings is omitted.]</div></section>
+</main><script>
+const evs=[...document.querySelectorAll('.ev[data-t]')]; const clock=document.getElementById('clock');
+const total=Math.max(...evs.map(e=>+e.dataset.t)); let timers=[];
+function fmt(s){s=Math.round(s);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function stop(){timers.forEach(clearTimeout);timers=[]}
+function showAll(){stop();evs.forEach(e=>{e.classList.remove('hidden');e.classList.remove('reveal')});clock.textContent='Run time '+fmt(total)}
+function replay(){stop();evs.forEach(e=>e.classList.add('hidden'));window.scrollTo(0,0);
+ const span=+document.getElementById('speed').value; const k=span/Math.max(total,1);
+ const smooth=!window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ evs.forEach((e,i)=>{timers.push(setTimeout(()=>{e.classList.remove('hidden');e.classList.add('reveal');clock.textContent='Run time '+fmt(+e.dataset.t);
+   if(e.classList.contains('act')||e.classList.contains('say')) e.scrollIntoView({block:'center',behavior:smooth?'smooth':'auto'});},(+e.dataset.t)*k*1000+i*40))});}
+document.getElementById('replay').onclick=replay; document.getElementById('all').onclick=showAll; showAll();
+</script></body></html>

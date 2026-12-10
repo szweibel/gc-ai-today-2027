@@ -4,7 +4,7 @@ Slides for a 15-minute talk to Graduate Center faculty, following Enrique Pujals
 
 Pushing to `main` publishes it at https://zweibel.net/gc-ai-today-2027/. To run it locally, open `index.html` in a browser. Press `S` for speaker notes and `F` for full screen. The deck loads reveal.js from a CDN, so it needs a network connection.
 
-Slides 6 to 8 reuse the dissertation example from the October colloquium deck. `demo/steps.html` is that deck's step-through with labels added for an audience new to agents, and `img/run-review.png` is its screenshot of the review page. `run/decisions.html` is a copy of the review page the agent built, with each "PDF page" link pointed at the dissertation's CUNY Academic Works record instead of a local PDF. The full transcript stays in the colloquium deck's `demo/backup-run/` and is not published, because it contains local file paths.
+Slides 6 to 8 reuse the dissertation example from the October colloquium deck. `demo/steps.html` is that deck's step-through with labels added for an audience new to agents, and `img/run-review.png` is its screenshot of the review page. `run/decisions.html` is a copy of the review page the agent built, with each "PDF page" link pointed at the dissertation's CUNY Academic Works record instead of a local PDF. `run/transcript.html` is the run's transcript with local file paths, session IDs, and the username in directory listings replaced by placeholders such as `~/run` and `user`.
 
 ## Files
 
@@ -13,6 +13,7 @@ Slides 6 to 8 reuse the dissertation example from the October colloquium deck. `
 - `data.js` holds the numbers behind the charts.
 - `deck.js` draws the charts and runs the moving dot on slide 4 while that slide is showing.
 - `demo/steps.html` is the step-through shown on slide 7.
+- `run/transcript.html` is the transcript linked from slide 7.
 - `run/decisions.html` is the review page linked from slide 8.
 
 ## Where the numbers come from
