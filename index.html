@@ -160,28 +160,20 @@
         </aside>
       </section>
 
-      <!-- 6 · DISSERTATIONS: FOLDER AND REQUEST -->
-      <section>
-        <h2>An agent reads 23 GC dissertations</h2>
+      <!-- 6 · DEMO SETUP -->
+      <section id="start-run">
+        <h2>Demo setup: dissertations, rubric, and prompt</h2>
         <div class="content">
           <div class="split" style="grid-template-columns: 0.9fr 1.1fr;">
-            <div>
-              <p class="panel-label">The folder on my computer</p>
+            <div style="display: grid; gap: 28px;">
               <div class="files">
-                <div class="file"><p class="name">dissertations.csv</p><p class="desc">A list of 23 GC psychology dissertations from CUNY Academic Works</p></div>
+                <div class="file"><p class="name">dissertations.csv</p><p class="desc">23 GC psychology dissertations from CUNY Academic Works</p></div>
                 <div class="file"><p class="name">fulltext/</p><p class="desc">PDFs of all 23 dissertations</p></div>
-                <div class="file"><p class="name">rubric-v1.md</p><p class="desc">A one-page rubric on participatory research</p><p class="desc">Question: Did members of the studied community help design or conduct the research?</p></div>
+                <div class="file"><p class="name">rubric-v1.md</p><p class="desc">A one-page rubric on participatory research</p></div>
               </div>
+              <p class="small" style="border-top: 1px solid var(--line); padding-top: 14px;">This run used Claude Code with training turned off, on public dissertations.</p>
             </div>
-            <div>
-              <p class="panel-label">My instructions to the agent</p>
-              <ul class="cues small" style="gap: 14px;">
-                <li>Apply the rubric to each dissertation, one at a time</li>
-                <li>Judge each one from the author's account of how the research was done</li>
-                <li>Back each decision with a quote and its page number</li>
-                <li>Build a web page where I can review the decisions</li>
-              </ul>
-            </div>
+            <p class="prompt">This folder has dissertations.csv, a list of 23 GC psychology dissertations from CUNY Academic Works; their full texts in fulltext/; and rubric-v1.md, a rubric. Apply the rubric to each dissertation, one at a time. For each one, extract the text, find where the author describes how the research was done, and read that part before deciding. Do not use keyword matching. Save the decisions in a new file with one row per dissertation: the id, the decision, a quoted passage as evidence with its PDF page number, a one-sentence reason, and the rubric version. Do not change dissertations.csv. Then build a simple web page where I can read each decision beside the title and its evidence, and filter by decision. Do not start a server or open a browser; tell me how to open it.</p>
           </div>
         </div>
         <aside class="notes">
@@ -189,36 +181,51 @@
         </aside>
       </section>
 
-      <!-- 7 · DISSERTATIONS: THE RUN -->
-      <section>
-        <h2>Steps the agent took</h2>
+      <!-- 7 · RUBRIC -->
+      <section id="rubric">
+        <h2>The participatory-research rubric</h2>
+        <div class="content">
+          <p style="font-size: 20pt; margin-top: 34px !important; margin-bottom: 16px !important;"><strong>Question:</strong> Did members of the studied community help design or conduct the research?</p>
+          <div class="rubric tight">
+            <div class="rubric-row"><p><span class="tag include">Include</span></p><p>The author describes members of the studied community helping to design, conduct, analyze, or share the research.</p></div>
+            <div class="rubric-row"><p><span class="tag exclude">Exclude</span></p><p>Community members took part only as participants or respondents. Or the author uses “participatory” for the topic, a partner's own practice, or recruitment.</p></div>
+            <div class="rubric-row"><p><span class="tag review">Review</span></p><p>The author claims participatory principles or names a partner, but doesn't describe what community members did.</p></div>
+            <div class="rubric-row"><p><strong>Evidence</strong></p><p>Base each decision on the methods chapter. Quote the passage and give its page number.</p></div>
+          </div>
+        </div>
+        <aside class="notes">
+          You know this as a codebook. A rubric is ready when two people can apply it to the same dissertation and explain why they disagree. The complete rubric is in rubric-v1.md. Review means the agent could not place a study under the rubric from what its methods chapter says; it is not a judgment of the work. One limit of this rubric: Include does not separate consultation from shared control, a distinction participation researchers have drawn since Arnstein&#39;s &quot;A Ladder of Citizen Participation&quot; (1969). In the run, two very different studies both got Include: the BlackGIRL Project, where girls co-designed the whole study, and the South Asian seniors study, where community leaders and staff shaped recruitment and study materials and one community research assistant helped collect data. Any coder using these categories, human or model, would do the same.
+        </aside>
+      </section>
+
+      <!-- 8 · WHAT THE AGENT DID -->
+      <section id="agent-steps">
+        <h2>What the agent did during the run</h2>
         <div class="content" style="justify-content: flex-start; margin-top: 18px;">
-          <iframe class="replay-frame" src="demo/steps.html" title="Six moments from the agent's work on the dissertations"></iframe>
-          <p class="small" style="margin-top: 10px !important;"><a href="run/transcript.html" target="_blank" rel="noopener">Open the full transcript</a></p>
+          <iframe class="replay-frame" src="demo/steps.html" title="Steps the agent took applying the rubric"></iframe>
+          <p class="small" style="margin-top: 10px !important;"><a href="run/transcript.html" target="_blank" rel="noopener">Open the full transcript</a> <span class="muted">· 58 actions in about six minutes, October 5</span></p>
         </div>
         <aside class="notes">
           Click Next to step through six moments, with their times. The whole thing was 58 actions in about six minutes. The lines beside a time are the agent's own notes, as they appeared in its window while it worked. The text its commands returned is in the grey boxes. It used pdftotext to pull the text and kept page markers so it could cite pages. When the agent searched for methods headings it got noise as well as headings, so it read each section itself. In the quote check, the agent's script did not find the quotation on page 63 of gc_etds-4460, because "follow-up" was split across a line break. The agent changed its check to handle hyphenated breaks and ran it again. The full transcript has all 58 actions, and I can replay them there in 90 seconds.
         </aside>
       </section>
 
-      <!-- 8 · RESULTS OF THE RUN -->
-      <section>
-        <h2>Results of the run</h2>
+      <!-- 9 · RESULTS AND REVIEW -->
+      <section id="back-to-run">
+        <h2>Results of the run and human review</h2>
         <div class="content">
-          <div class="split" style="grid-template-columns: 1.05fr 0.95fr; gap: 44px; align-items: center;">
-            <div style="display: grid; gap: 22px;">
-              <ul class="cues">
-                <li>The agent marked 14 dissertations Include, 2 Review, and 7 Exclude</li>
-                <li>It gave a quote and a page number for every decision</li>
-                <li>It checked every quote against the PDF</li>
-                <li>It flagged seven close calls for me to look at</li>
+          <div class="split" style="grid-template-columns: 1fr 1fr; gap: 40px; align-items: center;">
+            <div style="display: grid; gap: 24px;">
+              <ul class="cues" style="gap: 14px;">
+                <li>Each decision gives the PDF page it quotes</li>
+                <li>Check one Include and one Exclude against the PDF</li>
+                <li>Read every row marked Review</li>
+                <li>Where you disagree, keep the model's decision and write yours beside it</li>
+                <li>Ask a second person to code a sample</li>
               </ul>
-              <p class="small"><a href="run/decisions.html" target="_blank" rel="noopener">Open the review page</a></p>
+              <p class="small"><a href="run/decisions.html" target="_blank" rel="noopener">Open the review page</a> · <a href="run/transcript.html" target="_blank" rel="noopener">Open the transcript</a></p>
             </div>
-            <div>
-              <a href="run/decisions.html" target="_blank" rel="noopener"><img class="shot" src="img/run-review.png" alt="The review page the agent built, showing all 23 decisions. Each card shows a dissertation title, a one-sentence reason, a quoted passage, and a link to the PDF page."></a>
-              <p class="cap" style="margin-top: 8px !important;">The review page the agent built</p>
-            </div>
+            <a href="run/decisions.html" target="_blank" rel="noopener"><img class="shot" src="img/run-review.png" alt="The review page the agent built, showing all 23 decisions. Each card shows a dissertation title, a one-sentence reason, a quoted passage, and a link to the PDF page."></a>
           </div>
         </div>
         <aside class="notes">
@@ -226,7 +233,7 @@
         </aside>
       </section>
 
-      <!-- 9 · BEYOND MATH -->
+      <!-- 10 · BEYOND MATH -->
       <section>
         <h2>Beyond math</h2>
         <div class="content" style="gap: 34px;">
@@ -256,7 +263,7 @@
         </aside>
       </section>
 
-      <!-- 10 · FOUR RESPONSES FROM SCHOLARS -->
+      <!-- 11 · FOUR RESPONSES FROM SCHOLARS -->
       <section>
         <h2>Four responses from scholars</h2>
         <div class="content">
@@ -284,7 +291,7 @@
         </aside>
       </section>
 
-      <!-- 11 · WALK AWAY -->
+      <!-- 12 · WALK AWAY -->
       <section>
         <h2>Walk away from solvable problems</h2>
         <div class="content">
@@ -299,7 +306,7 @@
         </aside>
       </section>
 
-      <!-- 12 · USE THE TOOLS HEAVILY -->
+      <!-- 13 · USE THE TOOLS HEAVILY -->
       <section>
         <h2>Use the tools heavily to attack harder problems</h2>
         <div class="content">
@@ -315,7 +322,7 @@
         </aside>
       </section>
 
-      <!-- 13 · HOLD TO STANDARDS -->
+      <!-- 14 · HOLD TO STANDARDS -->
       <section>
         <h2>Hold to disciplinary standards</h2>
         <div class="content">
@@ -331,7 +338,7 @@
         </aside>
       </section>
 
-      <!-- 14 · REFUSE OR SET LIMITS -->
+      <!-- 15 · REFUSE OR SET LIMITS -->
       <section>
         <h2>Refuse or set limits</h2>
         <div class="content">
@@ -347,7 +354,7 @@
         </aside>
       </section>
 
-      <!-- 15 · SCHOLARLY COMMUNICATION -->
+      <!-- 16 · SCHOLARLY COMMUNICATION -->
       <section>
         <h2>Scholarly communication</h2>
         <div class="body" style="grid-template-columns: minmax(0, 1fr) 430px;">
@@ -368,7 +375,7 @@
         </aside>
       </section>
 
-      <!-- 16 · 2027 -->
+      <!-- 17 · 2027 -->
       <section>
         <h2>2027</h2>
         <div class="body" style="grid-template-columns: minmax(0, 1fr) 430px;">
@@ -390,7 +397,7 @@
         </aside>
       </section>
 
-      <!-- 17 · SOURCES -->
+      <!-- 18 · SOURCES -->
       <section>
         <h2>Sources</h2>
         <div class="sources" id="sources">
@@ -413,7 +420,7 @@
           <p>METR, Q4 2026 capability update, November 20, 2026, Figure 10 data, and assessment of Anthropic, November 5, 2026.</p>
           <p>Tejal Patwardhan et al., "GDPval: Evaluating AI Model Performance on Real-World Economically Valuable Tasks," arXiv:2510.04374, October 2025.</p>
           <p>Qianyue Hao, Fengli Xu, Yong Li, and James Evans, "Artificial intelligence tools expand scientists' impact but contract science's focus," Nature, January 14, 2026, doi:10.1038/s41586-025-09922-y.</p>
-          <p>The dissertation run: Claude Code, October 5, 2026, on 23 public dissertations from CUNY Academic Works. The transcript and the review page are linked on slides 7 and 8.</p>
+          <p>The dissertation run: Claude Code, October 5, 2026, on 23 public dissertations from CUNY Academic Works. The transcript and the review page are linked on slides 8 and 9.</p>
         </div>
       </section>
 
