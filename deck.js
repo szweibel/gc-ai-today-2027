@@ -49,7 +49,7 @@
     });
   })();
 
-  // ---------- slide 17: METR's points by release date, its trend, and the trend extended
+  // ---------- slide 13: METR's points by release date, its trend, and the trend extended
   (function buildHorizon() {
     const svg = $('#horizon-chart');
     if (!svg || !D.metr) return;
@@ -157,4 +157,51 @@
     if (k === 'ArrowRight' || k === 'PageDown') Reveal.next();
     if (k === 'ArrowLeft' || k === 'PageUp') Reveal.prev();
   });
+})();
+
+// Slides 13 to 15: click a chart to fill the screen. A click or any key closes it.
+(function () {
+  const overlay = document.createElement('div');
+  overlay.className = 'chart-zoom';
+  overlay.setAttribute('role', 'dialog');
+  overlay.setAttribute('aria-label', 'Enlarged chart. Click or press any key to close.');
+  overlay.tabIndex = -1;
+  overlay.hidden = true;
+  document.body.appendChild(overlay);
+  let from = null;
+
+  function open(chart) {
+    const copy = chart.cloneNode(true);
+    ['id', 'tabindex', 'role'].forEach(a => copy.removeAttribute(a));
+    overlay.replaceChildren(copy);
+    overlay.hidden = false;
+    from = chart;
+    overlay.focus();
+  }
+  function close() {
+    overlay.hidden = true;
+    overlay.replaceChildren();
+    if (from) from.focus({ preventScroll: true });
+    from = null;
+  }
+
+  document.querySelectorAll('.wall > img, .wall > svg').forEach(chart => {
+    chart.setAttribute('tabindex', '0');
+    chart.setAttribute('role', 'button');
+    chart.addEventListener('click', () => open(chart));
+  });
+  overlay.addEventListener('click', close);
+  // Runs before reveal.js sees the key, so closing a chart never changes the slide.
+  window.addEventListener('keydown', e => {
+    if (!overlay.hidden) {
+      if (['Shift', 'Control', 'Alt', 'Meta'].includes(e.key) || e.metaKey || e.ctrlKey) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      close();
+    } else if (e.key === 'Enter' && document.activeElement && document.activeElement.matches('.wall > img, .wall > svg')) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      open(document.activeElement);
+    }
+  }, true);
 })();

@@ -255,11 +255,11 @@ body {
   color: var(--muted);
   font-family: var(--sans);
   font-size: 12px;
-  right: 22px;
+  right: 104px;
 }
 
 .reveal .progress { color: var(--muted); height: 3px; }
-.reveal .controls { color: var(--muted); }
+.reveal .controls { bottom: 2px; color: var(--muted); }
 
 /* Embedded step-through */
 .replay-frame {
@@ -306,12 +306,12 @@ body {
 .title-slide .person-name { font-size: 20pt !important; font-weight: 700; }
 .title-slide .person-role { color: var(--muted) !important; font-size: 14pt !important; margin-top: 6px !important; }
 
-/* Four responses side by side */
-.four { display: grid; gap: 32px; grid-template-columns: repeat(4, 1fr); }
-.four > div { border-top: 2px solid var(--text); padding-top: 16px; }
-.four .resp { font-size: 19pt !important; font-weight: 700; line-height: 1.22 !important; min-height: 7.5em; }
-.four .case { border-top: 1px solid var(--line); color: var(--muted) !important; font-size: 13.5pt !important; line-height: 1.35 !important; padding-top: 12px; }
-.four .case span { display: block; margin-bottom: 9px; }
+/* Responses side by side */
+.responses { display: grid; gap: 32px; grid-template-columns: repeat(4, 1fr); }
+.responses > div { border-top: 2px solid var(--text); padding-top: 16px; }
+.responses .resp { font-size: 20pt !important; font-weight: 700; line-height: 1.22 !important; min-height: 4.2em; }
+.responses .case { border-top: 1px solid var(--line); font-size: 16.5pt !important; line-height: 1.35 !important; min-height: 7.4em; padding-top: 14px; }
+.responses .field { color: var(--muted); display: block; font-size: 13.5pt; margin-bottom: 4px; }
 
 /* One response: the general statement, then the case and other fields */
 .lead { font-size: 23pt !important; line-height: 1.25 !important; max-width: 1060px; }
@@ -341,5 +341,15 @@ body {
 
 
 /* Wall of charts */
-.wall { display: grid; gap: 12px 18px; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(3, 188px); }
+.wall { display: grid; gap: 12px 18px; margin-top: 18px; }
+.wall-4 { gap: 16px 40px; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 212px 292px; }
+.wall-8 { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(2, 284px); margin-top: 0; }
+.wall-12 { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(3, 188px); margin-top: 0; }
 .reveal .wall img, .reveal .wall svg { height: 100%; margin: 0; max-height: none; max-width: none; object-fit: contain; width: 100%; }
+.wall > img, .wall > svg { cursor: zoom-in; outline-offset: 3px; }
+.wall > :focus:not(:focus-visible) { outline: none; }
+
+/* A chart filling the screen */
+.chart-zoom { align-items: center; background: #fff; box-sizing: border-box; cursor: zoom-out; display: flex; font-family: var(--sans); inset: 0; justify-content: center; outline: none; padding: 3vh 3vw; position: fixed; z-index: 100; }
+.chart-zoom[hidden] { display: none; }
+.chart-zoom > * { height: 100%; object-fit: contain; width: 100%; }
