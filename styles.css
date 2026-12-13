@@ -339,3 +339,7 @@ body {
 .zone-head { font-size: 20pt !important; font-weight: 700; line-height: 1.22 !important; margin-bottom: 18px !important; min-height: 3.7em; }
 .zone-list li { font-size: 16.5pt; }
 
+
+/* Wall of charts */
+.wall { display: grid; gap: 12px 18px; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(3, 188px); }
+.reveal .wall img, .reveal .wall svg { height: 100%; margin: 0; max-height: none; max-width: none; object-fit: contain; width: 100%; }

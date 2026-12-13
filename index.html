@@ -31,7 +31,7 @@
             <li><p style="font-size: 24pt;">AI systems and agents</p></li>
             <li><p style="font-size: 24pt;">Verifiability</p></li>
             <li><p style="font-size: 24pt;">Other fields</p></li>
-            <li><p style="font-size: 24pt;">2027</p></li>
+            <li><p style="font-size: 24pt;">Measuring AI</p></li>
             <li><p style="font-size: 24pt;">Public AI</p></li>
           </ol>
         </div>
@@ -378,23 +378,56 @@
       <!-- 16 · SCHOLARLY COMMUNICATION -->
 
       <!-- 17 · 2027 -->
-      <section>
-        <h2>2027</h2>
-        <div class="body" style="grid-template-columns: minmax(0, 1fr) 430px;">
-          <div class="vis left">
-            <svg class="diagram" id="horizon-chart" viewBox="0 0 732 400" width="732" height="400" role="img" aria-label="The length of task, in hours of expert work, that each AI model finishes half the time, by the model's release date, from 7 minutes in May 2024 to about 40 hours in September 2026. METR's trend line doubles about every 3.6 months. Extended as a dashed line, it reaches 200 hours, the longest task in METR's set, in July 2027."></svg>
-            <p class="cap" id="horizon-cap">The longest task each AI model can finish about half the time, measured in the hours it would take an expert (METR, an independent evaluator). The dashed line is the trend extended into 2027, which METR calls a naive extrapolation.</p>
-          </div>
-          <ul class="cues small" id="expect-cues" style="gap: 13px;">
-            <li>Faster progress as developers use AI systems to build their next models <span class="cite">(METR, November 2026)</span></li>
-            <li>Systems that can do five weeks of an expert's work by July 2027, if METR's trend continues</li>
-            <li>More results in other fields where an answer can be tested</li>
-          </ul>
+      <section id="wall-1" aria-label="Wall of AI capability charts, 1 of 3">
+        <div class="wall">
+          <img src="img/charts/economist.png" alt="The Economist chart: economist">
+          <svg class="diagram" id="horizon-chart" viewBox="0 0 732 400" role="img" aria-label="The length of task, in hours of expert work, that each AI model finishes half the time, by the model's release date, from 7 minutes in May 2024 to about 40 hours in September 2026. METR's trend line doubles about every 3.6 months. Extended as a dashed line, it reaches 200 hours, the longest task in METR's set, in July 2027."></svg>
+          <img src="img/charts/aisi-phd-tests.png" alt="UK AI Security Institute chart: phd tests">
+          <img src="img/charts/anthropic-loss.png" alt="Anthropic chart: loss">
+          <img src="img/charts/owid-frontiermath.png" alt="Our World in Data chart: frontiermath">
+          <img src="img/charts/epoch-trend.png" alt="Epoch AI chart: trend">
+          <img src="img/charts/ai-index-osworld.png" alt="Stanford AI Index chart: index osworld">
+          <img src="img/charts/aisi-lab-protocols.png" alt="UK AI Security Institute chart: lab protocols">
+          <img src="img/charts/owid-test-scores.png" alt="Our World in Data chart: test scores">
+          <img src="img/charts/anthropic-session-success.png" alt="Anthropic chart: session success">
+          <img src="img/charts/ai-index-matharena.png" alt="Stanford AI Index chart: index matharena">
+          <img src="img/charts/epoch-past-year.png" alt="Epoch AI chart: past year">
         </div>
-        <p class="src" id="expect-src">METR, capability update, November 20, 2026 (Figure 10), and assessment of Anthropic, November 5, 2026.</p>
-        <aside class="notes" id="expect-notes">
-          METR is an independent evaluator. Each dot is one model at its release date, and its height is the length of task, in hours of expert work, that the model finishes half the time. METR puts the latest public models near 40 hours on its full task set and gives a range for the 40-hour estimate of 13 to about 2,600 hours. On the tasks a program can score, METR reports up to 27 hours. METR fits a trend that doubles about every 3.6 months, and by extending it METR gets 200 hours in July 2027. 200 hours is the longest task METR has, so METR cannot measure past 200 hours, and it calls the July 2027 projection a naive extrapolation. METR also wrote that it cannot rule out a drastic acceleration in the next couple of years on the public evidence. Developers now use AI to build models, so they may keep up the 3.6-month pace. On November 5, METR assessed Anthropic, the company that makes the Claude models I use, and found it improving its models at about 1.9 times its earlier rate. METR attributed about 80% of the speedup to AI and noted that Anthropic redacted a majority of the evidence. Researchers are publishing in the testable fields from the earlier slide. On December 5, Anthropic and OpenAI said they had found weaknesses in "some of the cryptography that protects the internet" while testing unreleased models, and that they are moving their own systems to post-quantum cryptography by the first half of 2027. They also said they are not publishing their methods or exact discovery timelines, so readers outside the companies and the government cannot check the claim. A few companies own the computing power for work at this scale, and they decide what to publish and when.
-        </aside>
+        <p class="src">Charts: The Economist, METR, UK AI Security Institute, Anthropic, Our World in Data, Epoch AI, Stanford AI Index</p>
+      </section>
+      <section id="wall-2" aria-label="Wall of AI capability charts, 2 of 3">
+        <div class="wall">
+          <img src="img/charts/ai-index-vs-human.png" alt="Stanford AI Index chart: index vs human">
+          <img src="img/charts/aisi-cyber-length.png" alt="UK AI Security Institute chart: cyber length">
+          <img src="img/charts/anthropic-vs-openai.png" alt="Anthropic chart: vs openai">
+          <img src="img/charts/epoch-learning-from-practice.png" alt="Epoch AI chart: learning from practice">
+          <img src="img/charts/ai-index-gpqa.png" alt="Stanford AI Index chart: index gpqa">
+          <img src="img/charts/aisi-self-replication.png" alt="UK AI Security Institute chart: self replication">
+          <img src="img/charts/arena.png" alt="Stanford AI Index chart: arena">
+          <img src="img/charts/epoch-gpt-progress.png" alt="Epoch AI chart: gpt progress">
+          <img src="img/charts/anthropic-on-openai-loss.png" alt="Anthropic chart: on openai loss">
+          <img src="img/charts/aisi-software.png" alt="UK AI Security Institute chart: software">
+          <img src="img/charts/ai-index-cybench.png" alt="Stanford AI Index chart: index cybench">
+          <img src="img/charts/owid-chess.png" alt="Our World in Data chart: chess">
+        </div>
+        <p class="src">Charts: Stanford AI Index, UK AI Security Institute, Anthropic, Epoch AI, Our World in Data</p>
+      </section>
+      <section id="wall-3" aria-label="Wall of AI capability charts, 3 of 3">
+        <div class="wall">
+          <img src="img/charts/anthropic-future-paths.png" alt="Anthropic chart: future paths">
+          <img src="img/charts/aisi-troubleshooting.png" alt="UK AI Security Institute chart: troubleshooting">
+          <img src="img/charts/epoch-sped-up.png" alt="Epoch AI chart: sped up">
+          <img src="img/charts/ai-index-last-exam.png" alt="Stanford AI Index chart: index last exam">
+          <img src="img/charts/aisi-cyber-forecast.png" alt="UK AI Security Institute chart: cyber forecast">
+          <img src="img/charts/epoch-consumer-gpu.png" alt="Epoch AI chart: consumer gpu">
+          <img src="img/charts/aisi-swe-bench.png" alt="UK AI Security Institute chart: swe bench">
+          <img src="img/charts/anthropic-capability-loss.png" alt="Anthropic chart: capability loss">
+          <img src="img/charts/ai-index-frontiermath-4.png" alt="Stanford AI Index chart: index frontiermath 4">
+          <img src="img/charts/aisi-plasmid.png" alt="UK AI Security Institute chart: plasmid">
+          <img src="img/charts/epoch-gpt4-lead.png" alt="Epoch AI chart: gpt4 lead">
+          <img src="img/charts/aisi-images.png" alt="UK AI Security Institute chart: images">
+        </div>
+        <p class="src">Charts: Anthropic, UK AI Security Institute, Epoch AI, Stanford AI Index</p>
       </section>
 
       <!-- 18 · KNOWLEDGE COMMONS -->
@@ -447,7 +480,6 @@
           <p>Kyle Siler, "The diffusion of large language models in published academic articles," PNAS, May 2026, doi:10.1073/pnas.2605754123.</p>
           <p>Société Mathématique de France, notice on the temporary closing of submissions at probability journals, October 19, 2026.</p>
           <p>Claudine Gartenberg et al., "More Versus Better: Artificial Intelligence, Incentives, and the Emerging Crisis in Peer Review," Organization Science, April 2026, doi:10.1287/orsc.2026.ed.v37.n3.</p>
-          <p>Anthropic and OpenAI, "Joint statement from Anthropic and OpenAI on recent advances in cryptography," December 5, 2026.</p>
           <p>METR, Q4 2026 capability update, November 20, 2026, Figure 10 data, and assessment of Anthropic, November 5, 2026.</p>
           <p>Tejal Patwardhan et al., "GDPval: Evaluating AI Model Performance on Real-World Economically Valuable Tasks," arXiv:2510.04374, October 2025.</p>
           <p>Qianyue Hao, Fengli Xu, Yong Li, and James Evans, "Artificial intelligence tools expand scientists' impact but contract science's focus," Nature, January 14, 2026, doi:10.1038/s41586-025-09922-y.</p>

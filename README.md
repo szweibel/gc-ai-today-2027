@@ -41,16 +41,15 @@ All sources were read on December 6, 2026.
 | 15 | Clay statement and prize rules | claymath.org, December 4, 2026 |
 | 15 | Polymath proposal; SAIR Understanding challenge | Terence Tao's blog, November 24 and December 4, 2026 |
 | 16 | AAUP resolution 5 | AAUP 2026 Biennial Meeting proposals |
-| 17 (notes) | Cryptography statement | Anthropic and OpenAI joint statement, December 5, 2026 |
-| 17 | Anthropic's rate of improvement | METR assessment of Anthropic, November 5, 2026 |
+| 17 to 19 | Wall of capability charts | Credited at the bottom of each slide; image files are in `img/charts/`. The Economist and Anthropic charts are not openly licensed |
 
 ## What is not independently checked
 
-- OpenAI and Anthropic are the only sources for the cryptography findings. They are not publishing their methods.
 - Nobody outside has checked the November 20 Navier–Stokes proof.
 - The Next Web is the source for which AI systems Alpöge and Buckmaster used.
 - The training described on slide 5 is the general method. OpenAI and Anthropic have not published how they train their models, so the detailed public account is DeepSeek's.
 - The bullets on slides 13 to 16 that begin "Faculty in other fields may," "Departments and committees may," or "Faculty may" are possibilities Stephen is suggesting.
-- The bullets on slide 17 are expectations for 2027, not reports. The one about five weeks of expert work depends on METR's trend continuing.
+
+- The charts on slides 17 to 19 are shown as their makers published them, except the METR chart, which is redrawn from METR's data. Nobody here has checked them.
 
 Before the talk, search the last two months of news again. Several of these results are less than three weeks old.
