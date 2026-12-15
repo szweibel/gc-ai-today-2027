@@ -336,7 +336,7 @@ body {
 /* Slide 8: two statements side by side, each with its examples */
 .zones { display: grid; gap: 56px; grid-template-columns: 1.2fr 1fr; }
 .zones > div { border-top: 2px solid var(--text); padding-top: 16px; }
-.zone-head { font-size: 20pt !important; font-weight: 700; line-height: 1.22 !important; margin-bottom: 18px !important; min-height: 3.7em; }
+.zone-head { font-size: 20pt !important; font-weight: 700; line-height: 1.22 !important; margin-bottom: 18px !important; }
 .zone-list li { font-size: 16.5pt; }
 
 
@@ -353,3 +353,11 @@ body {
 .chart-zoom { align-items: center; background: #fff; box-sizing: border-box; cursor: zoom-out; display: flex; font-family: var(--sans); inset: 0; justify-content: center; outline: none; padding: 3vh 3vw; position: fixed; z-index: 100; }
 .chart-zoom[hidden] { display: none; }
 .chart-zoom > * { height: 100%; object-fit: contain; width: 100%; }
+
+/* The shortened prompt on slide 7 */
+.reveal .prompt.paraphrase { font-family: var(--sans); font-size: 24px; line-height: 1.4; }
+.reveal .prompt.paraphrase p { margin: 0; }
+.reveal .prompt.paraphrase p + p { margin-top: 16px; }
+
+/* The line that opens the demo on slide 6 */
+.reveal .rubric-lead { font-size: 24px; margin: 8px 0 0; }

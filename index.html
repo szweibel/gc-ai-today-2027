@@ -36,7 +36,14 @@
           </ol>
         </div>
         <aside class="notes">
-          Hi, I'm Stephen Zweibel. I'm the digital scholarship librarian, and I'm the co-founder of the CUNY AI Lab. I want to talk to you about how these things work, what they do in verifiable domains, some discussion of other fields, and a bit about where this might be heading. Pujals and Terilla have just covered the mathematics. I am a librarian, and I am reporting what mathematicians and institutions have said about the proofs. On September 8, OpenAI announced a blow-up for Navier–Stokes with an external force. On October 26, OpenAI announced an existence proof for four-dimensional Yang–Mills theory, checked in Lean. A committee chaired by David Gross, which OpenAI named in its own announcement, said on November 9 that OpenAI proved existence and did not prove a mass gap. On November 20, Levent Alpöge of Anthropic and Tristan Buckmaster of NYU posted a Navier–Stokes blow-up with no external force, in 79 pages and about 600,000 lines of Lean. Nobody outside has checked it yet. Also on November 20, Alpöge released a proof of the Riemann Hypothesis that he wrote with Claude. It is 17 million lines of Lean, and the Lean FRO and the Mathlib Initiative certified it on November 21. OpenAI and Anthropic are the sources for several of the fall's results, and both companies sell AI systems. I use coding agents every day.
+          <p><strong>Citations</strong></p>
+          <ul>
+            <li><strong>Navier–Stokes with an external force:</strong> OpenAI, September 8, 2026. <a href="https://openai.com/index/navier-stokes-solution/" target="_blank" rel="noopener">https://openai.com/index/navier-stokes-solution/</a></li>
+            <li><strong>Yang–Mills, and David Gross's committee:</strong> Quanta, December 9, 2026. <a href="https://www.quantamagazine.org/ai-comes-for-quantum-field-theory-partially-solving-yang-mills-millennium-problem-20261209/" target="_blank" rel="noopener">https://www.quantamagazine.org/ai-comes-for-quantum-field-theory-partially-solving-yang-mills-millennium-problem-20261209/</a></li>
+            <li><strong>Navier–Stokes with no external force:</strong> Alpöge and Buckmaster, November 20, 2026. <a href="https://github.com/tristanbuckmaster/navier-stokes" target="_blank" rel="noopener">https://github.com/tristanbuckmaster/navier-stokes</a></li>
+            <li><strong>Riemann proof certified:</strong> Lean FRO and Mathlib Initiative, November 21, 2026. <a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/" target="_blank" rel="noopener">https://leanprover-community.github.io/blog/posts/riemann-hypothesis/</a></li>
+          </ul>
+          <p>Hi, I'm Stephen Zweibel. I'm the digital scholarship librarian, and I'm the co-founder of the CUNY AI Lab. I want to talk to you about how these things work, what they do in verifiable domains, some discussion of other fields, and a bit about where this might be heading. Pujals and Terilla have just covered the mathematics. I am a librarian, and I am reporting what mathematicians and institutions have said about the proofs. On September 8, OpenAI announced a blow-up for Navier–Stokes with an external force. On October 26, OpenAI announced an existence proof for four-dimensional Yang–Mills theory, checked in Lean. A committee chaired by David Gross, which OpenAI named in its own announcement, said on November 9 that OpenAI proved existence and did not prove a mass gap. On November 20, Levent Alpöge of Anthropic and Tristan Buckmaster of NYU posted a Navier–Stokes blow-up with no external force, in 79 pages and about 600,000 lines of Lean. Nobody outside has checked it yet. Also on November 20, Alpöge released a proof of the Riemann Hypothesis that he wrote with Claude. It is 17 million lines of Lean, and the Lean FRO and the Mathlib Initiative certified it on November 21. OpenAI and Anthropic are the sources for several of the fall's results, and both companies sell AI systems. I use coding agents every day.</p>
         </aside>
       </section>
 
@@ -145,7 +152,7 @@
         </aside>
       </section>
 
-      <!-- 5 · WHY MATH FIRST -->
+      <!-- 5 · VERIFIABILITY -->
       <section>
         <h2>Verifiability</h2>
         <div class="content">
@@ -153,15 +160,46 @@
           <ul class="cues after-lead">
             <li>DeepSeek trained its model on math problems that came with an answer key <span class="cite">(Nature, 2025)</span></li>
             <li>A program called Lean checked all 17 million lines of the Riemann proof, roughly 200 days of reading for a person</li>
-            <li>In the dissertation example coming up, I graded the agent's work myself</li>
           </ul>
         </div>
         <aside class="notes">
-          Researchers used AI to settle old problems in mathematics before other fields because a program can check a mathematical answer. Companies train a model by giving it a problem, checking the answer it writes, and adjusting the model toward answers that pass. When a program does the checking, a company can repeat the cycle over and over with no person grading the answers. DeepSeek described its version in Nature in 2025. On math problems with one right answer, a program compared the model's final answer with the right one. In 2025 the AI researcher Jason Wei proposed what he calls verifier's rule, that the easier it is to check answers to a task, the easier it is to train AI to do the task. Andrej Karpathy made the same point in November 2025. Mathematicians can check whole proofs with a program too. Lean is a proof assistant, a program that accepts a proof only if every step follows. Levent Alpöge of Anthropic, working with Claude, released a proof of the Riemann Hypothesis on November 20 as 17,374,215 lines of Lean, and the Lean FRO and the Mathlib Initiative certified it the next day. A person reading one line a second without stopping would need about 200 days. Ben Green of Oxford wrote in the London Review of Books that he does not believe any mathematician could yet give a coherent colloquium talk on even the broad strategy. A shorter Lean proof of about 477,000 lines was published on November 25. Separately, on November 20, Ravi Vakil, the president of the American Mathematical Society, posted a 940-page manuscript by Alessandro Masullo. Masullo wrote his proposed proof without AI, and Brian Conrad has been reviewing it for months. About 90 volunteers have been writing it in Lean to check it, and nobody has confirmed it yet.
+          <p><strong>Citations</strong></p>
+          <ul>
+            <li><strong>DeepSeek and answer keys:</strong> DeepSeek-AI, "DeepSeek-R1 incentivizes reasoning in LLMs through reinforcement learning," Nature 645, 633–638, 2025. <a href="https://doi.org/10.1038/s41586-025-09422-z" target="_blank" rel="noopener">https://doi.org/10.1038/s41586-025-09422-z</a></li>
+            <li><strong>17 million lines:</strong> Lean FRO and Mathlib Initiative, November 21, 2026. <a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/" target="_blank" rel="noopener">https://leanprover-community.github.io/blog/posts/riemann-hypothesis/</a></li>
+            <li><strong>200 days of reading:</strong> my arithmetic: 17,374,215 lines at one line a second, without stopping.</li>
+            <li><strong>Verifier's rule:</strong> Jason Wei, July 15, 2025. <a href="https://www.jasonwei.net/blog/asymmetry-of-verification-and-verifiers-law" target="_blank" rel="noopener">https://www.jasonwei.net/blog/asymmetry-of-verification-and-verifiers-law</a></li>
+            <li><strong>Verifiability:</strong> Andrej Karpathy, November 2025. <a href="https://karpathy.bearblog.dev/verifiability/" target="_blank" rel="noopener">https://karpathy.bearblog.dev/verifiability/</a></li>
+            <li><strong>Nobody can explain the strategy yet:</strong> Ben Green, "Unnatural Maths," London Review of Books blog, December 2026. <a href="https://www.lrb.co.uk/blog/2026/december/unnatural-maths" target="_blank" rel="noopener">https://www.lrb.co.uk/blog/2026/december/unnatural-maths</a></li>
+            <li><strong>Masullo's proof, being checked in Lean:</strong> volunteers' repository. <a href="https://github.com/mccorvie/riemann-masullo" target="_blank" rel="noopener">https://github.com/mccorvie/riemann-masullo</a></li>
+          </ul>
+          <p>Researchers used AI to settle old problems in mathematics before other fields because a program can check a mathematical answer. Companies train a model by giving it a problem, checking the answer it writes, and adjusting the model toward answers that pass. When a program does the checking, a company can repeat the cycle over and over with no person grading the answers. DeepSeek described its version in Nature in 2025. On math problems with one right answer, a program compared the model's final answer with the right one. In 2025 the AI researcher Jason Wei proposed what he calls verifier's rule, that the easier it is to check answers to a task, the easier it is to train AI to do the task. Andrej Karpathy made the same point in November 2025. Mathematicians can check whole proofs with a program too. Lean is a proof assistant, a program that accepts a proof only if every step follows. Levent Alpöge of Anthropic, working with Claude, released a proof of the Riemann Hypothesis on November 20 as 17,374,215 lines of Lean, and the Lean FRO and the Mathlib Initiative certified it the next day. A person reading one line a second without stopping would need about 200 days. Ben Green of Oxford wrote in the London Review of Books that he does not believe any mathematician could yet give a coherent colloquium talk on even the broad strategy. Two shorter versions were published on November 25, at 477,124 lines and 112,827 lines. Separately, on November 20, Ravi Vakil, the president of the American Mathematical Society, posted a 940-page manuscript by Alessandro Masullo. Masullo wrote his proposed proof without AI, and Brian Conrad has been reviewing it for months. About 90 volunteers have been writing it in Lean to check it, and nobody has confirmed it yet.</p>
         </aside>
       </section>
 
-      <!-- 6 · DEMO SETUP -->
+      <!-- 6 · RUBRIC -->
+      <section id="rubric">
+        <h2>The participatory-research rubric</h2>
+        <p class="rubric-lead">We have 23 psychology dissertations. Which ones were participatory research?</p>
+        <div class="content">
+          <p style="font-size: 20pt; margin-top: 34px !important; margin-bottom: 16px !important;"><strong>Question:</strong> Did members of the studied community help design or conduct the research?</p>
+          <div class="rubric tight">
+            <div class="rubric-row"><p><span class="tag include">Include</span></p><p>The author describes members of the studied community helping to design, conduct, analyze, or share the research.</p></div>
+            <div class="rubric-row"><p><span class="tag exclude">Exclude</span></p><p>Community members took part only as participants or respondents. Or the author uses “participatory” for the topic, a partner's own practice, or recruitment.</p></div>
+            <div class="rubric-row"><p><span class="tag review">Review</span></p><p>The author claims participatory principles or names a partner, but doesn't describe what community members did.</p></div>
+            <div class="rubric-row"><p><strong>Evidence</strong></p><p>Base each decision on the methods chapter. Quote the passage and give its page number.</p></div>
+          </div>
+        </div>
+        <aside class="notes">
+          <p><strong>Citations</strong></p>
+          <ul>
+            <li><strong>Consultation and shared control:</strong> Sherry R. Arnstein, "A Ladder of Citizen Participation," Journal of the American Institute of Planners 35(4), 216–224, 1969. <a href="https://doi.org/10.1080/01944366908977225" target="_blank" rel="noopener">https://doi.org/10.1080/01944366908977225</a></li>
+          </ul>
+          <p>You know this as a codebook. A rubric is ready when two people can apply it to the same dissertation and explain why they disagree. The complete rubric is in rubric-v1.md. Review means the agent could not place a study under the rubric from what its methods chapter says; it is not a judgment of the work. One limit of this rubric: Include does not separate consultation from shared control, a distinction participation researchers have drawn since Arnstein&#39;s &quot;A Ladder of Citizen Participation&quot; (1969). In the run, two very different studies both got Include: the BlackGIRL Project, where girls co-designed the whole study, and the South Asian seniors study, where community leaders and staff shaped recruitment and study materials and one community research assistant helped collect data. Any coder using these categories, human or model, would do the same.</p>
+        </aside>
+      </section>
+
+      <!-- 7 · SETUP AND PROMPT -->
       <section id="start-run">
         <h2>Demo setup: dissertations, rubric, and prompt</h2>
         <div class="content">
@@ -174,28 +212,22 @@
               </div>
               <p class="small" style="border-top: 1px solid var(--line); padding-top: 14px;">This run used Claude Code with training turned off, on public dissertations.</p>
             </div>
-            <p class="prompt">This folder has dissertations.csv, a list of 23 GC psychology dissertations from CUNY Academic Works; their full texts in fulltext/; and rubric-v1.md, a rubric. Apply the rubric to each dissertation, one at a time. For each one, extract the text, find where the author describes how the research was done, and read that part before deciding. Do not use keyword matching. Save the decisions in a new file with one row per dissertation: the id, the decision, a quoted passage as evidence with its PDF page number, a one-sentence reason, and the rubric version. Do not change dissertations.csv. Then build a simple web page where I can read each decision beside the title and its evidence, and filter by decision. Do not start a server or open a browser; tell me how to open it.</p>
+            <div>
+              <div class="prompt paraphrase">
+                <p>Apply the rubric to each of these 23 dissertations, one at a time. Read how the research was done before you decide.</p>
+                <p>For each one, give me a decision, a quotation with its page number, and a one-sentence reason.</p>
+                <p>Then build a web page where I can review the decisions.</p>
+              </div>
+              <p class="small" style="margin-top: 12px;">Paraphrased. The exact prompt is in <a href="run/transcript.html" target="_blank" rel="noopener">the transcript</a>.</p>
+            </div>
           </div>
         </div>
         <aside class="notes">
-          I made this example for a talk at the Critical Psychology Colloquium in October. On the left are the files in a folder on my computer, and on the right is a summary of the request I typed. I ran it on October 5 in Claude Code, with training turned off, on public dissertations. Under the rubric, Include means the author describes members of the studied community helping to design, conduct, analyze, or share the research. Exclude means community members took part only as participants or respondents. Review means the author claims participatory principles and doesn't describe what community members did. I turned off the approval prompts for the run, because there were only public PDFs and no passwords in the folder, and I read the transcript afterward.
-        </aside>
-      </section>
-
-      <!-- 7 · RUBRIC -->
-      <section id="rubric">
-        <h2>The participatory-research rubric</h2>
-        <div class="content">
-          <p style="font-size: 20pt; margin-top: 34px !important; margin-bottom: 16px !important;"><strong>Question:</strong> Did members of the studied community help design or conduct the research?</p>
-          <div class="rubric tight">
-            <div class="rubric-row"><p><span class="tag include">Include</span></p><p>The author describes members of the studied community helping to design, conduct, analyze, or share the research.</p></div>
-            <div class="rubric-row"><p><span class="tag exclude">Exclude</span></p><p>Community members took part only as participants or respondents. Or the author uses “participatory” for the topic, a partner's own practice, or recruitment.</p></div>
-            <div class="rubric-row"><p><span class="tag review">Review</span></p><p>The author claims participatory principles or names a partner, but doesn't describe what community members did.</p></div>
-            <div class="rubric-row"><p><strong>Evidence</strong></p><p>Base each decision on the methods chapter. Quote the passage and give its page number.</p></div>
-          </div>
-        </div>
-        <aside class="notes">
-          You know this as a codebook. A rubric is ready when two people can apply it to the same dissertation and explain why they disagree. The complete rubric is in rubric-v1.md. Review means the agent could not place a study under the rubric from what its methods chapter says; it is not a judgment of the work. One limit of this rubric: Include does not separate consultation from shared control, a distinction participation researchers have drawn since Arnstein&#39;s &quot;A Ladder of Citizen Participation&quot; (1969). In the run, two very different studies both got Include: the BlackGIRL Project, where girls co-designed the whole study, and the South Asian seniors study, where community leaders and staff shaped recruitment and study materials and one community research assistant helped collect data. Any coder using these categories, human or model, would do the same.
+          <p><strong>Citations</strong></p>
+          <ul>
+            <li><strong>The dissertations:</strong> CUNY Academic Works. <a href="https://academicworks.cuny.edu/gc_etds/" target="_blank" rel="noopener">https://academicworks.cuny.edu/gc_etds/</a></li>
+          </ul>
+          <p>I made this example for a talk at the Critical Psychology Colloquium in October. On the left are the files in a folder on my computer, and on the right is a summary of the request I typed. I ran it on October 5 in Claude Code, with training turned off, on public dissertations. Under the rubric, Include means the author describes members of the studied community helping to design, conduct, analyze, or share the research. Exclude means community members took part only as participants or respondents. Review means the author claims participatory principles and doesn't describe what community members did. I turned off the approval prompts for the run, because there were only public PDFs and no passwords in the folder, and I read the transcript afterward.</p>
         </aside>
       </section>
 
@@ -211,18 +243,16 @@
         </aside>
       </section>
 
-      <!-- 9 · RESULTS AND REVIEW -->
+      <!-- 9 · RESULTS -->
       <section id="back-to-run">
-        <h2>Results of the run and human review</h2>
+        <h2>Results</h2>
         <div class="content">
           <div class="split" style="grid-template-columns: 1fr 1fr; gap: 40px; align-items: center;">
             <div style="display: grid; gap: 24px;">
               <ul class="cues" style="gap: 14px;">
-                <li>Each decision gives the PDF page it quotes</li>
-                <li>Check one Include and one Exclude against the PDF</li>
-                <li>Read every row marked Review</li>
-                <li>Where you disagree, keep the model's decision and write yours beside it</li>
-                <li>Ask a second person to code a sample</li>
+                <li>14 Include, 7 Exclude, 2 Review</li>
+                <li>All 23 quotations were on the pages the agent cited</li>
+                <li>Marked Review: an author calls a Bronx review board “co-researchers,” but their role isn't clear</li>
               </ul>
               <p class="small"><a href="run/decisions.html" target="_blank" rel="noopener">Open the review page</a> · <a href="run/transcript.html" target="_blank" rel="noopener">Open the transcript</a></p>
             </div>
@@ -230,41 +260,39 @@
           </div>
         </div>
         <aside class="notes">
-          The agent did a good job. I did not ask it to check its quotations. It wrote a script that compared every quotation with the text of the PDF page it had cited, and it ran the script itself. One comparison failed at first because a word was hyphenated across a line break, and the agent fixed its check and ran it again. In its final report it listed seven close calls for me to look at: the two it marked Review, four Includes where the community's role was limited, and the Hungary dissertation, gc_etds-1976. In the Hungary dissertation the author reports a participatory project, co-coordinated with homeless researchers, in Chapter 6, and the other chapters are historical and policy analysis, and the agent marked it Include. In the math example, Lean checked the entire proof. Here a script could check that the quotations are on their pages. I had no program to check the decisions themselves, or to find a relevant passage the agent passed over in the seven dissertations it excluded. Reading a sample of the decisions against the dissertations is the inter-rater check you already know. In my course, students doing the dataset project will have another person review a sample of the decisions.
+          <p><strong>Citations</strong></p>
+          <ul>
+            <li><strong>Marked Review:</strong> Monique Antoinette Guishard, "Nepantla and Ubuntu Ethics Para Nosotros: Beyond Scrupulous Adherence Toward Threshold Perspectives of Participatory/Collaborative Research Ethics," 2015. <a href="https://academicworks.cuny.edu/gc_etds/957" target="_blank" rel="noopener">https://academicworks.cuny.edu/gc_etds/957</a></li>
+            <li><strong>The Hungary dissertation:</strong> Éva Tessza Udvarhelyi, "(In)Justice on the Streets: The Long Housing Crisis in Hungary from Above and Below," 2013. <a href="https://academicworks.cuny.edu/gc_etds/1976" target="_blank" rel="noopener">https://academicworks.cuny.edu/gc_etds/1976</a></li>
+          </ul>
+          <p>The agent did a good job. I did not ask it to check its quotations. It wrote a script that compared every quotation with the text of the PDF page it had cited, and it ran the script itself. One comparison failed at first because a word was hyphenated across a line break, and the agent fixed its check and ran it again. In its final report it listed seven close calls for me to look at: the two it marked Review, four Includes where the community's role was limited, and the Hungary dissertation, gc_etds-1976. In the Hungary dissertation the author reports a participatory project, co-coordinated with homeless researchers, in Chapter 6, and the other chapters are historical and policy analysis, and the agent marked it Include. In the math example, Lean checked the entire proof. Here a script could check that the quotations are on their pages. I had no program to check the decisions themselves, or to find a relevant passage the agent passed over in the seven dissertations it excluded. Reading a sample of the decisions against the dissertations is the inter-rater check you already know. In my course, students doing the dataset project will have another person review a sample of the decisions. One of the two it marked Review is a 2015 dissertation whose author calls the members of the Bronx Community Research Review Board "my colleagues, co-researchers and teachers." The methods section describes a focus group, fourteen months of observation, and permission to copy the board's documents.</p>
         </aside>
       </section>
 
-      <!-- 10 · BEYOND MATH -->
+      <!-- 10 · OTHER FIELDS -->
       <section>
-        <h2>Beyond math</h2>
-        <div class="content" style="gap: 34px;">
-          <div class="zones">
-            <div>
-              <p class="zone-head">Researchers are publishing original results made with AI systems in fields where an answer can be tested</p>
-              <ul class="cues tight zone-list">
-                <li>A proof of the Riemann Hypothesis in mathematics <span class="cite">(November 2026)</span></li>
-                <li>A proof of part of the Yang–Mills problem in physics <span class="cite">(October 2026)</span></li>
-                <li>A proof that VP ≠ VNP in computer science <span class="cite">(November 2026)</span></li>
-                <li>A new formula for gluon scattering in particle physics <span class="cite">(February 2026)</span></li>
-              </ul>
-            </div>
-            <div>
-              <p class="zone-head">In fields where an answer is hard to check, AI systems are further behind</p>
-              <ul class="cues tight zone-list">
-                <li>In the dissertation example, I reviewed the agent's decisions myself</li>
-                <li>On tasks that are harder to train AI systems on, METR found the same rate of improvement starting months later <span class="cite">(November 2026)</span></li>
-                <li>Professionals rated AI systems' work at least as good as an expert's on 1 in 8 tasks in 2024 and almost half in 2025 <span class="cite">(OpenAI's GDPval)</span></li>
-                <li>Scientists who use AI publish three times as many papers on a narrower range of data-rich topics <span class="cite">(Nature, January 2026)</span></li>
-              </ul>
-            </div>
-          </div>
+        <h2>Other fields</h2>
+        <div class="content">
+          <ul class="cues big" style="gap: 26px;">
+            <li>History: GPT-6.2 identified the artist of an anonymous 1808 sketchbook</li>
+            <li>Classics: AI translations of Galen were good except where the terms were rare</li>
+            <li>Political science: Claude extended a published study in under an hour</li>
+            <li>Social sciences: researchers given Claude Code started 14% more projects but didn't clearly finish more papers</li>
+          </ul>
         </div>
-        <aside class="notes" id="beyond-notes">
-          On the left are three proofs that a program checked this fall, in mathematics, physics, and computer science. OpenAI announced the Yang–Mills proof on October 26, and a committee chaired by David Gross said on November 9 that OpenAI proved existence and did not prove a mass gap. Anthropic and OpenAI each announced a Lean-checked proof that VP does not equal VNP on November 23. The fourth item is a February paper on gluon scattering amplitudes by Guevara, Lupsasca, Skinner, Strominger, and Weil. The authors report that they got the conjectured formula from GPT-5.2 Pro and a proof from an internal OpenAI model, and that they then checked it themselves. On the right are the dissertation decisions, and nobody has a program that can check them. METR, an independent evaluator, reported on November 20 that tasks costlier to build into training are reached about 4.6 months later per doubling of that cost, with about the same rate of improvement. It also found "worse judgment than human experts" in agents on tasks with no clear empirical feedback. In OpenAI's GDPval, professionals from 44 occupations graded the work blind: GPT-4o's work was rated as good as or better than an expert's on 12.5% of tasks, and Claude Opus 4.1's on 47.6%. Hao, Xu, Li, and Evans looked at 41.3 million natural-science papers in Nature in January: scientists who use AI publish 3.02 times as many papers, and the range of topics studied shrank 4.63% as they moved toward data-rich areas.
+        <aside class="notes">
+          <p><strong>Citations</strong></p>
+          <ul>
+            <li><strong>History:</strong> Mark Humphries, "GPT 6.2 Astra Solves a Historical Mystery," Generative History, November 24, 2026 (a blog post). <a href="https://generativehistory.substack.com/p/gpt-62-astra-solves-a-historical" target="_blank" rel="noopener">https://generativehistory.substack.com/p/gpt-62-astra-solves-a-historical</a></li>
+            <li><strong>Classics:</strong> James L. Zainaldin et al., arXiv:2602.24119, 2026 (a preprint). <a href="https://arxiv.org/abs/2602.24119" target="_blank" rel="noopener">https://arxiv.org/abs/2602.24119</a></li>
+            <li><strong>Political science:</strong> Graham Straus and Andy Hall, "How Accurately Did Claude Code Replicate and Extend a Published Political Science Paper?" January 9, 2026 (not peer reviewed). <a href="https://willimj3.github.io/vaill-coding-agents-workshop/papers/Straus_Hall_Claude_Audit.pdf" target="_blank" rel="noopener">https://willimj3.github.io/vaill-coding-agents-workshop/papers/Straus_Hall_Claude_Audit.pdf</a></li>
+            <li><strong>Social sciences:</strong> Thomas Lyttelton, Maxim Massenkoff, and Nathan Wilmers, "Coding agents in the social sciences," Anthropic Institute Working Paper 2026-03, December 2026. <a href="https://www.anthropic.com/research/social-science-rct" target="_blank" rel="noopener">https://www.anthropic.com/research/social-science-rct</a></li>
+          </ul>
+          <p>Is it useful for my work? Will it do my work without me? Mark Humphries, a historian, gave GPT-6.2 Astra an anonymous 1808 sketchbook held at Yale. In 22 minutes it named the vicomte de Chabot as the probable artist and suggested ordering a microfilmed diary to test the idea. The diary's handwriting, dates, and itinerary matched, and in one entry Chabot wrote "I took a sketch" of the fort in the matching drawing. This is Humphries's own account, and he had the model before its release. In the Galen study, specialists scored 60 translations by ChatGPT, Claude, and Gemini. The average was 95 out of 100 for a work already translated into English and 80 for one that never had been. Two passages of the untranslated work, dense with rare terms, failed badly in all three. In political science, Claude Code reproduced a published paper on voting by mail and extended it in under an hour. Graham Straus redid the extension by hand and got 0.004 for the main estimate, where Claude had 0.003. The errors in Claude's new analyses were more serious. In the social sciences, 400 of 960 researchers were given Claude Code at random. After six months they had started 14% more projects than the others. The difference in finished papers was 3.5%, with a margin running from 6.4% fewer to 14.5% more. Two of the three authors have positions at Anthropic, and Anthropic gave the accounts. I found no case in any field where somebody checked an AI system's interpretation and it held up, and no test of a whole scholarly job.</p>
         </aside>
       </section>
 
-      <!-- 11 · FOUR RESPONSES FROM SCHOLARS -->
+      <!-- 11 · SCHOLARLY COMMUNICATION -->
       <section>
         <h2>Scholarly communication</h2>
         <div class="body" style="grid-template-columns: minmax(0, 1fr) 430px;">
@@ -281,10 +309,40 @@
         </div>
         <p class="src" id="scholcomm-src">Graph: arXiv monthly submission statistics, downloaded December 6, 2026.</p>
         <aside class="notes" id="scholcomm-notes">
-          arXiv's staff report 20,569 new submissions for September 2024 and 40,363 for September 2026. The two-paper limit began October 1. arXiv calls it a stopgap and has not given an end date; it counts papers a person submits, so co-authors are not affected. The 57% estimate comes from word patterns in 7.3 million articles from Elsevier, Frontiers, MDPI, and PLoS, and it covers anything from light editing to fully generated text. The math journals closed on October 19, and a sixth deferred handling new papers. Their editors cited a sharp increase in submissions and the need to rethink their policies because of AI. The increase differs by field: the editor of Business Ethics Quarterly expects well over 600 submissions this year, up from about 400 a year in 2020 to 2024, while the editor of Ethics expects growth of about 9%.
+          <p><strong>Citations</strong></p>
+          <ul>
+            <li><strong>57% of articles:</strong> Kyle Siler, "The diffusion of large language models in published academic articles," PNAS 123(22), May 2026. <a href="https://doi.org/10.1073/pnas.2605754123" target="_blank" rel="noopener">https://doi.org/10.1073/pnas.2605754123</a></li>
+            <li><strong>Two papers a month:</strong> arXiv blog, October 1, 2026. <a href="https://blog.arxiv.org/2026/10/01/updated-rate-limit-policy/" target="_blank" rel="noopener">https://blog.arxiv.org/2026/10/01/updated-rate-limit-policy/</a></li>
+            <li><strong>The five math journals:</strong> Annales de l'Institut Henri Poincaré B, Bernoulli, Electronic Communications in Probability, Electronic Journal of Probability, and ESAIM: Probability and Statistics. The sixth, which deferred new papers, is Stochastic Processes and Their Applications. Editors' notice, Société Mathématique de France, October 19, 2026. <a href="https://smf.emath.fr/actualites-smf/19-10-26-communique-fermeture-journaux-de-probabilites" target="_blank" rel="noopener">https://smf.emath.fr/actualites-smf/19-10-26-communique-fermeture-journaux-de-probabilites</a></li>
+            <li><strong>The leading management journal:</strong> Organization Science. Claudine Gartenberg, Sharique Hasan, Alex Murray, and Lamar Pierce, "More Versus Better," Organization Science 37(3), 795–812, 2026. <a href="https://doi.org/10.1287/orsc.2026.ed.v37.n3" target="_blank" rel="noopener">https://doi.org/10.1287/orsc.2026.ed.v37.n3</a></li>
+            <li><strong>The graph:</strong> arXiv monthly submissions. <a href="https://arxiv.org/stats/monthly_submissions" target="_blank" rel="noopener">https://arxiv.org/stats/monthly_submissions</a></li>
+            <li><strong>Business Ethics Quarterly and Ethics:</strong> comments by the editors, Jeff Moriarty and Douglas Portmore, Leiter Reports, November 3, 2026. <a href="https://leiterreports.com/2026/11/03/is-ai-destroying-the-peer-reviewed-journal-publication-process/" target="_blank" rel="noopener">https://leiterreports.com/2026/11/03/is-ai-destroying-the-peer-reviewed-journal-publication-process/</a></li>
+          </ul>
+          <p>arXiv's staff report 20,569 new submissions for September 2024 and 40,363 for September 2026. The two-paper limit began October 1. arXiv calls it a stopgap and has not given an end date; it counts papers a person submits, so co-authors are not affected. The 57% estimate comes from word patterns in 7.3 million articles from Elsevier, Frontiers, MDPI, and PLoS, and it covers anything from light editing to fully generated text. The math journals closed on October 19, and a sixth deferred handling new papers. Their editors cited a sharp increase in submissions and the need to rethink their policies because of AI. The increase differs by field: the editor of Business Ethics Quarterly expects well over 600 submissions this year, up from about 400 a year in 2020 to 2024, while the editor of Ethics expects growth of about 9%.</p>
         </aside>
       </section>
 
+      <!-- 12 · RANDOM NUMBERS IN PUBLISHED PAPERS -->
+      <section>
+        <h2>Random numbers in published papers</h2>
+        <div class="content">
+          <ul class="cues big" style="gap: 26px;">
+            <li>An AI scan found 500 papers with data that match a random number generator <span class="cite">(Blacklight, December 2026)</span></li>
+            <li>One is from the lab of Nobel winner David Baker, who apologized and is investigating</li>
+          </ul>
+        </div>
+        <aside class="notes">
+          <p><strong>Citations</strong></p>
+          <ul>
+            <li><strong>500 papers:</strong> Blacklight, "Hundreds of papers report randomly generated numbers as data," December 10, 2026. <a href="https://blacklight.science/posts/papers-report-rng-data/" target="_blank" rel="noopener">https://blacklight.science/posts/papers-report-rng-data/</a></li>
+            <li><strong>David Baker:</strong> Institute for Protein Design, "Statement on Blacklight findings," December 12 and 14, 2026. <a href="https://www.ipd.uw.edu/2026/12/statement-on-this-weeks-blacklight-findings/" target="_blank" rel="noopener">https://www.ipd.uw.edu/2026/12/statement-on-this-weeks-blacklight-findings/</a></li>
+            <li><strong>Three Baker papers in all:</strong> STAT, December 14, 2026 (I read only the part before the paywall). <a href="https://www.statnews.com/2026/12/14/science-sleuths-using-ai-flag-nobel-winner-david-baker-paper/" target="_blank" rel="noopener">https://www.statnews.com/2026/12/14/science-sleuths-using-ai-flag-nobel-winner-david-baker-paper/</a></li>
+          </ul>
+          <p>Blacklight is a one-person startup run by Derik Kauffman. On December 10 it reported scanning the data from over a million papers. In 500 of them, numbers presented as measurements match the output of a common random number generator. STAT reports that Kauffman did the analysis in seven weeks with Claude and other AI tools. Of the 500, 168 were in Nature Communications. One is a May 2026 Nature paper from the lab of David Baker, who shared the 2024 Nobel Prize in Chemistry, and STAT says two more Baker papers were flagged afterward. Baker apologized on December 12 and thanked Blacklight. On December 14 the lab said it was still investigating how the generated values got into the paper. Blacklight makes no claim about intent, and some of the numbers may be placeholders nobody replaced. It thinks AI tools are the likely reason such cases doubled in the last year, and it has not shown that. Nothing shows that AI produced the numbers in the Baker paper. Check for news on the morning of the talk.</p>
+        </aside>
+      </section>
+
+      <!-- 13 · FOUR RESPONSES FROM SCHOLARS -->
       <section>
         <h2>Four responses from scholars</h2>
         <div class="content">
@@ -296,7 +354,7 @@
             </div>
             <div>
               <p class="resp">Attack harder problems</p>
-              <p class="case"><span class="field">Math</span>Alpöge and Buckmaster on Navier–Stokes <span class="cite">(November 2026)</span></p>
+              <p class="case"><span class="field">Math</span>Alpöge and Buckmaster posted a Navier–Stokes proof <span class="cite">(November 2026)</span></p>
               <p class="case"><span class="field">Classics</span>Papyrologists read a burned Herculaneum scroll from end to end <span class="cite">(June 2026)</span></p>
             </div>
             <div>
@@ -306,21 +364,36 @@
             </div>
             <div>
               <p class="resp">Refuse or set limits</p>
-              <p class="case"><span class="field">All fields</span>AAUP resolution on AI and academic labor <span class="cite">(June 2026)</span></p>
+              <p class="case"><span class="field">All fields</span>AAUP resolved that AI at work should be subject to bargaining <span class="cite">(June 2026)</span></p>
               <p class="case"><span class="field">Qualitative research</span>419 researchers reject AI for interpretive analysis <span class="cite">(December 2025)</span></p>
             </div>
           </div>
         </div>
         <aside class="notes">
+          <p><strong>Citations</strong></p>
+          <ul>
+            <li><strong>Noga Alon:</strong> Konstantin Kakaes, "Why the Legendary Erdős Problems Are Falling to AI," Quanta, August 3, 2026. <a href="https://www.quantamagazine.org/why-the-legendary-erdos-problems-are-falling-to-ai-20260803/" target="_blank" rel="noopener">https://www.quantamagazine.org/why-the-legendary-erdos-problems-are-falling-to-ai-20260803/</a></li>
+            <li><strong>Geometers on thesis problems:</strong> "Recommendations on the use of AI for PhD students and supervisors," Proofs and Prompts, October 19, 2026. <a href="https://proofsandprompts.com/2026/10/19/recommendations-on-the-use-of-ai-for-phd-students-and-supervisors/" target="_blank" rel="noopener">https://proofsandprompts.com/2026/10/19/recommendations-on-the-use-of-ai-for-phd-students-and-supervisors/</a></li>
+            <li><strong>Alpöge and Buckmaster:</strong> paper and Lean files, November 20, 2026. <a href="https://github.com/tristanbuckmaster/navier-stokes" target="_blank" rel="noopener">https://github.com/tristanbuckmaster/navier-stokes</a></li>
+            <li><strong>Herculaneum scroll:</strong> PHerc. 1667. Archaeology Magazine, June 29, 2026. <a href="https://archaeology.org/news/2026/06/29/entire-carbonized-herculaneum-scroll-virtually-unwrapped/" target="_blank" rel="noopener">https://archaeology.org/news/2026/06/29/entire-carbonized-herculaneum-scroll-virtually-unwrapped/</a></li>
+            <li><strong>Readable Riemann proof:</strong> Anurag Sahay, Will Sawin, and Lior Silberman, "G.R.H. Polymath," Terence Tao's blog, November 24, 2026. <a href="https://terrytao.wordpress.com/2026/11/24/g-r-h-polymath/" target="_blank" rel="noopener">https://terrytao.wordpress.com/2026/11/24/g-r-h-polymath/</a></li>
+            <li><strong>The leading journal:</strong> Philosophy &amp; Public Affairs. Justin Weinberg, Daily Nous, August 24, 2026. <a href="https://dailynous.com/2026/08/24/after-experiment-journal-decides-to-prohibit-ai-authored-content/" target="_blank" rel="noopener">https://dailynous.com/2026/08/24/after-experiment-journal-decides-to-prohibit-ai-authored-content/</a></li>
+            <li><strong>AAUP:</strong> "Taking Control of AI and Technology," as passed, June 2026. <a href="https://www.aaup.org/sites/default/files/2026-06/Council-Proposal-2026-Final-As-Passed_0.pdf" target="_blank" rel="noopener">https://www.aaup.org/sites/default/files/2026-06/Council-Proposal-2026-Final-As-Passed_0.pdf</a></li>
+            <li><strong>419 researchers:</strong> Tanisha Jowsey, Virginia Braun, Victoria Clarke, Deborah Lupton, and Michelle Fine, "We Reject the Use of Generative Artificial Intelligence for Reflexive Qualitative Research," Qualitative Inquiry 32(10), 931–935, published online December 17, 2025. <a href="https://doi.org/10.1177/10778004251401851" target="_blank" rel="noopener">https://doi.org/10.1177/10778004251401851</a></li>
+            <li><strong>Suvrat Raju:</strong> Ars Technica, November 25, 2026. <a href="https://arstechnica.com/ai/2026/11/ai-can-do-the-calculations-physicists-are-figuring-out-what-comes-next/" target="_blank" rel="noopener">https://arstechnica.com/ai/2026/11/ai-can-do-the-calculations-physicists-are-figuring-out-what-comes-next/</a></li>
+            <li><strong>Clay statement:</strong> Clay Mathematics Institute, December 4, 2026. <a href="https://www.claymath.org/news/millennium-prize-problems-update/" target="_blank" rel="noopener">https://www.claymath.org/news/millennium-prize-problems-update/</a></li>
+            <li><strong>Jeremy Avigad:</strong> "The Future of Mathematics," Terence Tao's blog, October 5, 2026. <a href="https://terrytao.wordpress.com/2026/10/05/the-future-of-mathematics/" target="_blank" rel="noopener">https://terrytao.wordpress.com/2026/10/05/the-future-of-mathematics/</a></li>
+            <li><strong>SAIR challenge:</strong> Terence Tao's blog, December 4, 2026. <a href="https://terrytao.wordpress.com/2026/12/04/new-sair-competition-the-understanding-challenge/" target="_blank" rel="noopener">https://terrytao.wordpress.com/2026/12/04/new-sair-competition-the-understanding-challenge/</a></li>
+          </ul>
           <p>Scholars have responded in public in four ways this year. Most of the cases come from mathematicians because AI companies published results in mathematics first.</p>
           <p>Alon is at Princeton and estimates that he solved a few dozen Erdős problems over his career. He told Quanta, "Once AI started to solve them, there is no point anymore." Erdős problems are a long list of open questions that Paul Erdős left, and Thomas Bloom tracks them at erdosproblems.com. In October 2026, 36 symplectic geometers published recommendations for PhD students and supervisors on the blog Proofs and Prompts. They tell supervisors that a problem they assign might be quickly solvable by AI and should be checked for that, the way it would be checked against the recent literature. They tell students to expect more open-ended topics. In physics, Suvrat Raju in Bengaluru told Ars Technica in November about not taking new PhD students until it is clearer what their futures might look like.</p>
-          <p>Alpöge and Buckmaster's Navier–Stokes proof has no external force term, and Matei Coiculescu joined them on a companion paper on the Euler equations, arXiv 2611.26772. The Next Web reports that they used Claude and OpenAI's Codex, and nobody outside has checked either result yet. Jeremy Avigad, who directs the Institute for Computer-Aided Reasoning in Mathematics at Carnegie Mellon, made the general case for the choice Alpöge and Buckmaster made. Terence Tao published Avigad's essay "The Future of Mathematics" as a guest post on October 5, and Avigad gives solving harder problems as the first of his three answers. In classics, the Vesuvius Challenge announced in June 2026 that PHerc. 1667, a scroll burned at Herculaneum in A.D. 79, had been scanned, unrolled on a computer, and read from end to end. Papyrologists think it is a Stoic work on ethics. Earlier attempts to open it by hand destroyed more than half of it.</p>
-          <p>On December 4, Clay called Alpöge's announcement "a moment of enormous historic significance" and wrote that the path to rigorous human understanding will be "arduous." Clay did not restate the prize rules and said the principles behind them remain valid. On its rules page, Clay lists publication in a qualifying outlet, at least two years, and general acceptance in the mathematics community. Mathematicians have started two efforts toward a proof people can understand. Anurag Sahay, Will Sawin, and Lior Silberman proposed the Polymath project in a guest post on Terence Tao's blog. Tao chairs the board of the SAIR Foundation. In SAIR's challenge, teams pick a result whose proof is poorly understood, find the key idea, and explain it in a 15-minute video for mathematicians in other fields. SAIR opens registration on December 10 and releases results on March 31. In philosophy, Philosophy &amp; Public Affairs published a largely AI-written article in August 2026 as an experiment, then barred papers substantially written by AI. Its editors still encourage authors to use AI in their research, and authors have to describe how they used it.</p>
+          <p>Alpöge and Buckmaster's Navier–Stokes proof has no external force term, and Matei Coiculescu joined them on a companion paper on the Euler equations, arXiv 2611.26772. The Next Web reports that they used Claude and OpenAI's Codex, and nobody outside had checked either result when I last looked. Their repository says one piece is not posted yet: a file of numerical data that the proof relies on, and the computation that checks it. Jeremy Avigad, who directs the Institute for Computer-Aided Reasoning in Mathematics at Carnegie Mellon, made the general case for the choice Alpöge and Buckmaster made. Terence Tao published Avigad's essay "The Future of Mathematics" as a guest post on October 5, and Avigad gives solving harder problems as the first of his three answers. In classics, the Vesuvius Challenge announced in June 2026 that PHerc. 1667, a scroll burned at Herculaneum in A.D. 79, had been scanned, unrolled on a computer, and read from end to end. Papyrologists think it is a Stoic work on ethics. Earlier attempts to open it by hand destroyed more than half of it.</p>
+          <p>On December 4, Clay called Alpöge's announcement "a moment of enormous historic significance" and wrote that the path to rigorous human understanding will be "arduous." Clay did not restate the prize rules and said the principles behind them remain valid. On its rules page, Clay lists publication in a qualifying outlet, at least two years, and general acceptance in the mathematics community. Mathematicians have started two efforts toward a proof people can understand. Anurag Sahay, Will Sawin, and Lior Silberman proposed the Polymath project in a guest post on Terence Tao's blog. Tao chairs the board of the SAIR Foundation. In SAIR's challenge, teams pick a result whose proof is poorly understood, find the key idea, and explain it in a 15-minute video for mathematicians in other fields. SAIR opened registration on December 10 and releases results on March 31. In philosophy, Philosophy &amp; Public Affairs published a largely AI-written article in August 2026 as an experiment, then barred papers substantially written by AI. Its editors still encourage authors to use AI in their research, and authors have to describe how they used it.</p>
           <p>Delegates approved resolution 5, "Taking Control of AI and Technology," at the AAUP's Biennial Meeting in June 2026. They also resolved that AI use affecting working conditions should be subject to collective bargaining and that faculty, staff, and students should have oversight bodies with authority over procurement. The resolution's full phrase is "de-skilling, replace, or devalue academic labor." In Qualitative Inquiry, 419 qualitative researchers from 32 countries rejected generative AI for reflexive qualitative research. They argue that the analysis needs a human researcher, and they also object on grounds of social and environmental justice.</p>
         </aside>
       </section>
 
-      <!-- 13 to 15 · WALL OF CHARTS -->
+      <!-- 14 to 16 · WALL OF CHARTS -->
       <section id="wall-1" aria-label="AI capability charts, 1 of 3">
         <h2>A bunch of charts</h2>
         <div class="wall wall-4">
@@ -330,6 +403,15 @@
           <img src="img/charts/anthropic-future-paths.png" alt="Anthropic chart: future paths">
         </div>
         <p class="src">Charts: Our World in Data, The Economist, METR, Anthropic (December 10, 2026)</p>
+        <aside class="notes">
+          <p><strong>Citations</strong></p>
+          <ul>
+            <li><strong>Chess:</strong> Our World in Data. <a href="https://ourworldindata.org/grapher/computer-chess-ability" target="_blank" rel="noopener">https://ourworldindata.org/grapher/computer-chess-ability</a></li>
+            <li><strong>The Economist chart:</strong> The Economist, as reproduced at Defenses in Depth. I don't have the original article.</li>
+            <li><strong>Time horizons:</strong> METR, November 20, 2026, redrawn from its data. <a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/" target="_blank" rel="noopener">https://metr.org/blog/2026-11-20-q4-2026-capability-update/</a></li>
+            <li><strong>Possible future paths:</strong> Anthropic, December 10, 2026. <a href="https://www.anthropic.com/research/acceleration-in-ai-capabilities" target="_blank" rel="noopener">https://www.anthropic.com/research/acceleration-in-ai-capabilities</a></li>
+          </ul>
+        </aside>
       </section>
 
       <section id="wall-2" aria-label="AI capability charts, 2 of 3">
@@ -344,6 +426,17 @@
           <img src="img/charts/aisi-software.png" alt="UK AI Security Institute chart: software">
         </div>
         <p class="src">Charts: Our World in Data, Epoch AI, UK AI Security Institute, Anthropic</p>
+        <aside class="notes">
+          <p><strong>Citations</strong></p>
+          <ul>
+            <li><strong>FrontierMath:</strong> Our World in Data. <a href="https://ourworldindata.org/grapher/ai-frontiermath-over-time" target="_blank" rel="noopener">https://ourworldindata.org/grapher/ai-frontiermath-over-time</a></li>
+            <li><strong>Learning from practice:</strong> Epoch AI. <a href="https://epoch.ai/data-insights/ebr-bench-learning-from-practice" target="_blank" rel="noopener">https://epoch.ai/data-insights/ebr-bench-learning-from-practice</a></li>
+            <li><strong>Length of cybersecurity tasks:</strong> UK AI Security Institute. <a href="https://www.aisi.gov.uk/blog/how-fast-is-autonomous-ai-cyber-capability-advancing" target="_blank" rel="noopener">https://www.aisi.gov.uk/blog/how-fast-is-autonomous-ai-cyber-capability-advancing</a></li>
+            <li><strong>Claude's next step against the researcher's, and code per person:</strong> Anthropic. <a href="https://www.anthropic.com/institute/recursive-self-improvement" target="_blank" rel="noopener">https://www.anthropic.com/institute/recursive-self-improvement</a></li>
+            <li><strong>Anthropic and OpenAI compared:</strong> Anthropic. <a href="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier" target="_blank" rel="noopener">https://www.anthropic.com/research/measuring-capabilities-pacing-frontier</a></li>
+            <li><strong>PhD-level tests, and software tasks:</strong> UK AI Security Institute, Frontier AI Trends Report. <a href="https://www.aisi.gov.uk/frontier-ai-trends-report" target="_blank" rel="noopener">https://www.aisi.gov.uk/frontier-ai-trends-report</a></li>
+          </ul>
+        </aside>
       </section>
 
       <section id="wall-3" aria-label="AI capability charts, 3 of 3">
@@ -362,9 +455,21 @@
           <img src="img/charts/anthropic-on-openai-loss.png" alt="Anthropic chart of OpenAI's pretraining loss over time">
         </div>
         <p class="src">Charts: Stanford AI Index, Anthropic, UK AI Security Institute, Epoch AI, Our World in Data</p>
+        <aside class="notes">
+          <p><strong>Citations</strong></p>
+          <ul>
+            <li><strong>GPQA, Cybench, and OSWorld:</strong> Stanford AI Index 2026, Figures 2.4.2, 2.6.5, and 2.6.2. <a href="https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_2_technical.pdf" target="_blank" rel="noopener">https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_2_technical.pdf</a></li>
+            <li><strong>Arena, and AI against human performance:</strong> Stanford AI Index 2026, via MIT Technology Review, April 13, 2026. <a href="https://www.technologyreview.com/2026/04/13/1135675/want-to-understand-the-current-state-of-ai-check-out-these-charts/" target="_blank" rel="noopener">https://www.technologyreview.com/2026/04/13/1135675/want-to-understand-the-current-state-of-ai-check-out-these-charts/</a></li>
+            <li><strong>Session success:</strong> Anthropic. <a href="https://www.anthropic.com/institute/recursive-self-improvement" target="_blank" rel="noopener">https://www.anthropic.com/institute/recursive-self-improvement</a></li>
+            <li><strong>Lab protocols and self-replication:</strong> UK AI Security Institute, Frontier AI Trends Report. <a href="https://www.aisi.gov.uk/frontier-ai-trends-report" target="_blank" rel="noopener">https://www.aisi.gov.uk/frontier-ai-trends-report</a></li>
+            <li><strong>Capability trend:</strong> Epoch AI. <a href="https://epoch.ai/data-insights/eci-frontier-trend" target="_blank" rel="noopener">https://epoch.ai/data-insights/eci-frontier-trend</a></li>
+            <li><strong>Test scores:</strong> Our World in Data. <a href="https://ourworldindata.org/grapher/test-scores-ai-capabilities-relative-human-performance" target="_blank" rel="noopener">https://ourworldindata.org/grapher/test-scores-ai-capabilities-relative-human-performance</a></li>
+            <li><strong>Pretraining loss, both charts:</strong> Anthropic; one plots OpenAI's data. <a href="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier" target="_blank" rel="noopener">https://www.anthropic.com/research/measuring-capabilities-pacing-frontier</a></li>
+          </ul>
+        </aside>
       </section>
 
-      <!-- 18 · KNOWLEDGE COMMONS -->
+      <!-- 17 · KNOWLEDGE COMMONS -->
       <section id="commons">
         <h2>Enclosing the knowledge commons</h2>
         <div class="content">
@@ -376,9 +481,21 @@
             <li>Dependence on a few companies</li>
           </ul>
         </div>
+        <aside class="notes">
+          <p><strong>Citations</strong></p>
+          <ul>
+            <li><strong>Trained on public scholarship:</strong> OpenAI says only that GPT-5 was trained on "information that is publicly available on the internet," licensed data, and what users provide. Quoted by Open Future. I have no source that names scholarship. <a href="https://openfuture.eu/blog/5-3-3-0-transparency/" target="_blank" rel="noopener">https://openfuture.eu/blog/5-3-3-0-transparency/</a></li>
+            <li><strong>Best models kept private:</strong> OpenAI's Navier–Stokes proof came from "an internal model". <a href="https://openai.com/index/navier-stokes-solution/" target="_blank" rel="noopener">https://openai.com/index/navier-stokes-solution/</a></li>
+            <li><strong>Another private model:</strong> Anthropic's zeta result came from "an unreleased research version of Claude". <a href="https://www.anthropic.com/research/riemann-zeta" target="_blank" rel="noopener">https://www.anthropic.com/research/riemann-zeta</a></li>
+            <li><strong>Results nobody else can repeat:</strong> Anthropic and OpenAI on cryptography, December 5, 2026: "not publishing our methods". <a href="https://www.anthropic.com/news/joint-statement-cryptography" target="_blank" rel="noopener">https://www.anthropic.com/news/joint-statement-cryptography</a></li>
+            <li><strong>Companies disclose less:</strong> Stanford's Foundation Model Transparency Index fell from 58 to about 41 out of 100, December 2025. <a href="https://crfm.stanford.edu/fmti/December-2025" target="_blank" rel="noopener">https://crfm.stanford.edu/fmti/December-2025</a></li>
+            <li><strong>Our unpublished thinking:</strong> the same GPT-5 passage says training data includes information that users provide. CUNY's or a vendor's terms may rule this out. <a href="https://openfuture.eu/blog/5-3-3-0-transparency/" target="_blank" rel="noopener">https://openfuture.eu/blog/5-3-3-0-transparency/</a></li>
+            <li><strong>Dependence on a few companies:</strong> industry made 93 of 102 notable models in 2025. Stanford AI Index 2026, chapter 1. <a href="https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_1_research_development.pdf" target="_blank" rel="noopener">https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_1_research_development.pdf</a></li>
+          </ul>
+        </aside>
       </section>
 
-      <!-- 19 · PUBLIC AI -->
+      <!-- 18 · PUBLIC AI -->
       <section id="public-ai">
         <div style="align-items: center; display: flex; justify-content: space-between;">
           <h2>Public AI</h2>
@@ -392,9 +509,18 @@
             <li>Asking departments and funders for support</li>
           </ul>
         </div>
+        <aside class="notes">
+          <p><strong>Citations</strong></p>
+          <ul>
+            <li><strong>CUNY AI Lab:</strong> "Running the CUNY AI Lab on Open Weights". <a href="https://ailab.gc.cuny.edu/blog/running-on-open-weights/" target="_blank" rel="noopener">https://ailab.gc.cuny.edu/blog/running-on-open-weights/</a></li>
+            <li><strong>Empire AI:</strong> Governor Hochul's announcement, August 5, 2026: a $40 million system. <a href="https://www.governor.ny.gov/news/governor-hochul-announces-empire-ai-beta-fully-online-federal-government-takes-inspiration-new" target="_blank" rel="noopener">https://www.governor.ny.gov/news/governor-hochul-announces-empire-ai-beta-fully-online-federal-government-takes-inspiration-new</a></li>
+            <li><strong>How far behind open models are:</strong> about four months. Epoch AI. <a href="https://epoch.ai/data-insights/open-closed-eci-gap" target="_blank" rel="noopener">https://epoch.ai/data-insights/open-closed-eci-gap</a></li>
+            <li><strong>Models that scholars build together:</strong> this is a proposal, so there is no citation. The nearest example is Olmo, from the nonprofit Ai2, which publishes its data and code. <a href="https://allenai.org/olmo" target="_blank" rel="noopener">https://allenai.org/olmo</a></li>
+          </ul>
+        </aside>
       </section>
 
-      <!-- 20 · SOURCES -->
+      <!-- 19 · SOURCES -->
       <section>
         <h2>Sources</h2>
         <div class="sources" id="sources">
@@ -402,8 +528,7 @@
           <p>DeepSeek-AI, "DeepSeek-R1 incentivizes reasoning in LLMs through reinforcement learning," Nature 645, 2025. Jason Wei, "Asymmetry of verification and verifier's rule," July 15, 2025. Andrej Karpathy on verifiability, November 16, 2025.</p>
           <p>Alessandro Masullo, The Music of the Primes, manuscript, November 20, 2026.</p>
           <p>Clay Mathematics Institute, statement on the Millennium Prize Problems, December 4, 2026.</p>
-          <p>OpenAI announcements, September 8 and October 26, 2026. Levent Alpöge and Tristan Buckmaster, Navier–Stokes preprint, November 20, 2026, and, with Matei Coiculescu, arXiv:2611.26772.</p>
-          <p>Guevara, Lupsasca, Skinner, Strominger, and Weil, arXiv:2602.12176, 2026.</p>
+          <p>OpenAI announcements, September 8 and October 26, 2026. Levent Alpöge and Tristan Buckmaster, Navier–Stokes preprint, November 20, 2026; companion paper, arXiv:2611.26772.</p>
           <p>Konstantin Kakaes, "Why the Legendary Erdős Problems Are Falling to AI," Quanta, August 3, 2026, and Quanta's weekly math and AI dispatch, October 29 to December 3, quoting Ben Green.</p>
           <p>A. Abbondandolo et al., "Recommendations on the Use of AI for PhD Students and Supervisors," Proofs and Prompts, October 19, 2026.</p>
           <p>Terence Tao's blog, 2026: Jeremy Avigad, "The Future of Mathematics," October 5; Sahay, Sawin, and Silberman, "G.R.H. Polymath," November 24; Tao, "New SAIR competition," December 4.</p>
@@ -415,9 +540,12 @@
           <p>Kyle Siler, "The diffusion of large language models in published academic articles," PNAS, May 2026, doi:10.1073/pnas.2605754123.</p>
           <p>Société Mathématique de France, notice on the temporary closing of submissions at probability journals, October 19, 2026.</p>
           <p>Claudine Gartenberg et al., "More Versus Better: Artificial Intelligence, Incentives, and the Emerging Crisis in Peer Review," Organization Science, April 2026, doi:10.1287/orsc.2026.ed.v37.n3.</p>
-          <p>METR, Q4 2026 capability update, November 20, 2026, and assessment of Anthropic, November 5, 2026.</p>
-          <p>Tejal Patwardhan et al., "GDPval: Evaluating AI Model Performance on Real-World Economically Valuable Tasks," arXiv:2510.04374, October 2025.</p>
-          <p>Qianyue Hao, Fengli Xu, Yong Li, and James Evans, "Artificial intelligence tools expand scientists' impact but contract science's focus," Nature, 2026, doi:10.1038/s41586-025-09922-y.</p>
+          <p>Mark Humphries, "GPT 6.2 Astra Solves a Historical Mystery," Generative History, November 24, 2026.</p>
+          <p>James L. Zainaldin et al., "Evaluating LLM-Based Translation of a Low-Resource Technical Language," arXiv:2602.24119, 2026.</p>
+          <p>Graham Straus and Andy Hall, "How Accurately Did Claude Code Replicate and Extend a Published Political Science Paper?" January 9, 2026.</p>
+          <p>Thomas Lyttelton, Maxim Massenkoff, and Nathan Wilmers, "Coding agents in the social sciences," Anthropic Institute Working Paper 2026-03, December 2026.</p>
+          <p>Blacklight, "Hundreds of papers report randomly generated numbers as data," December 10, 2026. David Baker, "Statement on Blacklight findings," Institute for Protein Design, December 12 and 14, 2026. STAT, December 14, 2026.</p>
+          <p>METR, Q4 2026 capability update, November 20, 2026.</p>
           <p>The dissertation run: Claude Code, October 5, 2026, on 23 public dissertations from CUNY Academic Works (slides 8 and 9).</p>
         </div>
       </section>
