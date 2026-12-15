@@ -22,7 +22,7 @@
   }
   const commas = n => n.toLocaleString('en-US');
 
-  // ---------- slide 11: arXiv submissions by month
+  // ---------- slide 14: arXiv submissions by month
   (function buildArxiv() {
     const svg = $('#arxiv-chart');
     if (!svg) return;
@@ -49,7 +49,7 @@
     });
   })();
 
-  // ---------- slide 14: METR's points by release date, its trend, and the trend extended
+  // ---------- slide 11: METR's points by release date, its trend, and the trend extended
   (function buildHorizon() {
     const svg = $('#horizon-chart');
     if (!svg || !D.metr) return;
@@ -150,7 +150,7 @@
   Reveal.on('ready', e => show(e.currentSlide));
   Reveal.on('slidechanged', e => show(e.currentSlide));
 
-  // The step-through on slide 8 forwards arrow and page keys, so the deck keeps
+  // The step-through on slide 7 forwards arrow and page keys, so the deck keeps
   // advancing after a click inside it.
   window.addEventListener('message', e => {
     const k = e.data && e.data.replayKey;
@@ -159,7 +159,7 @@
   });
 })();
 
-// Slides 14 to 16: click a chart to fill the screen. A click or any key closes it.
+// Slides 11 to 13: click a chart to fill the screen. A click or any key closes it.
 (function () {
   const overlay = document.createElement('div');
   overlay.className = 'chart-zoom';

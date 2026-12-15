@@ -32,6 +32,7 @@
             <li><p style="font-size: 24pt;">Verifiability</p></li>
             <li><p style="font-size: 24pt;">Other fields</p></li>
             <li><p style="font-size: 24pt;">A bunch of charts</p></li>
+            <li><p style="font-size: 24pt;">Scholarly communication</p></li>
             <li><p style="font-size: 24pt;">Public AI</p></li>
           </ol>
         </div>
@@ -43,7 +44,7 @@
             <li><strong>Navier–Stokes with no external force:</strong> Alpöge and Buckmaster, November 20, 2026. <a href="https://github.com/tristanbuckmaster/navier-stokes" target="_blank" rel="noopener">https://github.com/tristanbuckmaster/navier-stokes</a></li>
             <li><strong>Riemann proof certified:</strong> Lean FRO and Mathlib Initiative, November 21, 2026. <a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/" target="_blank" rel="noopener">https://leanprover-community.github.io/blog/posts/riemann-hypothesis/</a></li>
           </ul>
-          <p>Hi, I'm Stephen Zweibel. I'm the digital scholarship librarian, and I'm the co-founder of the CUNY AI Lab. I want to talk to you about how these things work, what they do in verifiable domains, some discussion of other fields, and a bit about where this might be heading. Pujals and Terilla have just covered the mathematics. I am a librarian, and I am reporting what mathematicians and institutions have said about the proofs. On September 8, OpenAI announced a blow-up for Navier–Stokes with an external force. On October 26, OpenAI announced an existence proof for four-dimensional Yang–Mills theory, checked in Lean. A committee chaired by David Gross, which OpenAI named in its own announcement, said on November 9 that OpenAI proved existence and did not prove a mass gap. On November 20, Levent Alpöge of Anthropic and Tristan Buckmaster of NYU posted a Navier–Stokes blow-up with no external force, in 79 pages and about 600,000 lines of Lean. Nobody outside has checked it yet. Also on November 20, Alpöge released a proof of the Riemann Hypothesis that he wrote with Claude. It is 17 million lines of Lean, and the Lean FRO and the Mathlib Initiative certified it on November 21. OpenAI and Anthropic are the sources for several of the fall's results, and both companies sell AI systems. I use coding agents every day.</p>
+          <p>Hi, I'm Stephen Zweibel. I'm the digital scholarship librarian, and I'm the co-founder of the CUNY AI Lab. I want to talk to you about how these things work, what they do in verifiable domains, some discussion of other fields, what is happening to scholarly communication, and a bit about where this might be heading. Pujals and Terilla have just covered the mathematics. I am a librarian, and I am reporting what mathematicians and institutions have said about the proofs. On September 8, OpenAI announced a blow-up for Navier–Stokes with an external force. On October 26, OpenAI announced an existence proof for four-dimensional Yang–Mills theory, checked in Lean. A committee chaired by David Gross, which OpenAI named in its own announcement, said on November 9 that OpenAI proved existence and did not prove a mass gap. On November 20, Levent Alpöge of Anthropic and Tristan Buckmaster of NYU posted a Navier–Stokes blow-up with no external force, in 79 pages and about 600,000 lines of Lean. Nobody outside has checked it yet. Also on November 20, Alpöge released a proof of the Riemann Hypothesis that he wrote with Claude. It is 17 million lines of Lean, and the Lean FRO and the Mathlib Initiative certified it on November 21. OpenAI and Anthropic are the sources for several of the fall's results, and both companies sell AI systems. I use coding agents every day.</p>
         </aside>
       </section>
 
@@ -152,32 +153,7 @@
         </aside>
       </section>
 
-      <!-- 5 · VERIFIABILITY -->
-      <section>
-        <h2>Verifiability</h2>
-        <div class="content">
-          <p class="lead">In math, researchers can leave AI running unattended against an answer key or a proof checker</p>
-          <ul class="cues after-lead">
-            <li>DeepSeek trained its model on math problems that came with an answer key <span class="cite">(Nature, 2025)</span></li>
-            <li>A program called Lean checked all 17 million lines of the Riemann proof, roughly 200 days of reading for a person</li>
-          </ul>
-        </div>
-        <aside class="notes">
-          <p><strong>Citations</strong></p>
-          <ul>
-            <li><strong>DeepSeek and answer keys:</strong> DeepSeek-AI, "DeepSeek-R1 incentivizes reasoning in LLMs through reinforcement learning," Nature 645, 633–638, 2025. <a href="https://doi.org/10.1038/s41586-025-09422-z" target="_blank" rel="noopener">https://doi.org/10.1038/s41586-025-09422-z</a></li>
-            <li><strong>17 million lines:</strong> Lean FRO and Mathlib Initiative, November 21, 2026. <a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/" target="_blank" rel="noopener">https://leanprover-community.github.io/blog/posts/riemann-hypothesis/</a></li>
-            <li><strong>200 days of reading:</strong> my arithmetic: 17,374,215 lines at one line a second, without stopping.</li>
-            <li><strong>Verifier's rule:</strong> Jason Wei, July 15, 2025. <a href="https://www.jasonwei.net/blog/asymmetry-of-verification-and-verifiers-law" target="_blank" rel="noopener">https://www.jasonwei.net/blog/asymmetry-of-verification-and-verifiers-law</a></li>
-            <li><strong>Verifiability:</strong> Andrej Karpathy, November 2025. <a href="https://karpathy.bearblog.dev/verifiability/" target="_blank" rel="noopener">https://karpathy.bearblog.dev/verifiability/</a></li>
-            <li><strong>Nobody can explain the strategy yet:</strong> Ben Green, "Unnatural Maths," London Review of Books blog, December 2026. <a href="https://www.lrb.co.uk/blog/2026/december/unnatural-maths" target="_blank" rel="noopener">https://www.lrb.co.uk/blog/2026/december/unnatural-maths</a></li>
-            <li><strong>Masullo's proof, being checked in Lean:</strong> volunteers' repository. <a href="https://github.com/mccorvie/riemann-masullo" target="_blank" rel="noopener">https://github.com/mccorvie/riemann-masullo</a></li>
-          </ul>
-          <p>Researchers used AI to settle old problems in mathematics before other fields because a program can check a mathematical answer. Companies train a model by giving it a problem, checking the answer it writes, and adjusting the model toward answers that pass. When a program does the checking, a company can repeat the cycle over and over with no person grading the answers. DeepSeek described its version in Nature in 2025. On math problems with one right answer, a program compared the model's final answer with the right one. In 2025 the AI researcher Jason Wei proposed what he calls verifier's rule, that the easier it is to check answers to a task, the easier it is to train AI to do the task. Andrej Karpathy made the same point in November 2025. Mathematicians can check whole proofs with a program too. Lean is a proof assistant, a program that accepts a proof only if every step follows. Levent Alpöge of Anthropic, working with Claude, released a proof of the Riemann Hypothesis on November 20 as 17,374,215 lines of Lean, and the Lean FRO and the Mathlib Initiative certified it the next day. A person reading one line a second without stopping would need about 200 days. Ben Green of Oxford wrote in the London Review of Books that he does not believe any mathematician could yet give a coherent colloquium talk on even the broad strategy. Two shorter versions were published on November 25, at 477,124 lines and 112,827 lines. Separately, on November 20, Ravi Vakil, the president of the American Mathematical Society, posted a 940-page manuscript by Alessandro Masullo. Masullo wrote his proposed proof without AI, and Brian Conrad has been reviewing it for months. About 90 volunteers have been writing it in Lean to check it, and nobody has confirmed it yet.</p>
-        </aside>
-      </section>
-
-      <!-- 6 · RUBRIC -->
+      <!-- 5 · RUBRIC -->
       <section id="rubric">
         <h2>The participatory-research rubric</h2>
         <p class="rubric-lead">We have 23 psychology dissertations. Which ones were participatory research?</p>
@@ -199,7 +175,7 @@
         </aside>
       </section>
 
-      <!-- 7 · SETUP AND PROMPT -->
+      <!-- 6 · SETUP AND PROMPT -->
       <section id="start-run">
         <h2>Demo setup: dissertations, rubric, and prompt</h2>
         <div class="content">
@@ -231,7 +207,7 @@
         </aside>
       </section>
 
-      <!-- 8 · WHAT THE AGENT DID -->
+      <!-- 7 · WHAT THE AGENT DID -->
       <section id="agent-steps">
         <h2>What the agent did during the run</h2>
         <div class="content" style="justify-content: flex-start; margin-top: 18px;">
@@ -243,7 +219,7 @@
         </aside>
       </section>
 
-      <!-- 9 · RESULTS -->
+      <!-- 8 · RESULTS -->
       <section id="back-to-run">
         <h2>Results</h2>
         <div class="content">
@@ -265,7 +241,32 @@
             <li><strong>Marked Review:</strong> Monique Antoinette Guishard, "Nepantla and Ubuntu Ethics Para Nosotros: Beyond Scrupulous Adherence Toward Threshold Perspectives of Participatory/Collaborative Research Ethics," 2015. <a href="https://academicworks.cuny.edu/gc_etds/957" target="_blank" rel="noopener">https://academicworks.cuny.edu/gc_etds/957</a></li>
             <li><strong>The Hungary dissertation:</strong> Éva Tessza Udvarhelyi, "(In)Justice on the Streets: The Long Housing Crisis in Hungary from Above and Below," 2013. <a href="https://academicworks.cuny.edu/gc_etds/1976" target="_blank" rel="noopener">https://academicworks.cuny.edu/gc_etds/1976</a></li>
           </ul>
-          <p>The agent did a good job. I did not ask it to check its quotations. It wrote a script that compared every quotation with the text of the PDF page it had cited, and it ran the script itself. One comparison failed at first because a word was hyphenated across a line break, and the agent fixed its check and ran it again. In its final report it listed seven close calls for me to look at: the two it marked Review, four Includes where the community's role was limited, and the Hungary dissertation, gc_etds-1976. In the Hungary dissertation the author reports a participatory project, co-coordinated with homeless researchers, in Chapter 6, and the other chapters are historical and policy analysis, and the agent marked it Include. In the math example, Lean checked the entire proof. Here a script could check that the quotations are on their pages. I had no program to check the decisions themselves, or to find a relevant passage the agent passed over in the seven dissertations it excluded. Reading a sample of the decisions against the dissertations is the inter-rater check you already know. In my course, students doing the dataset project will have another person review a sample of the decisions. One of the two it marked Review is a 2015 dissertation whose author calls the members of the Bronx Community Research Review Board "my colleagues, co-researchers and teachers." The methods section describes a focus group, fourteen months of observation, and permission to copy the board's documents.</p>
+          <p>The agent did a good job. I did not ask it to check its quotations. It wrote a script that compared every quotation with the text of the PDF page it had cited, and it ran the script itself. One comparison failed at first because a word was hyphenated across a line break, and the agent fixed its check and ran it again. In its final report it listed seven close calls for me to look at: the two it marked Review, four Includes where the community's role was limited, and the Hungary dissertation, gc_etds-1976. In the Hungary dissertation the author reports a participatory project, co-coordinated with homeless researchers, in Chapter 6, and the other chapters are historical and policy analysis, and the agent marked it Include. A script could check that the quotations are on their pages. I had no program to check the decisions themselves, or to find a relevant passage the agent passed over in the seven dissertations it excluded. Reading a sample of the decisions against the dissertations is the inter-rater check you already know. In my course, students doing the dataset project will have another person review a sample of the decisions. One of the two it marked Review is a 2015 dissertation whose author calls the members of the Bronx Community Research Review Board "my colleagues, co-researchers and teachers." The methods section describes a focus group, fourteen months of observation, and permission to copy the board's documents.</p>
+        </aside>
+      </section>
+
+      <!-- 9 · VERIFIABILITY -->
+      <section>
+        <h2>Verifiability</h2>
+        <div class="content">
+          <p class="lead">In math, researchers can leave AI running unattended against an answer key or a proof checker</p>
+          <ul class="cues after-lead">
+            <li>DeepSeek trained its model on math problems that came with an answer key <span class="cite">(Nature, 2025)</span></li>
+            <li>A program called Lean checked all 17 million lines of the Riemann proof, roughly 200 days of reading for a person</li>
+          </ul>
+        </div>
+        <aside class="notes">
+          <p><strong>Citations</strong></p>
+          <ul>
+            <li><strong>DeepSeek and answer keys:</strong> DeepSeek-AI, "DeepSeek-R1 incentivizes reasoning in LLMs through reinforcement learning," Nature 645, 633–638, 2025. <a href="https://doi.org/10.1038/s41586-025-09422-z" target="_blank" rel="noopener">https://doi.org/10.1038/s41586-025-09422-z</a></li>
+            <li><strong>17 million lines:</strong> Lean FRO and Mathlib Initiative, November 21, 2026. <a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/" target="_blank" rel="noopener">https://leanprover-community.github.io/blog/posts/riemann-hypothesis/</a></li>
+            <li><strong>200 days of reading:</strong> my arithmetic: 17,374,215 lines at one line a second, without stopping.</li>
+            <li><strong>Verifier's rule:</strong> Jason Wei, July 15, 2025. <a href="https://www.jasonwei.net/blog/asymmetry-of-verification-and-verifiers-law" target="_blank" rel="noopener">https://www.jasonwei.net/blog/asymmetry-of-verification-and-verifiers-law</a></li>
+            <li><strong>Verifiability:</strong> Andrej Karpathy, November 2025. <a href="https://karpathy.bearblog.dev/verifiability/" target="_blank" rel="noopener">https://karpathy.bearblog.dev/verifiability/</a></li>
+            <li><strong>Nobody can explain the strategy yet:</strong> Ben Green, "Unnatural Maths," London Review of Books blog, December 2026. <a href="https://www.lrb.co.uk/blog/2026/december/unnatural-maths" target="_blank" rel="noopener">https://www.lrb.co.uk/blog/2026/december/unnatural-maths</a></li>
+            <li><strong>Masullo's proof, being checked in Lean:</strong> volunteers' repository. <a href="https://github.com/mccorvie/riemann-masullo" target="_blank" rel="noopener">https://github.com/mccorvie/riemann-masullo</a></li>
+          </ul>
+          <p>Researchers used AI to settle old problems in mathematics before other fields because a program can check a mathematical answer. Companies train a model by giving it a problem, checking the answer it writes, and adjusting the model toward answers that pass. When a program does the checking, a company can repeat the cycle over and over with no person grading the answers. DeepSeek described its version in Nature in 2025. On math problems with one right answer, a program compared the model's final answer with the right one. In 2025 the AI researcher Jason Wei proposed what he calls verifier's rule, that the easier it is to check answers to a task, the easier it is to train AI to do the task. Andrej Karpathy made the same point in November 2025. Mathematicians can check whole proofs with a program too. Lean is a proof assistant, a program that accepts a proof only if every step follows. Levent Alpöge of Anthropic, working with Claude, released a proof of the Riemann Hypothesis on November 20 as 17,374,215 lines of Lean, and the Lean FRO and the Mathlib Initiative certified it the next day. A person reading one line a second without stopping would need about 200 days. Ben Green of Oxford wrote in the London Review of Books that he does not believe any mathematician could yet give a coherent colloquium talk on even the broad strategy. Two shorter versions were published on November 25, at 477,124 lines and 112,827 lines. Separately, on November 20, Ravi Vakil, the president of the American Mathematical Society, posted a 940-page manuscript by Alessandro Masullo. Masullo wrote his proposed proof without AI, and Brian Conrad has been reviewing it for months. About 90 volunteers have been writing it in Lean to check it, and nobody has confirmed it yet.</p>
         </aside>
       </section>
 
@@ -292,7 +293,81 @@
         </aside>
       </section>
 
-      <!-- 11 · SCHOLARLY COMMUNICATION -->
+      <!-- 11 to 13 · WALL OF CHARTS -->
+      <section id="wall-1" aria-label="AI capability charts, 1 of 3">
+        <h2>A bunch of charts</h2>
+        <div class="wall wall-4">
+          <img src="img/charts/owid-chess.png" alt="Our World in Data chart: chess">
+          <img src="img/charts/economist.png" alt="The Economist chart: economist">
+          <svg class="diagram" id="horizon-chart" viewBox="0 0 732 400" role="img" aria-label="The length of task, in hours of expert work, that each AI model finishes half the time, by the model's release date, from 7 minutes in May 2024 to about 40 hours in September 2026. METR's trend line doubles about every 3.6 months. Extended as a dashed line, it reaches 200 hours, the longest task in METR's set, in July 2027."></svg>
+          <img src="img/charts/anthropic-future-paths.png" alt="Anthropic chart: future paths">
+        </div>
+        <p class="src">Charts: Our World in Data, The Economist, METR, Anthropic (December 10, 2026)</p>
+        <aside class="notes">
+          <p><strong>Citations</strong></p>
+          <ul>
+            <li><strong>Chess:</strong> Our World in Data. <a href="https://ourworldindata.org/grapher/computer-chess-ability" target="_blank" rel="noopener">https://ourworldindata.org/grapher/computer-chess-ability</a></li>
+            <li><strong>The Economist chart:</strong> The Economist, as reproduced at Defenses in Depth. I don't have the original article.</li>
+            <li><strong>Time horizons:</strong> METR, November 20, 2026, redrawn from its data. <a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/" target="_blank" rel="noopener">https://metr.org/blog/2026-11-20-q4-2026-capability-update/</a></li>
+            <li><strong>Possible future paths:</strong> Anthropic, December 10, 2026. <a href="https://www.anthropic.com/research/acceleration-in-ai-capabilities" target="_blank" rel="noopener">https://www.anthropic.com/research/acceleration-in-ai-capabilities</a></li>
+          </ul>
+        </aside>
+      </section>
+      <section id="wall-2" aria-label="AI capability charts, 2 of 3">
+        <div class="wall wall-8">
+          <img src="img/charts/owid-frontiermath.png" alt="Our World in Data chart: frontiermath">
+          <img src="img/charts/epoch-learning-from-practice.png" alt="Epoch AI chart: learning from practice">
+          <img src="img/charts/aisi-cyber-forecast.png" alt="UK AI Security Institute chart: length of cybersecurity tasks AI models complete">
+          <img src="img/charts/anthropic-researcher-wrong.png" alt="Anthropic chart: how often Claude suggested a better next step than the researcher took">
+          <img src="img/charts/anthropic-code-per-person.png" alt="Anthropic chart: code contributed per person, by quarter">
+          <img src="img/charts/anthropic-vs-openai.png" alt="Anthropic chart: vs openai">
+          <img src="img/charts/aisi-phd-tests.png" alt="UK AI Security Institute chart: phd tests">
+          <img src="img/charts/aisi-software.png" alt="UK AI Security Institute chart: software">
+        </div>
+        <p class="src">Charts: Our World in Data, Epoch AI, UK AI Security Institute, Anthropic</p>
+        <aside class="notes">
+          <p><strong>Citations</strong></p>
+          <ul>
+            <li><strong>FrontierMath:</strong> Our World in Data. <a href="https://ourworldindata.org/grapher/ai-frontiermath-over-time" target="_blank" rel="noopener">https://ourworldindata.org/grapher/ai-frontiermath-over-time</a></li>
+            <li><strong>Learning from practice:</strong> Epoch AI. <a href="https://epoch.ai/data-insights/ebr-bench-learning-from-practice" target="_blank" rel="noopener">https://epoch.ai/data-insights/ebr-bench-learning-from-practice</a></li>
+            <li><strong>Length of cybersecurity tasks:</strong> UK AI Security Institute. <a href="https://www.aisi.gov.uk/blog/how-fast-is-autonomous-ai-cyber-capability-advancing" target="_blank" rel="noopener">https://www.aisi.gov.uk/blog/how-fast-is-autonomous-ai-cyber-capability-advancing</a></li>
+            <li><strong>Claude's next step against the researcher's, and code per person:</strong> Anthropic. <a href="https://www.anthropic.com/institute/recursive-self-improvement" target="_blank" rel="noopener">https://www.anthropic.com/institute/recursive-self-improvement</a></li>
+            <li><strong>Anthropic and OpenAI compared:</strong> Anthropic. <a href="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier" target="_blank" rel="noopener">https://www.anthropic.com/research/measuring-capabilities-pacing-frontier</a></li>
+            <li><strong>PhD-level tests, and software tasks:</strong> UK AI Security Institute, Frontier AI Trends Report. <a href="https://www.aisi.gov.uk/frontier-ai-trends-report" target="_blank" rel="noopener">https://www.aisi.gov.uk/frontier-ai-trends-report</a></li>
+          </ul>
+        </aside>
+      </section>
+      <section id="wall-3" aria-label="AI capability charts, 3 of 3">
+        <div class="wall wall-12">
+          <img src="img/charts/ai-index-gpqa.png" alt="Stanford AI Index chart: index gpqa">
+          <img src="img/charts/ai-index-cybench.png" alt="Stanford AI Index chart: index cybench">
+          <img src="img/charts/ai-index-osworld.png" alt="Stanford AI Index chart: index osworld">
+          <img src="img/charts/anthropic-session-success.png" alt="Anthropic chart: session success">
+          <img src="img/charts/aisi-lab-protocols.png" alt="UK AI Security Institute chart: lab protocols">
+          <img src="img/charts/aisi-self-replication.png" alt="UK AI Security Institute chart: self replication">
+          <img src="img/charts/epoch-trend.png" alt="Epoch AI chart: trend">
+          <img src="img/charts/arena.png" alt="Stanford AI Index chart: arena">
+          <img src="img/charts/owid-test-scores.png" alt="Our World in Data chart: test scores">
+          <img src="img/charts/ai-index-vs-human.png" alt="Stanford AI Index chart: index vs human">
+          <img src="img/charts/anthropic-loss.png" alt="Anthropic chart: loss">
+          <img src="img/charts/anthropic-on-openai-loss.png" alt="Anthropic chart of OpenAI's pretraining loss over time">
+        </div>
+        <p class="src">Charts: Stanford AI Index, Anthropic, UK AI Security Institute, Epoch AI, Our World in Data</p>
+        <aside class="notes">
+          <p><strong>Citations</strong></p>
+          <ul>
+            <li><strong>GPQA, Cybench, and OSWorld:</strong> Stanford AI Index 2026, Figures 2.4.2, 2.6.5, and 2.6.2. <a href="https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_2_technical.pdf" target="_blank" rel="noopener">https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_2_technical.pdf</a></li>
+            <li><strong>Arena, and AI against human performance:</strong> Stanford AI Index 2026, via MIT Technology Review, April 13, 2026. <a href="https://www.technologyreview.com/2026/04/13/1135675/want-to-understand-the-current-state-of-ai-check-out-these-charts/" target="_blank" rel="noopener">https://www.technologyreview.com/2026/04/13/1135675/want-to-understand-the-current-state-of-ai-check-out-these-charts/</a></li>
+            <li><strong>Session success:</strong> Anthropic. <a href="https://www.anthropic.com/institute/recursive-self-improvement" target="_blank" rel="noopener">https://www.anthropic.com/institute/recursive-self-improvement</a></li>
+            <li><strong>Lab protocols and self-replication:</strong> UK AI Security Institute, Frontier AI Trends Report. <a href="https://www.aisi.gov.uk/frontier-ai-trends-report" target="_blank" rel="noopener">https://www.aisi.gov.uk/frontier-ai-trends-report</a></li>
+            <li><strong>Capability trend:</strong> Epoch AI. <a href="https://epoch.ai/data-insights/eci-frontier-trend" target="_blank" rel="noopener">https://epoch.ai/data-insights/eci-frontier-trend</a></li>
+            <li><strong>Test scores:</strong> Our World in Data. <a href="https://ourworldindata.org/grapher/test-scores-ai-capabilities-relative-human-performance" target="_blank" rel="noopener">https://ourworldindata.org/grapher/test-scores-ai-capabilities-relative-human-performance</a></li>
+            <li><strong>Pretraining loss, both charts:</strong> Anthropic; one plots OpenAI's data. <a href="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier" target="_blank" rel="noopener">https://www.anthropic.com/research/measuring-capabilities-pacing-frontier</a></li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- 14 · SCHOLARLY COMMUNICATION -->
       <section>
         <h2>Scholarly communication</h2>
         <div class="body" style="grid-template-columns: minmax(0, 1fr) 430px;">
@@ -322,13 +397,13 @@
         </aside>
       </section>
 
-      <!-- 12 · RANDOM NUMBERS IN PUBLISHED PAPERS -->
+      <!-- 15 · CHECKING PUBLISHED PAPERS -->
       <section>
-        <h2>Random numbers in published papers</h2>
+        <h2>Checking published papers with AI</h2>
         <div class="content">
           <ul class="cues big" style="gap: 26px;">
-            <li>An AI scan found 500 papers with data that match a random number generator <span class="cite">(Blacklight, December 2026)</span></li>
-            <li>One is from the lab of Nobel winner David Baker, who apologized and is investigating</li>
+            <li>An AI scan found 500 papers that report randomly generated numbers as data <span class="cite">(Blacklight, December 2026)</span></li>
+            <li>One is from the lab of Nobel winner David Baker, who apologized</li>
           </ul>
         </div>
         <aside class="notes">
@@ -342,7 +417,7 @@
         </aside>
       </section>
 
-      <!-- 13 · FOUR RESPONSES FROM SCHOLARS -->
+      <!-- 16 · FOUR RESPONSES FROM SCHOLARS -->
       <section>
         <h2>Four responses from scholars</h2>
         <div class="content">
@@ -390,82 +465,6 @@
           <p>Alpöge and Buckmaster's Navier–Stokes proof has no external force term, and Matei Coiculescu joined them on a companion paper on the Euler equations, arXiv 2611.26772. The Next Web reports that they used Claude and OpenAI's Codex, and nobody outside had checked either result when I last looked. Their repository says one piece is not posted yet: a file of numerical data that the proof relies on, and the computation that checks it. Jeremy Avigad, who directs the Institute for Computer-Aided Reasoning in Mathematics at Carnegie Mellon, made the general case for the choice Alpöge and Buckmaster made. Terence Tao published Avigad's essay "The Future of Mathematics" as a guest post on October 5, and Avigad gives solving harder problems as the first of his three answers. In classics, the Vesuvius Challenge announced in June 2026 that PHerc. 1667, a scroll burned at Herculaneum in A.D. 79, had been scanned, unrolled on a computer, and read from end to end. Papyrologists think it is a Stoic work on ethics. Earlier attempts to open it by hand destroyed more than half of it.</p>
           <p>On December 4, Clay called Alpöge's announcement "a moment of enormous historic significance" and wrote that the path to rigorous human understanding will be "arduous." Clay did not restate the prize rules and said the principles behind them remain valid. On its rules page, Clay lists publication in a qualifying outlet, at least two years, and general acceptance in the mathematics community. Mathematicians have started two efforts toward a proof people can understand. Anurag Sahay, Will Sawin, and Lior Silberman proposed the Polymath project in a guest post on Terence Tao's blog. Tao chairs the board of the SAIR Foundation. In SAIR's challenge, teams pick a result whose proof is poorly understood, find the key idea, and explain it in a 15-minute video for mathematicians in other fields. SAIR opened registration on December 10 and releases results on March 31. In philosophy, Philosophy &amp; Public Affairs published a largely AI-written article in August 2026 as an experiment, then barred papers substantially written by AI. Its editors still encourage authors to use AI in their research, and authors have to describe how they used it.</p>
           <p>Delegates approved resolution 5, "Taking Control of AI and Technology," at the AAUP's Biennial Meeting in June 2026. They also resolved that AI use affecting working conditions should be subject to collective bargaining and that faculty, staff, and students should have oversight bodies with authority over procurement. The resolution's full phrase is "de-skilling, replace, or devalue academic labor." In Qualitative Inquiry, 419 qualitative researchers from 32 countries rejected generative AI for reflexive qualitative research. They argue that the analysis needs a human researcher, and they also object on grounds of social and environmental justice.</p>
-        </aside>
-      </section>
-
-      <!-- 14 to 16 · WALL OF CHARTS -->
-      <section id="wall-1" aria-label="AI capability charts, 1 of 3">
-        <h2>A bunch of charts</h2>
-        <div class="wall wall-4">
-          <img src="img/charts/owid-chess.png" alt="Our World in Data chart: chess">
-          <img src="img/charts/economist.png" alt="The Economist chart: economist">
-          <svg class="diagram" id="horizon-chart" viewBox="0 0 732 400" role="img" aria-label="The length of task, in hours of expert work, that each AI model finishes half the time, by the model's release date, from 7 minutes in May 2024 to about 40 hours in September 2026. METR's trend line doubles about every 3.6 months. Extended as a dashed line, it reaches 200 hours, the longest task in METR's set, in July 2027."></svg>
-          <img src="img/charts/anthropic-future-paths.png" alt="Anthropic chart: future paths">
-        </div>
-        <p class="src">Charts: Our World in Data, The Economist, METR, Anthropic (December 10, 2026)</p>
-        <aside class="notes">
-          <p><strong>Citations</strong></p>
-          <ul>
-            <li><strong>Chess:</strong> Our World in Data. <a href="https://ourworldindata.org/grapher/computer-chess-ability" target="_blank" rel="noopener">https://ourworldindata.org/grapher/computer-chess-ability</a></li>
-            <li><strong>The Economist chart:</strong> The Economist, as reproduced at Defenses in Depth. I don't have the original article.</li>
-            <li><strong>Time horizons:</strong> METR, November 20, 2026, redrawn from its data. <a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/" target="_blank" rel="noopener">https://metr.org/blog/2026-11-20-q4-2026-capability-update/</a></li>
-            <li><strong>Possible future paths:</strong> Anthropic, December 10, 2026. <a href="https://www.anthropic.com/research/acceleration-in-ai-capabilities" target="_blank" rel="noopener">https://www.anthropic.com/research/acceleration-in-ai-capabilities</a></li>
-          </ul>
-        </aside>
-      </section>
-
-      <section id="wall-2" aria-label="AI capability charts, 2 of 3">
-        <div class="wall wall-8">
-          <img src="img/charts/owid-frontiermath.png" alt="Our World in Data chart: frontiermath">
-          <img src="img/charts/epoch-learning-from-practice.png" alt="Epoch AI chart: learning from practice">
-          <img src="img/charts/aisi-cyber-forecast.png" alt="UK AI Security Institute chart: length of cybersecurity tasks AI models complete">
-          <img src="img/charts/anthropic-researcher-wrong.png" alt="Anthropic chart: how often Claude suggested a better next step than the researcher took">
-          <img src="img/charts/anthropic-code-per-person.png" alt="Anthropic chart: code contributed per person, by quarter">
-          <img src="img/charts/anthropic-vs-openai.png" alt="Anthropic chart: vs openai">
-          <img src="img/charts/aisi-phd-tests.png" alt="UK AI Security Institute chart: phd tests">
-          <img src="img/charts/aisi-software.png" alt="UK AI Security Institute chart: software">
-        </div>
-        <p class="src">Charts: Our World in Data, Epoch AI, UK AI Security Institute, Anthropic</p>
-        <aside class="notes">
-          <p><strong>Citations</strong></p>
-          <ul>
-            <li><strong>FrontierMath:</strong> Our World in Data. <a href="https://ourworldindata.org/grapher/ai-frontiermath-over-time" target="_blank" rel="noopener">https://ourworldindata.org/grapher/ai-frontiermath-over-time</a></li>
-            <li><strong>Learning from practice:</strong> Epoch AI. <a href="https://epoch.ai/data-insights/ebr-bench-learning-from-practice" target="_blank" rel="noopener">https://epoch.ai/data-insights/ebr-bench-learning-from-practice</a></li>
-            <li><strong>Length of cybersecurity tasks:</strong> UK AI Security Institute. <a href="https://www.aisi.gov.uk/blog/how-fast-is-autonomous-ai-cyber-capability-advancing" target="_blank" rel="noopener">https://www.aisi.gov.uk/blog/how-fast-is-autonomous-ai-cyber-capability-advancing</a></li>
-            <li><strong>Claude's next step against the researcher's, and code per person:</strong> Anthropic. <a href="https://www.anthropic.com/institute/recursive-self-improvement" target="_blank" rel="noopener">https://www.anthropic.com/institute/recursive-self-improvement</a></li>
-            <li><strong>Anthropic and OpenAI compared:</strong> Anthropic. <a href="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier" target="_blank" rel="noopener">https://www.anthropic.com/research/measuring-capabilities-pacing-frontier</a></li>
-            <li><strong>PhD-level tests, and software tasks:</strong> UK AI Security Institute, Frontier AI Trends Report. <a href="https://www.aisi.gov.uk/frontier-ai-trends-report" target="_blank" rel="noopener">https://www.aisi.gov.uk/frontier-ai-trends-report</a></li>
-          </ul>
-        </aside>
-      </section>
-
-      <section id="wall-3" aria-label="AI capability charts, 3 of 3">
-        <div class="wall wall-12">
-          <img src="img/charts/ai-index-gpqa.png" alt="Stanford AI Index chart: index gpqa">
-          <img src="img/charts/ai-index-cybench.png" alt="Stanford AI Index chart: index cybench">
-          <img src="img/charts/ai-index-osworld.png" alt="Stanford AI Index chart: index osworld">
-          <img src="img/charts/anthropic-session-success.png" alt="Anthropic chart: session success">
-          <img src="img/charts/aisi-lab-protocols.png" alt="UK AI Security Institute chart: lab protocols">
-          <img src="img/charts/aisi-self-replication.png" alt="UK AI Security Institute chart: self replication">
-          <img src="img/charts/epoch-trend.png" alt="Epoch AI chart: trend">
-          <img src="img/charts/arena.png" alt="Stanford AI Index chart: arena">
-          <img src="img/charts/owid-test-scores.png" alt="Our World in Data chart: test scores">
-          <img src="img/charts/ai-index-vs-human.png" alt="Stanford AI Index chart: index vs human">
-          <img src="img/charts/anthropic-loss.png" alt="Anthropic chart: loss">
-          <img src="img/charts/anthropic-on-openai-loss.png" alt="Anthropic chart of OpenAI's pretraining loss over time">
-        </div>
-        <p class="src">Charts: Stanford AI Index, Anthropic, UK AI Security Institute, Epoch AI, Our World in Data</p>
-        <aside class="notes">
-          <p><strong>Citations</strong></p>
-          <ul>
-            <li><strong>GPQA, Cybench, and OSWorld:</strong> Stanford AI Index 2026, Figures 2.4.2, 2.6.5, and 2.6.2. <a href="https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_2_technical.pdf" target="_blank" rel="noopener">https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_2_technical.pdf</a></li>
-            <li><strong>Arena, and AI against human performance:</strong> Stanford AI Index 2026, via MIT Technology Review, April 13, 2026. <a href="https://www.technologyreview.com/2026/04/13/1135675/want-to-understand-the-current-state-of-ai-check-out-these-charts/" target="_blank" rel="noopener">https://www.technologyreview.com/2026/04/13/1135675/want-to-understand-the-current-state-of-ai-check-out-these-charts/</a></li>
-            <li><strong>Session success:</strong> Anthropic. <a href="https://www.anthropic.com/institute/recursive-self-improvement" target="_blank" rel="noopener">https://www.anthropic.com/institute/recursive-self-improvement</a></li>
-            <li><strong>Lab protocols and self-replication:</strong> UK AI Security Institute, Frontier AI Trends Report. <a href="https://www.aisi.gov.uk/frontier-ai-trends-report" target="_blank" rel="noopener">https://www.aisi.gov.uk/frontier-ai-trends-report</a></li>
-            <li><strong>Capability trend:</strong> Epoch AI. <a href="https://epoch.ai/data-insights/eci-frontier-trend" target="_blank" rel="noopener">https://epoch.ai/data-insights/eci-frontier-trend</a></li>
-            <li><strong>Test scores:</strong> Our World in Data. <a href="https://ourworldindata.org/grapher/test-scores-ai-capabilities-relative-human-performance" target="_blank" rel="noopener">https://ourworldindata.org/grapher/test-scores-ai-capabilities-relative-human-performance</a></li>
-            <li><strong>Pretraining loss, both charts:</strong> Anthropic; one plots OpenAI's data. <a href="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier" target="_blank" rel="noopener">https://www.anthropic.com/research/measuring-capabilities-pacing-frontier</a></li>
-          </ul>
         </aside>
       </section>
 
@@ -546,7 +545,7 @@
           <p>Thomas Lyttelton, Maxim Massenkoff, and Nathan Wilmers, "Coding agents in the social sciences," Anthropic Institute Working Paper 2026-03, December 2026.</p>
           <p>Blacklight, "Hundreds of papers report randomly generated numbers as data," December 10, 2026. David Baker, "Statement on Blacklight findings," Institute for Protein Design, December 12 and 14, 2026. STAT, December 14, 2026.</p>
           <p>METR, Q4 2026 capability update, November 20, 2026.</p>
-          <p>The dissertation run: Claude Code, October 5, 2026, on 23 public dissertations from CUNY Academic Works (slides 8 and 9).</p>
+          <p>The dissertation run: Claude Code, October 5, 2026, on 23 public dissertations from CUNY Academic Works (slides 7 and 8).</p>
         </div>
       </section>
 

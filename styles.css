@@ -354,10 +354,10 @@ body {
 .chart-zoom[hidden] { display: none; }
 .chart-zoom > * { height: 100%; object-fit: contain; width: 100%; }
 
-/* The shortened prompt on slide 7 */
+/* The shortened prompt on slide 6 */
 .reveal .prompt.paraphrase { font-family: var(--sans); font-size: 24px; line-height: 1.4; }
 .reveal .prompt.paraphrase p { margin: 0; }
 .reveal .prompt.paraphrase p + p { margin-top: 16px; }
 
-/* The line that opens the demo on slide 6 */
+/* The line that opens the demo on slide 5 */
 .reveal .rubric-lead { font-size: 24px; margin: 8px 0 0; }
