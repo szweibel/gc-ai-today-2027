@@ -22,7 +22,7 @@
   }
   const commas = n => n.toLocaleString('en-US');
 
-  // ---------- slide 14: arXiv submissions by month
+  // ---------- slide 15: arXiv submissions by month
   (function buildArxiv() {
     const svg = $('#arxiv-chart');
     if (!svg) return;
@@ -49,7 +49,7 @@
     });
   })();
 
-  // ---------- slide 11: METR's points by release date, its trend, and the trend extended
+  // ---------- slide 12: METR's points by release date, its trend, and the trend extended
   (function buildHorizon() {
     const svg = $('#horizon-chart');
     if (!svg || !D.metr) return;
@@ -159,7 +159,7 @@
   });
 })();
 
-// Slides 11 to 13: click a chart to fill the screen. A click or any key closes it.
+// Slides 12 to 14: click a chart to fill the screen. A click or any key closes it.
 (function () {
   const overlay = document.createElement('div');
   overlay.className = 'chart-zoom';

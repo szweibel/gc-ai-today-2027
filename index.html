@@ -274,26 +274,59 @@
       <section>
         <h2>Other fields</h2>
         <div class="content">
-          <ul class="cues big" style="gap: 26px;">
-            <li>History: GPT-6.2 identified the artist of an anonymous 1808 sketchbook</li>
-            <li>Classics: AI translations of Galen were good except where the terms were rare</li>
-            <li>Political science: Claude extended a published study in under an hour</li>
-            <li>Social sciences: researchers given Claude Code started 14% more projects but didn't clearly finish more papers</li>
+          <ul class="cues big">
+            <li>AI is coming for math now because its results are verifiable</li>
+            <li>Which results in your field are verifiable?</li>
+            <li>Could some of that work be automated?</li>
+            <li>What might that mean for you, your students, and your field?</li>
           </ul>
         </div>
         <aside class="notes">
           <p><strong>Citations</strong></p>
+          <ul>
+            <li><strong>The pattern:</strong> my inference from Jason Wei's verifier's rule, July 15, 2025. I found no study that tests it across fields. <a href="https://www.jasonwei.net/blog/asymmetry-of-verification-and-verifiers-law" target="_blank" rel="noopener">https://www.jasonwei.net/blog/asymmetry-of-verification-and-verifiers-law</a></li>
+            <li><strong>Biology:</strong> José Penadés, Tiago Costa, and colleagues, Cell 188(23), 6654–6665, 2025. Some of the authors work at Google. <a href="https://doi.org/10.1016/j.cell.2025.08.018" target="_blank" rel="noopener">https://doi.org/10.1016/j.cell.2025.08.018</a></li>
+            <li><strong>Historians arguing:</strong> Mark Humphries, Generative History, November 24, 2026, and Timothy Burke, "Academia: The Past Is For Us," December 14, 2026. <a href="https://timothyburke.substack.com/p/academia-the-past-is-for-us" target="_blank" rel="noopener">https://timothyburke.substack.com/p/academia-the-past-is-for-us</a></li>
+            <li><strong>Open-ended work is harder to train on:</strong> Anas Mahmoud et al., "Reward Hacking in Rubric-Based Reinforcement Learning," arXiv:2605.12474, May 2026 (a preprint). They write that answers a program can check brought "strong post-training gains in domains such as math and coding," and that open-ended work often relies on rubrics instead. Their tests were in medicine and science. Models trained on rubrics scored better on the rubric and worse on overall quality. <a href="https://arxiv.org/abs/2605.12474" target="_blank" rel="noopener">https://arxiv.org/abs/2605.12474</a></li>
+            <li><strong>The other side:</strong> METR found models improving at similar rates on tasks that cost more and less to build and score, with the costlier tasks reached later, November 20, 2026. It did not test interpretation. <a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/" target="_blank" rel="noopener">https://metr.org/blog/2026-11-20-q4-2026-capability-update/</a></li>
+          </ul>
+          <p><strong>Citations for the other examples</strong></p>
           <ul>
             <li><strong>History:</strong> Mark Humphries, "GPT 6.2 Astra Solves a Historical Mystery," Generative History, November 24, 2026 (a blog post). <a href="https://generativehistory.substack.com/p/gpt-62-astra-solves-a-historical" target="_blank" rel="noopener">https://generativehistory.substack.com/p/gpt-62-astra-solves-a-historical</a></li>
             <li><strong>Classics:</strong> James L. Zainaldin et al., arXiv:2602.24119, 2026 (a preprint). <a href="https://arxiv.org/abs/2602.24119" target="_blank" rel="noopener">https://arxiv.org/abs/2602.24119</a></li>
             <li><strong>Political science:</strong> Graham Straus and Andy Hall, "How Accurately Did Claude Code Replicate and Extend a Published Political Science Paper?" January 9, 2026 (not peer reviewed). <a href="https://willimj3.github.io/vaill-coding-agents-workshop/papers/Straus_Hall_Claude_Audit.pdf" target="_blank" rel="noopener">https://willimj3.github.io/vaill-coding-agents-workshop/papers/Straus_Hall_Claude_Audit.pdf</a></li>
             <li><strong>Social sciences:</strong> Thomas Lyttelton, Maxim Massenkoff, and Nathan Wilmers, "Coding agents in the social sciences," Anthropic Institute Working Paper 2026-03, December 2026. <a href="https://www.anthropic.com/research/social-science-rct" target="_blank" rel="noopener">https://www.anthropic.com/research/social-science-rct</a></li>
           </ul>
-          <p>Is it useful for my work? Will it do my work without me? Mark Humphries, a historian, gave GPT-6.2 Astra an anonymous 1808 sketchbook held at Yale. In 22 minutes it named the vicomte de Chabot as the probable artist and suggested ordering a microfilmed diary to test the idea. The diary's handwriting, dates, and itinerary matched, and in one entry Chabot wrote "I took a sketch" of the fort in the matching drawing. This is Humphries's own account, and he had the model before its release. In the Galen study, specialists scored 60 translations by ChatGPT, Claude, and Gemini. The average was 95 out of 100 for a work already translated into English and 80 for one that never had been. Two passages of the untranslated work, dense with rare terms, failed badly in all three. In political science, Claude Code reproduced a published paper on voting by mail and extended it in under an hour. Graham Straus redid the extension by hand and got 0.004 for the main estimate, where Claude had 0.003. The errors in Claude's new analyses were more serious. In the social sciences, 400 of 960 researchers were given Claude Code at random. After six months they had started 14% more projects than the others. The difference in finished papers was 3.5%, with a margin running from 6.4% fewer to 14.5% more. Two of the three authors have positions at Anthropic, and Anthropic gave the accounts. I found no case in any field where somebody checked an AI system's interpretation and it held up, and no test of a whole scholarly job.</p>
+          <p>These are kinds of work, not a ranking of disciplines. Historians do some work that is easy to check and some that nobody can settle, and so does everyone else. The places of the biology and archive examples are my judgment. METR found AI improving at similar rates on tasks that cost more and less to check, so the later kinds may not be far behind.</p>
+          <p>Humphries wrote that historians are where mathematicians were about eleven months ago, and expects "a sort of crisis of confidence" next spring or summer, though a milder one than in math. Burke replied that identifying the sketchbook is "not an interpretation," and that in history "the chasing is the point."</p>
+          <p>In the dissertation demo, a script confirmed that all 23 quotations were on the pages cited. Nothing could confirm the Include and Exclude decisions without somebody reading the dissertations.</p>
+          <p><strong>Examples if someone asks.</strong> Mark Humphries, a historian, gave GPT-6.2 Astra an anonymous 1808 sketchbook held at Yale. In 22 minutes it named the vicomte de Chabot as the probable artist and suggested ordering a microfilmed diary to test the idea. The diary's handwriting, dates, and itinerary matched, and in one entry Chabot wrote "I took a sketch" of the fort in the matching drawing. This is Humphries's own account, and he had the model before its release. In the Galen study, specialists scored 60 translations by ChatGPT, Claude, and Gemini. The average was 95 out of 100 for a work already translated into English and 80 for one that never had been. Two passages of the untranslated work, dense with rare terms, failed badly in all three. In political science, Claude Code reproduced a published paper on voting by mail and extended it in under an hour. Graham Straus redid the extension by hand and got 0.004 for the main estimate, where Claude had 0.003. The errors in Claude's new analyses were more serious. In the social sciences, 400 of 960 researchers were given Claude Code at random. After six months they had started 14% more projects than the others. The difference in finished papers was 3.5%, with a margin running from 6.4% fewer to 14.5% more. Two of the three authors have positions at Anthropic, and Anthropic gave the accounts. I found no case in any field where somebody checked an AI system's interpretation and it held up, and no test of a whole scholarly job.</p>
         </aside>
       </section>
 
-      <!-- 11 to 13 · WALL OF CHARTS -->
+      <!-- 11 · LABOR -->
+      <section>
+        <h2>Labor</h2>
+        <div class="content">
+          <ul class="cues big" style="gap: 26px;">
+            <li>Graduate students learn methods by working as research assistants</li>
+            <li>A lot of that work is qualitative coding and literature screening, which AI can now do</li>
+            <li>Employment of 22- to 25-year-olds in the jobs most exposed to AI is about 19% below that of peers in less-exposed jobs <span class="cite">(Brynjolfsson, Chandar, and Chen, 2026)</span></li>
+            <li>Administrators may expect more work from each person, or cut staff</li>
+          </ul>
+        </div>
+        <aside class="notes">
+          <p><strong>Citations</strong></p>
+          <ul>
+            <li><strong>19%:</strong> Erik Brynjolfsson, Bharat Chandar, and Ruyu Chen, August 2026 revision of "Canaries in the Coal Mine?", Stanford Digital Economy Lab. <a href="https://digitaleconomy.stanford.edu/news/canariesaug26/" target="_blank" rel="noopener">https://digitaleconomy.stanford.edu/news/canariesaug26/</a></li>
+            <li><strong>Suvrat Raju:</strong> International Centre for Theoretical Sciences, Bengaluru. Ars Technica, November 25, 2026. <a href="https://arstechnica.com/ai/2026/11/ai-can-do-the-calculations-physicists-are-figuring-out-what-comes-next/" target="_blank" rel="noopener">https://arstechnica.com/ai/2026/11/ai-can-do-the-calculations-physicists-are-figuring-out-what-comes-next/</a></li>
+            <li><strong>The other three bullets:</strong> my own view, from the October colloquium talk. There is no citation.</li>
+          </ul>
+          <p>Suvrat Raju, a theoretical physicist, told Ars Technica he is not taking new PhD students until he has a better sense of what their futures might look like. The 19% is how far employment is below where it would be if it had kept pace with less-exposed jobs. It comes from ADP payroll records through June 2026 and covers workers in general, not universities. The gap was 15% a year earlier, and experienced workers show no comparable gap. The authors call these descriptive patterns and say the data cannot show how much of the gap AI caused. They do not see widespread job loss across the economy.</p>
+        </aside>
+      </section>
+
+      <!-- 12 to 14 · WALL OF CHARTS -->
       <section id="wall-1" aria-label="AI capability charts, 1 of 3">
         <h2>A bunch of charts</h2>
         <div class="wall wall-4">
@@ -367,7 +400,7 @@
         </aside>
       </section>
 
-      <!-- 14 · SCHOLARLY COMMUNICATION -->
+      <!-- 15 · SCHOLARLY COMMUNICATION -->
       <section>
         <h2>Scholarly communication</h2>
         <div class="body" style="grid-template-columns: minmax(0, 1fr) 430px;">
@@ -397,7 +430,7 @@
         </aside>
       </section>
 
-      <!-- 15 · CHECKING PUBLISHED PAPERS -->
+      <!-- 16 · CHECKING PUBLISHED PAPERS -->
       <section>
         <h2>Checking published papers with AI</h2>
         <div class="content">
@@ -417,7 +450,7 @@
         </aside>
       </section>
 
-      <!-- 16 · FOUR RESPONSES FROM SCHOLARS -->
+      <!-- 17 · FOUR RESPONSES FROM SCHOLARS -->
       <section>
         <h2>Four responses from scholars</h2>
         <div class="content">
@@ -468,7 +501,7 @@
         </aside>
       </section>
 
-      <!-- 17 · KNOWLEDGE COMMONS -->
+      <!-- 18 · KNOWLEDGE COMMONS -->
       <section id="commons">
         <h2>Enclosing the knowledge commons</h2>
         <div class="content">
@@ -494,7 +527,7 @@
         </aside>
       </section>
 
-      <!-- 18 · PUBLIC AI -->
+      <!-- 19 · PUBLIC AI -->
       <section id="public-ai">
         <div style="align-items: center; display: flex; justify-content: space-between;">
           <h2>Public AI</h2>
@@ -519,7 +552,7 @@
         </aside>
       </section>
 
-      <!-- 19 · SOURCES -->
+      <!-- 20 · SOURCES -->
       <section>
         <h2>Sources</h2>
         <div class="sources" id="sources">
@@ -539,11 +572,13 @@
           <p>Kyle Siler, "The diffusion of large language models in published academic articles," PNAS, May 2026, doi:10.1073/pnas.2605754123.</p>
           <p>Société Mathématique de France, notice on the temporary closing of submissions at probability journals, October 19, 2026.</p>
           <p>Claudine Gartenberg et al., "More Versus Better: Artificial Intelligence, Incentives, and the Emerging Crisis in Peer Review," Organization Science, April 2026, doi:10.1287/orsc.2026.ed.v37.n3.</p>
-          <p>Mark Humphries, "GPT 6.2 Astra Solves a Historical Mystery," Generative History, November 24, 2026.</p>
+          <p>Mark Humphries, "GPT 6.2 Astra Solves a Historical Mystery," Generative History, November 24, 2026. Timothy Burke, "Academia: The Past Is For Us," December 14, 2026.</p>
+          <p>José R. Penadés et al., "AI mirrors experimental science to uncover a mechanism of gene transfer crucial to bacterial evolution," Cell 188, 2025.</p>
           <p>James L. Zainaldin et al., "Evaluating LLM-Based Translation of a Low-Resource Technical Language," arXiv:2602.24119, 2026.</p>
           <p>Graham Straus and Andy Hall, "How Accurately Did Claude Code Replicate and Extend a Published Political Science Paper?" January 9, 2026.</p>
           <p>Thomas Lyttelton, Maxim Massenkoff, and Nathan Wilmers, "Coding agents in the social sciences," Anthropic Institute Working Paper 2026-03, December 2026.</p>
           <p>Blacklight, "Hundreds of papers report randomly generated numbers as data," December 10, 2026. David Baker, "Statement on Blacklight findings," Institute for Protein Design, December 12 and 14, 2026. STAT, December 14, 2026.</p>
+          <p>Erik Brynjolfsson, Bharat Chandar, and Ruyu Chen, "Canaries in the Coal Mine?" August 2026 revision, Stanford Digital Economy Lab. Suvrat Raju in Ars Technica, November 25, 2026.</p>
           <p>METR, Q4 2026 capability update, November 20, 2026.</p>
           <p>The dissertation run: Claude Code, October 5, 2026, on 23 public dissertations from CUNY Academic Works (slides 7 and 8).</p>
         </div>
