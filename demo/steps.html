@@ -72,7 +72,7 @@ $('dots').innerHTML = STEPS.map(() => '<span class="dot"></span>').join('');
 function render() {
   const s = STEPS[i];
   $('card').className = 'card' + (s.even ? ' even' : '');
-  $('card').innerHTML = `<div><h1>${s.title}</h1><p class="who">The agent's notes</p>${s.left}</div><div class="visual">${s.right}</div>`;
+  $('card').innerHTML = `<div><h1>${s.title}</h1><p class="who">Notes</p>${s.left}</div><div class="visual">${s.right}</div>`;
   document.querySelectorAll('.dot').forEach((d, k) => d.classList.toggle('on', k <= i));
   $('back').disabled = i === 0;
   $('next').disabled = i === STEPS.length - 1;
