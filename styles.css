@@ -342,8 +342,8 @@ body {
 
 /* Wall of charts */
 .wall { display: grid; gap: 12px 18px; margin-top: 18px; }
-.wall-4 { gap: 16px 40px; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 212px 292px; }
-.wall-8 { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(2, 284px); margin-top: 0; }
+.wall-4 { gap: 16px 40px; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 252px 252px; }
+.wall-8 { grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: repeat(2, 284px); margin-top: 0; }
 .wall-12 { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(3, 188px); margin-top: 0; }
 .reveal .wall img, .reveal .wall svg { height: 100%; margin: 0; max-height: none; max-width: none; object-fit: contain; width: 100%; }
 .wall > img, .wall > svg { cursor: zoom-in; outline-offset: 3px; }
